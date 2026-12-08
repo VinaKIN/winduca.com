@@ -8,7 +8,7 @@ $la_trang_chu = is_front_page();
 <head>
 <meta charset="<?php bloginfo('charset'); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#231f20">
+<meta name="theme-color" content="#2b2b2d">
 <?php wp_head(); ?>
 </head>
 <body <?php body_class('min-h-screen flex flex-col'); ?>>
@@ -26,8 +26,8 @@ $la_trang_chu = is_front_page();
       </a>
     </div>
     <div class="absolute left-1/2 -translate-x-1/2">
-      <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="WINDUCA — trang chủ" class="flex min-h-11 shrink-0 items-center py-1">
-        <img alt="WINDUCA" width="677" height="102" class="h-5 w-auto md:h-9" src="<?php echo esc_url($u); ?>/assets/brand/WINDUCA-ngang-am-ban-trong.svg">
+      <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="GERTIO — trang chủ" class="flex min-h-11 shrink-0 items-center py-1">
+        <img alt="GERTIO" width="677" height="102" class="h-5 w-auto md:h-9" src="<?php echo esc_url($u); ?>/assets/brand/GERTIO-ngang-am-ban.svg">
       </a>
     </div>
     <button type="button" class="flex h-12 w-12 flex-col items-center justify-center gap-[7px]" aria-expanded="false" aria-controls="menu-toan-man-hinh" aria-label="Mở menu" data-mo-menu>
@@ -39,8 +39,8 @@ $la_trang_chu = is_front_page();
 <div id="menu-toan-man-hinh" role="dialog" aria-modal="true" aria-label="Menu" hidden class="fixed inset-0 z-[60] overflow-y-auto bg-white px-3 py-3 md:px-6 md:py-5">
   <div class="mx-auto flex min-h-full max-w-[1440px] flex-col rounded-[28px] bg-nga p-2 md:rounded-[40px] md:p-2.5">
     <div class="flex h-16 items-center justify-between pl-5 pr-1 md:h-[72px] md:pl-8 md:pr-2">
-      <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="WINDUCA — trang chủ" class="flex min-h-11 shrink-0 items-center py-1">
-        <img alt="WINDUCA" width="677" height="102" class="h-6 w-auto md:h-7" src="<?php echo esc_url($u); ?>/assets/brand/WINDUCA-ngang-mau-trong.svg">
+      <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="GERTIO — trang chủ" class="flex min-h-11 shrink-0 items-center py-1">
+        <img alt="GERTIO" width="677" height="102" class="h-6 w-auto md:h-7" src="<?php echo esc_url($u); ?>/assets/brand/GERTIO-ngang-mau.svg">
       </a>
       <button type="button" aria-label="Đóng menu" data-dong-menu class="group flex items-center gap-2 rounded-full bg-than-chi py-1 pl-6 pr-1 text-[0.8125rem] font-semibold uppercase tracking-[0.04em] text-white transition-colors hover:bg-accent">
         Đóng

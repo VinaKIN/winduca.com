@@ -1,12 +1,12 @@
 <?php
 /**
- * Công cụ → WINDUCA: nhập trang, hệ cửa, tin tức và áp dụng thiết lập bằng nút bấm trong wp-admin (không cần WP-CLI).
+ * Công cụ → GERTIO: nhập trang, hệ cửa, tin tức và áp dụng thiết lập bằng nút bấm trong wp-admin (không cần WP-CLI).
  * Mọi bước chạy lại được: cập nhật theo slug hoặc theo mã dữ liệu, không nhân đôi.
  */
 if (!defined('ABSPATH')) { exit; }
 
 add_action('admin_menu', function () {
-    add_management_page('WINDUCA', 'WINDUCA', 'manage_options', 'winduca-cai-dat', 'winduca_trang_cai_dat');
+    add_management_page('GERTIO', 'GERTIO', 'manage_options', 'winduca-cai-dat', 'winduca_trang_cai_dat');
 });
 
 function winduca_thay_anh($nd) {
@@ -17,20 +17,20 @@ function winduca_thay_anh($nd) {
 /** Biểu mẫu Contact Form 7 cho trang Liên hệ (nếu plugin đã bật). Trả về shortcode hoặc HTML dự phòng. */
 function winduca_bieu_mau_lien_he() {
     if (!function_exists('wpcf7_save_contact_form') || !class_exists('WPCF7_ContactForm')) {
-        return '<p>Gửi yêu cầu qua email <a href="mailto:info@winduca.com">info@winduca.com</a> hoặc gọi <a href="tel:0947686668">0947 686 668</a>. (Cài plugin Contact Form 7 rồi chạy lại bước nhập trang để có biểu mẫu.)</p>';
+        return '<p>Gửi yêu cầu qua email <a href="mailto:info@gertio.com">info@gertio.com</a> hoặc gọi <a href="tel:0947686668">0947 686 668</a>. (Cài plugin Contact Form 7 rồi chạy lại bước nhập trang để có biểu mẫu.)</p>';
     }
     $id = (int) get_option('winduca_cf7_id2');
     if (!$id || !get_post($id)) {
         $mau = "<label>Bạn cần gì [select* loai \"Tư vấn sản phẩm\" \"Nhận hộp mẫu góc nhôm\" \"Đặt lịch showroom\" \"Gửi bản vẽ để tư vấn\" \"Hợp tác đại lý, nhà thầu\" \"Hợp tác kiến trúc sư\"]</label>
-<label>Họ và tên [text* ten autocomplete:name]</label>\n<label>Số điện thoại / Zalo [tel* sdt autocomplete:tel]</label>\n<label>Email (không bắt buộc) [email email autocomplete:email]</label>\n<label>Nội dung cần tư vấn [textarea noidung]</label>\n[acceptance dongy] Tôi đồng ý để WINDUCA liên hệ tư vấn theo Chính sách bảo mật. [/acceptance]\n[submit \"Gửi yêu cầu\"]";
+<label>Họ và tên [text* ten autocomplete:name]</label>\n<label>Số điện thoại / Zalo [tel* sdt autocomplete:tel]</label>\n<label>Email (không bắt buộc) [email email autocomplete:email]</label>\n<label>Nội dung cần tư vấn [textarea noidung]</label>\n[acceptance dongy] Tôi đồng ý để GERTIO liên hệ tư vấn theo Chính sách bảo mật. [/acceptance]\n[submit \"Gửi yêu cầu\"]";
         $f = WPCF7_ContactForm::get_template();
-        $f->set_title('Liên hệ WINDUCA');
-        $f->set_properties(array('form' => $mau, 'mail' => array_merge($f->prop('mail'), array('subject' => 'WINDUCA: yêu cầu liên hệ mới', 'body' => "Họ tên: [ten]\nSĐT: [sdt]\nEmail: [email]\nNội dung: [noidung]"))));
+        $f->set_title('Liên hệ GERTIO');
+        $f->set_properties(array('form' => $mau, 'mail' => array_merge($f->prop('mail'), array('subject' => 'GERTIO: yêu cầu liên hệ mới', 'body' => "Họ tên: [ten]\nSĐT: [sdt]\nEmail: [email]\nNội dung: [noidung]"))));
         $f->save();
         $id = $f->id();
         update_option('winduca_cf7_id2', $id);
     }
-    return '[contact-form-7 id="' . $id . '" title="Liên hệ WINDUCA"]';
+    return '[contact-form-7 id="' . $id . '" title="Liên hệ GERTIO"]';
 }
 
 function winduca_nhap_trang() {
@@ -40,13 +40,13 @@ function winduca_nhap_trang() {
     $them = array(array('slug' => 'he-cua', 'tieuDe' => 'Hệ cửa'));
     foreach (array_merge($ds, $them) as $t) {
         if ($t['slug'] === 'he-cua') {
-            $nd = '[ux_banner height="300px" bg_color="#231f20" class="wd-hero"][text_box text_align="left" position_x="5" position_y="50" width="70"]<p>Hệ cửa nhôm kính · Romadio · Civro · Ponzio</p><h1>Chọn hệ cửa theo thông số kỹ thuật</h1><p>Lọc theo hãng, kết cấu, chức năng và hệ thống. Mỗi hệ hiển thị chỉ số do hãng công bố để so sánh nhanh.</p>[/text_box][/ux_banner]' . "\n" . '[section padding="40px"][row][col span="12"][wd_he_cua][/col][/row][/section]';
+            $nd = '[ux_banner height="300px" bg_color="#2b2b2d" class="wd-hero"][text_box text_align="left" position_x="5" position_y="50" width="70"]<p>Hệ cửa nhôm kiến trúc · Dòng N · Dòng X</p><h1>Chọn hệ cửa theo thông số kỹ thuật</h1><p>Lọc theo dòng hệ, loại cửa và đặc điểm. Mỗi hệ có ảnh 3D và bản vẽ kỹ thuật 2D; thông số hiển thị khi GERTIO công bố.</p>[/text_box][/ux_banner]' . "\n" . '[section padding="40px"][row][col span="12"][wd_he_cua][/col][/row][/section]';
         } else {
             $nd = winduca_thay_anh(file_get_contents($dir . $t['slug'] . '.txt'));
             $tieu_form = array('lien-he' => 'Gửi yêu cầu', 'trai-nghiem' => 'Đăng ký nhận hộp mẫu hoặc đặt lịch showroom', 'danh-cho-kts' => 'Gửi bản vẽ để tư vấn', 'hop-tac' => 'Đăng ký hợp tác');
             if (isset($tieu_form[$t['slug']])) {
                 $nd .= "
-[section bg_color=\"#f5f3ee\" padding=\"50px\"][row][col span=\"8\" span__sm=\"12\"]<h2>" . $tieu_form[$t['slug']] . '</h2>' . winduca_bieu_mau_lien_he() . '[/col][/row][/section]';
+[section bg_color=\"#f4f1ea\" padding=\"50px\"][row][col span=\"8\" span__sm=\"12\"]<h2>" . $tieu_form[$t['slug']] . '</h2>' . winduca_bieu_mau_lien_he() . '[/col][/row][/section]';
             }
         }
         $p = get_page_by_path($t['slug']);
@@ -96,6 +96,9 @@ function winduca_nhap_he_cua() {
         foreach ($m as $k => $v) { update_post_meta($id, 'wd_h_' . $k, wp_slash($v)); }
         $n++;
     }
+    // Đưa vào thùng rác các hệ của thương hiệu cũ (không xóa vĩnh viễn)
+    $cu = get_posts(array('post_type' => 'he-cua', 'post_status' => 'any', 'numberposts' => -1, 'meta_query' => array(array('key' => 'wd_h_hang', 'value' => array('n', 'x'), 'compare' => 'NOT IN'))));
+    foreach ($cu as $p) { wp_trash_post($p->ID); }
     delete_transient('wd_he_cua_json');
     return $n;
 }
@@ -163,7 +166,7 @@ function winduca_thiet_lap_menu() {
 
 function winduca_hoan_tat() {
     winduca_ap_dung_thiet_lap();
-    update_option('blogname', 'WINDUCA');
+    update_option('blogname', 'GERTIO');
     update_option('blogdescription', 'Cửa nhôm kiến trúc cao cấp');
     // Trang "Tin tức" làm trang bài viết
     $pb = get_page_by_path('tin-tuc');
@@ -175,7 +178,7 @@ function winduca_hoan_tat() {
 
 function winduca_trang_cai_dat() {
     if (!current_user_can('manage_options')) { return; }
-    echo '<div class="wrap"><h1>WINDUCA: cài đặt nội dung</h1>';
+    echo '<div class="wrap"><h1>GERTIO: cài đặt nội dung</h1>';
     $hd = isset($_POST['wd_hd']) ? sanitize_key($_POST['wd_hd']) : '';
     if ($hd && check_admin_referer('winduca_cai_dat')) {
         $kq = array();
@@ -188,7 +191,7 @@ function winduca_trang_cai_dat() {
     echo '<p>Chạy theo thứ tự "Làm tất cả" lần đầu. Các bước chạy lại được, không nhân đôi nội dung. Cần bật theme Flatsome và theme con này, nên cài sẵn Contact Form 7.</p>';
     echo '<form method="post">';
     wp_nonce_field('winduca_cai_dat');
-    foreach (array('tat-ca' => 'Làm tất cả (khuyến nghị)', 'trang' => '1. Nhập trang (16 trang, kể cả Trang chủ, Hệ cửa)', 'he-cua' => '2. Nhập 115 hệ cửa', 'tin-tuc' => '3. Nhập 9 bài viết', 'thiet-lap' => '4. Áp dụng thiết lập, menu, trang chủ') as $k => $t) {
+    foreach (array('tat-ca' => 'Làm tất cả (khuyến nghị)', 'trang' => '1. Nhập trang (16 trang, kể cả Trang chủ, Hệ cửa)', 'he-cua' => '2. Nhập 39 hệ cửa', 'tin-tuc' => '3. Nhập 9 bài viết', 'thiet-lap' => '4. Áp dụng thiết lập, menu, trang chủ') as $k => $t) {
         echo '<p><button class="button ' . ($k === 'tat-ca' ? 'button-primary' : '') . '" name="wd_hd" value="' . esc_attr($k) . '">' . esc_html($t) . '</button></p>';
     }
     echo '</form></div>';

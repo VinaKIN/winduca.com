@@ -62,10 +62,10 @@ function NutTron({ href, nhan, children }: { href: string; nhan: string; childre
 
 function Logo({ lop, tren }: { lop: string; tren: boolean }) {
   return (
-    <Link href="/" aria-label="WINDUCA — trang chủ" className="flex min-h-11 shrink-0 items-center py-1">
+    <Link href="/" aria-label="GERTIO — trang chủ" className="flex min-h-11 shrink-0 items-center py-1">
       <Image
-        src={asset(tren ? "/brand/WINDUCA-ngang-am-ban-trong.svg" : "/brand/WINDUCA-ngang-mau-trong.svg")}
-        alt="WINDUCA"
+        src={asset(tren ? "/brand/GERTIO-ngang-trang.svg" : "/brand/GERTIO-ngang-mau.svg")}
+        alt="GERTIO"
         width={677}
         height={102}
         priority

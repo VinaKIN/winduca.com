@@ -18,13 +18,13 @@ const VAI_TRO = ["Chủ nhà", "Kiến trúc sư", "Thiết kế nội thất", 
 
 const CAU_DONG_Y: Record<LoaiForm, string> = {
   "sample-box":
-    "Tôi đồng ý để WINDUCA liên hệ xác nhận và giao hộp mẫu theo thông tin tôi cung cấp, và xử lý dữ liệu theo Chính sách bảo mật.",
+    "Tôi đồng ý để GERTIO liên hệ xác nhận và giao hộp mẫu theo thông tin tôi cung cấp, và xử lý dữ liệu theo Chính sách bảo mật.",
   showroom:
-    "Tôi đồng ý để WINDUCA liên hệ xác nhận lịch trải nghiệm theo thông tin tôi cung cấp, và xử lý dữ liệu theo Chính sách bảo mật.",
+    "Tôi đồng ý để GERTIO liên hệ xác nhận lịch trải nghiệm theo thông tin tôi cung cấp, và xử lý dữ liệu theo Chính sách bảo mật.",
   "ban-ve":
-    "Tôi đồng ý để WINDUCA dùng bản vẽ này để tư vấn cho đúng công trình, xóa sau 30 ngày, và xử lý dữ liệu theo Chính sách bảo mật.",
-  "tai-lieu": "Tôi đồng ý để WINDUCA lưu thông tin để gửi tài liệu và xử lý dữ liệu theo Chính sách bảo mật.",
-  "lien-he": "Tôi đồng ý để WINDUCA liên hệ lại theo thông tin tôi cung cấp, và xử lý dữ liệu theo Chính sách bảo mật.",
+    "Tôi đồng ý để GERTIO dùng bản vẽ này để tư vấn cho đúng công trình, xóa sau 30 ngày, và xử lý dữ liệu theo Chính sách bảo mật.",
+  "tai-lieu": "Tôi đồng ý để GERTIO lưu thông tin để gửi tài liệu và xử lý dữ liệu theo Chính sách bảo mật.",
+  "lien-he": "Tôi đồng ý để GERTIO liên hệ lại theo thông tin tôi cung cấp, và xử lý dữ liệu theo Chính sách bảo mật.",
 };
 
 const NUT: Record<LoaiForm, string> = {
@@ -91,7 +91,7 @@ export function LeadForm({ loai, tone = "sang", kieuCuaMacDinh = "", khiXong, go
     }
 
     if (CHUA_CO_NOI_NHAN) {
-      // Chưa có Worker: mở thư gửi tới email chung để yêu cầu vẫn đến được WINDUCA.
+      // Chưa có Worker: mở thư gửi tới email chung để yêu cầu vẫn đến được GERTIO.
       const tien = { "sample-box": "SB", showroom: "SR", "ban-ve": "BV", "tai-lieu": "TL", "lien-he": "LH" } as const;
       const ten_loai = { "sample-box": "Hộp mẫu", showroom: "Đặt lịch showroom", "ban-ve": "Gửi bản vẽ", "tai-lieu": "Tải tài liệu", "lien-he": "Liên hệ" } as const;
       const ma = `${tien[loai]}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -100,7 +100,7 @@ export function LeadForm({ loai, tone = "sang", kieuCuaMacDinh = "", khiXong, go
         if (typeof v === "string" && v.trim() && !["website", "dongY", "loai"].includes(k)) dong.push(`${k}: ${v.trim()}`);
       });
       if (tep instanceof File && tep.size > 0) dong.push("(Vui lòng đính kèm tệp bản vẽ vào thư này.)");
-      const href = `mailto:${EMAIL}?subject=${encodeURIComponent(`WINDUCA ${ma} · ${ten_loai[loai]}`)}&body=${encodeURIComponent(dong.join("\n"))}`;
+      const href = `mailto:${EMAIL}?subject=${encodeURIComponent(`GERTIO ${ma} · ${ten_loai[loai]}`)}&body=${encodeURIComponent(dong.join("\n"))}`;
       suKien("generate_lead", { loai, che_do: "mailto" });
       window.location.href = href;
       setLoi(`Trình thư của anh chị sẽ mở để gửi yêu cầu tới ${EMAIL}. Nếu không thấy, vui lòng gọi hotline ${HOTLINE}.`);
@@ -336,7 +336,7 @@ export function LeadForm({ loai, tone = "sang", kieuCuaMacDinh = "", khiXong, go
           </button>
           {gon ? (
             <p className={`${phu} !mt-0 max-w-sm leading-snug`}>
-              Bấm gửi nghĩa là anh chị đồng ý để WINDUCA liên hệ lại theo thông tin cung cấp, xử lý dữ liệu theo{" "}
+              Bấm gửi nghĩa là anh chị đồng ý để GERTIO liên hệ lại theo thông tin cung cấp, xử lý dữ liệu theo{" "}
               <Link href="/chinh-sach-bao-mat" className="underline hover:text-accent">
                 Chính sách bảo mật
               </Link>

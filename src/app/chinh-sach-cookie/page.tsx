@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ChinhSach } from "@/components/ChinhSach";
 
-export const metadata: Metadata = { title: "Chính sách cookie | WINDUCA" };
+export const metadata: Metadata = { title: "Chính sách cookie | GERTIO" };
 
 export default function ChinhSachCookie() {
   return (

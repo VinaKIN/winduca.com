@@ -9,12 +9,12 @@
 <p>Căn hộ cao cấp thường có mặt kính lớn quay ra thành phố, sông hoặc biển. Cửa ban công vì vậy vừa là lối ra, vừa là khung tranh của cả phòng khách.</p><p>Sống giữa đô thị còn có câu chuyện tiếng ồn và sự riêng tư. Cấu hình kính, độ kín của cửa và cách bố trí cánh mở đều góp phần giữ không gian bên trong yên tĩnh, dễ chịu.</p><blockquote>Một khung cửa tốt biến căn hộ thành một khung nhìn.</blockquote>
 [/col]
 [col span="5" span__sm="12"]
-<img src="{{ANH:giai-phap/can-ho-cao-cap-2.webp}}" alt="Phòng khách đón ánh sáng qua cửa kính lớn"/><p class="wd-chu-thich">Phòng khách đón ánh sáng qua cửa kính lớn. Ảnh minh họa, nguồn Pexels, không phải công trình của WINDUCA.</p>
+<img src="{{ANH:giai-phap/can-ho-cao-cap-2.webp}}" alt="Phòng khách đón ánh sáng qua cửa kính lớn"/><p class="wd-chu-thich">Phòng khách đón ánh sáng qua cửa kính lớn. Ảnh minh họa, nguồn Pexels, không phải công trình của GERTIO.</p>
 <h3>Không gian thường gặp</h3><ul><li>Cửa ban công và cửa kính phòng khách nhìn ra thành phố.</li><li>Cần giữ yên tĩnh và riêng tư giữa khu đô thị đông đúc.</li><li>Mặt tiền tòa nhà có quy định chung về màu và hình thức.</li><li>Cân nhắc không gian hẹp, ưu tiên kiểu mở tiết kiệm diện tích.</li></ul>
 [/col]
 [/row]
 [/section]
-[section bg_color="#f5f3ee" padding="60px"]
+[section bg_color="#f4f1ea" padding="60px"]
 [row]
 [col span="12"]
 <h2>Cân nhắc khi thiết kế</h2>
@@ -31,7 +31,7 @@
 [/col]
 [/row]
 [/section]
-[section bg_color="#f5f3ee" padding="60px"]
+[section bg_color="#f4f1ea" padding="60px"]
 [row]
 [col span="12"]
 <h2>Từ bản vẽ đến nghiệm thu</h2>
@@ -47,11 +47,11 @@
 [/col]
 [/row]
 [/section]
-[section bg_color="#231f20" dark="true" padding="60px"]
+[section bg_color="#2b2b2d" dark="true" padding="60px"]
 [row h_align="center"]
 [col span="9" span__sm="12" align="center"]
 <h2>Gửi bản vẽ, nhận đề xuất giải pháp phù hợp</h2>
-<p>Đội kỹ thuật WINDUCA xem bản vẽ và phản hồi hướng triển khai.</p>
+<p>Đội kỹ thuật GERTIO xem bản vẽ và phản hồi hướng triển khai.</p>
 [button text="Gửi bản vẽ để tư vấn" style="primary" radius="99" link="/danh-cho-kts/#tu-van"][button text="Liên hệ tư vấn" style="outline" radius="99" link="/lien-he/"]
 [/col]
 [/row]

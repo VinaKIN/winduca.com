@@ -1,6 +1,6 @@
 <?php
 /**
- * Hệ cửa: loại bài "he-cua" (115 hệ), hộp nhập liệu cho người biên tập và shortcode [wd_he_cua] hiển thị danh sách có bộ lọc.
+ * Hệ cửa: loại bài "he-cua" (39 hệ dòng N và X), hộp nhập liệu cho người biên tập và shortcode [wd_he_cua] hiển thị danh sách có bộ lọc.
  * Loại bài không có trang riêng; trang "Hệ cửa" chứa shortcode và dựng danh sách bằng JavaScript (assets/js/he-cua.js).
  */
 if (!defined('ABSPATH')) { exit; }
@@ -16,7 +16,7 @@ add_action('init', function () {
 /** Các trường: khóa => [nhãn, kiểu text|area]. */
 function winduca_he_cua_truong() {
     return array(
-        'hang'       => array('Hãng (romadio, civro, ponzio)', 'text'),
+        'hang'       => array('Dòng hệ (n hoặc x)', 'text'),
         'loai'       => array('Loại (mô tả ngắn)', 'text'),
         'he'         => array('Hệ thống: w cửa sổ, d cửa đi, s trượt, l nâng trượt, f xếp gấp, v vách kính (ghép được)', 'text'),
         'ket_cau'    => array('Kết cấu: t có cầu nhiệt, n không cầu nhiệt, tn cả hai, trống nếu chưa rõ', 'text'),
@@ -28,7 +28,7 @@ function winduca_he_cua_truong() {
         'chiu_gio'   => array('Chịu gió', 'text'),
         'chong_trom' => array('Chống đột nhập', 'text'),
         'ghi_chu'    => array('Ghi chú', 'text'),
-        'them'       => array('Thông tin lấy từ tài liệu hãng cung cấp (1 = có)', 'text'),
+        'them'       => array('Thông tin lấy từ tài liệu GERTIO cung cấp (1 = có)', 'text'),
         'anh_c'      => array('Ảnh mẫu góc 3D (mỗi dòng một đường dẫn, bắt đầu bằng /images/)', 'area'),
         'anh_d'      => array('Bản vẽ 2D (mỗi dòng một đường dẫn)', 'area'),
     );
@@ -37,7 +37,7 @@ function winduca_he_cua_truong() {
 add_action('add_meta_boxes', function () {
     add_meta_box('wd_he_cua', 'Thông số hệ cửa', function ($p) {
         wp_nonce_field('wd_he_cua', 'wd_he_cua_n');
-        echo '<p style="color:#666">Số liệu chỉ để tham khảo, do hãng công bố. Chưa có số liệu thì để trống, trang sẽ ghi "Hãng chưa công bố".</p>';
+        echo '<p style="color:#666">Số liệu chỉ để tham khảo, do GERTIO công bố. Chưa có số liệu thì để trống, trang sẽ ghi "Thông số đang được cập nhật".</p>';
         foreach (winduca_he_cua_truong() as $k => $t) {
             $v = get_post_meta($p->ID, 'wd_h_' . $k, true);
             echo '<p><label><strong>' . esc_html($t[0]) . '</strong></label><br>';
@@ -93,7 +93,7 @@ add_shortcode('wd_he_cua', function () {
     wp_enqueue_style('winduca-he-cua', $d . '/assets/css/he-cua.css', array(), WD_VER);
     wp_enqueue_script('winduca-he-cua', $d . '/assets/js/he-cua.js', array(), WD_VER, true);
     $du = winduca_he_cua_du_lieu();
-    if (!$du) { return '<p>Chưa có dữ liệu hệ cửa. Vào Công cụ → WINDUCA để nhập.</p>'; }
+    if (!$du) { return '<p>Chưa có dữ liệu hệ cửa. Vào Công cụ → GERTIO để nhập.</p>'; }
     ob_start();
     ?>
     <div id="wd-hc" data-assets="<?php echo esc_url($d . '/assets'); ?>" data-lien-he="<?php echo esc_url(home_url('/lien-he/')); ?>" data-hotline="0947 686 668" data-tel="tel:0947686668"></div>

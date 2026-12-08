@@ -1,6 +1,6 @@
 /**
  * Bài Kiến thức (10/11/2026). BẢN BIÊN SOẠN CHUNG: giải thích nguyên lý phổ biến, KHÔNG có số liệu, chứng nhận hay
- * tuyên bố riêng về sản phẩm WINDUCA. Cần đội kỹ thuật WINDUCA duyệt trước khi công bố chính thức.
+ * tuyên bố riêng về sản phẩm GERTIO. Cần đội kỹ thuật GERTIO duyệt trước khi công bố chính thức.
  */
 
 export type MucId = "kien-thuc" | "hoat-dong" | "cong-trinh" | "tai-lieu";
@@ -53,14 +53,14 @@ export const BAI_VIET: BaiViet[] = [
         ],
       },
     ],
-    ketLuan: "Anh chị có thể gửi bản vẽ hoặc mô tả không gian để đội kỹ thuật WINDUCA gợi ý kiểu cửa phù hợp.",
+    ketLuan: "Anh chị có thể gửi bản vẽ hoặc mô tả không gian để đội kỹ thuật GERTIO gợi ý kiểu cửa phù hợp.",
   },
   {
     slug: "cach-doc-ban-ve-cua-truoc-khi-dat-hang",
     chuyenMuc: "Architecture & Design",
     tieuDe: "Cách đọc bản vẽ cửa trước khi đặt hàng",
     tomTat: "Vài điểm cần nhìn kỹ trên bản vẽ để tránh sửa đổi tốn kém khi cửa đã sản xuất.",
-    anh: "/images/he-cua/ban-ve/civro-xd65-1.webp",
+    anh: "/images/he-cua-gertio/gertio-xd120ss-3d.webp",
     kieu: "ky-thuat",
     ngay: "2026-11-12",
     noiDung: [
@@ -84,7 +84,7 @@ export const BAI_VIET: BaiViet[] = [
         ],
       },
     ],
-    ketLuan: "Anh chị có thể gửi bản vẽ để đội kỹ thuật WINDUCA cùng rà soát trước khi chốt cấu hình.",
+    ketLuan: "Anh chị có thể gửi bản vẽ để đội kỹ thuật GERTIO cùng rà soát trước khi chốt cấu hình.",
   },
   {
     slug: "kinh-hop-trong-cua-nhom-nen-hoi-gi",
@@ -143,7 +143,7 @@ export const BAI_VIET: BaiViet[] = [
         ],
       },
     ],
-    ketLuan: "Chính sách bảo hành và hậu mãi cụ thể đang được hoàn thiện. Anh chị liên hệ WINDUCA để được hỗ trợ khi cần.",
+    ketLuan: "Chính sách bảo hành và hậu mãi cụ thể đang được hoàn thiện. Anh chị liên hệ GERTIO để được hỗ trợ khi cần.",
   },
   {
     slug: "anh-sang-tu-nhien-va-cua-kinh-lon",
@@ -173,14 +173,14 @@ export const BAI_VIET: BaiViet[] = [
         ],
       },
     ],
-    ketLuan: "Anh chị có thể gửi bản vẽ để đội kỹ thuật WINDUCA cùng kiến trúc sư cân nhắc giải pháp cửa phù hợp từng hướng nhà.",
+    ketLuan: "Anh chị có thể gửi bản vẽ để đội kỹ thuật GERTIO cùng kiến trúc sư cân nhắc giải pháp cửa phù hợp từng hướng nhà.",
   },
   {
     slug: "cua-truot-nang-khac-gi-cua-truot-thuong",
     chuyenMuc: "Window Technology",
     tieuDe: "Cửa trượt nâng khác gì cửa trượt thường?",
     tomTat: "Hai kiểu cửa cùng trượt ngang nhưng khác nhau ở cách cánh tựa vào ray và cách đóng kín.",
-    anh: "/images/he-cua/mau-goc/romadio-rd120ls-ss-g1.webp",
+    anh: "/images/he-cua-gertio/gertio-nd120ls-3d.webp",
     kieu: "ky-thuat",
     ngay: "2026-11-10",
     noiDung: [
@@ -206,14 +206,14 @@ export const BAI_VIET: BaiViet[] = [
         ],
       },
     ],
-    ketLuan: "Chọn kiểu cửa theo khẩu độ, mục đích sử dụng và bản vẽ công trình. Anh chị có thể gửi bản vẽ để đội kỹ thuật WINDUCA tư vấn.",
+    ketLuan: "Chọn kiểu cửa theo khẩu độ, mục đích sử dụng và bản vẽ công trình. Anh chị có thể gửi bản vẽ để đội kỹ thuật GERTIO tư vấn.",
   },
   {
     slug: "cach-doc-chi-so-uw-cua-cach-nhiet",
     chuyenMuc: "Material & Engineering",
     tieuDe: "Cách đọc chỉ số Uw của cửa cách nhiệt",
     tomTat: "Uw cho biết khả năng cản nhiệt của cả bộ cửa, và cách so sánh các con số này cho đúng.",
-    anh: "/images/he-cua/ban-ve/civro-xw65-1.webp",
+    anh: "/images/he-cua-gertio/gertio-xw70ou-3d.webp",
     kieu: "ky-thuat",
     ngay: "2026-11-10",
     noiDung: [
@@ -239,7 +239,7 @@ export const BAI_VIET: BaiViet[] = [
         ],
       },
     ],
-    ketLuan: "Chỉ số Uw của từng hệ cửa WINDUCA sẽ được công bố cùng tài liệu kiểm định khi có xác nhận chính thức.",
+    ketLuan: "Chỉ số Uw của từng hệ cửa GERTIO sẽ được công bố cùng tài liệu kiểm định khi có xác nhận chính thức.",
   },
   {
     slug: "anode-hoa-hay-son-tinh-dien",
@@ -303,14 +303,14 @@ export const BAI_VIET: BaiViet[] = [
         ],
       },
     ],
-    ketLuan: "Anh chị có thể gửi bản vẽ để đội kỹ thuật WINDUCA tư vấn chi tiết phù hợp với công trình.",
+    ketLuan: "Anh chị có thể gửi bản vẽ để đội kỹ thuật GERTIO tư vấn chi tiết phù hợp với công trình.",
   },
 ];
 
 /** Chuyên mục của Tin tức. Ba mục sau chưa có bài thật nên trang hiện trạng thái đang cập nhật. */
 export const MUC_TIN_TUC: { id: MucId; ten: string; mota: string; href: string }[] = [
   { id: "kien-thuc", ten: "Kiến thức", mota: "Bài chuyên môn về kiến trúc, công nghệ cửa, vật liệu và kỹ thuật.", href: "/tin-tuc/kien-thuc" },
-  { id: "hoat-dong", ten: "Tin hoạt động", mota: "Ra mắt, triển lãm, hợp tác và hoạt động của WINDUCA.", href: "/tin-tuc/hoat-dong" },
+  { id: "hoat-dong", ten: "Tin hoạt động", mota: "Ra mắt, triển lãm, hợp tác và hoạt động của GERTIO.", href: "/tin-tuc/hoat-dong" },
   { id: "cong-trinh", ten: "Câu chuyện công trình", mota: "Công trình và giải pháp triển khai, khi có sự đồng ý của chủ đầu tư.", href: "/tin-tuc/cong-trinh" },
   { id: "tai-lieu", ten: "Tài liệu", mota: "Catalog, hồ sơ kỹ thuật và bảng màu khi đã được kiểm duyệt.", href: "/tin-tuc/tai-lieu" },
 ];

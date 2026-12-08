@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { ChinhSach } from "@/components/ChinhSach";
 
-export const metadata: Metadata = { title: "Điều khoản sử dụng | WINDUCA" };
+export const metadata: Metadata = { title: "Điều khoản sử dụng | GERTIO" };
 
 export default function DieuKhoan() {
   return (
     <ChinhSach tieuDe="Điều khoản sử dụng" capNhat="09/11/2026 (bản nháp)">
-      <p>Khi truy cập winduca.com, anh chị đồng ý với các điều khoản dưới đây.</p>
+      <p>Khi truy cập gertio.com, anh chị đồng ý với các điều khoản dưới đây.</p>
 
       <h2>1. Nội dung website</h2>
       <p>
-        Nội dung trên website nhằm giới thiệu sản phẩm và dịch vụ của WINDUCA, không phải báo giá hay cam kết hợp đồng. Chi phí
+        Nội dung trên website nhằm giới thiệu sản phẩm và dịch vụ của GERTIO, không phải báo giá hay cam kết hợp đồng. Chi phí
         phụ thuộc vào bản vẽ và yêu cầu cụ thể, được xác nhận trực tiếp với anh chị.
       </p>
 
@@ -29,12 +29,12 @@ export default function DieuKhoan() {
       <h2>4. Tệp kỹ thuật (DWG, BIM, PDF)</h2>
       <ul>
         <li>Được dùng cho mục đích thiết kế và thi công công trình của anh chị.</li>
-        <li>Không bán lại, không đăng lại công khai khi chưa có sự đồng ý của WINDUCA.</li>
+        <li>Không bán lại, không đăng lại công khai khi chưa có sự đồng ý của GERTIO.</li>
         <li>Chi tiết và giải pháp là tham khảo; kiến trúc sư chịu trách nhiệm thiết kế cuối cùng.</li>
       </ul>
 
       <h2>5. Sở hữu trí tuệ</h2>
-      <p>Tên WINDUCA, biểu tượng và nội dung trên website thuộc quyền của WINDUCA. Vui lòng không sao chép khi chưa được phép.</p>
+      <p>Tên GERTIO, biểu tượng và nội dung trên website thuộc quyền của GERTIO. Vui lòng không sao chép khi chưa được phép.</p>
 
       <h2>6. Giới hạn trách nhiệm</h2>
       <p>

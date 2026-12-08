@@ -13,7 +13,7 @@ export const HERO_VIDEO: string | null = null; // ví dụ "/images/hero.mp4" (m
 export const HOTLINE = "0947 686 668";
 export const HOTLINE_TEL = "tel:0947686668";
 
-export const EMAIL = "info@winduca.com";
+export const EMAIL = "info@gertio.com";
 
 /** Số liệu chạy GIẢ ĐỊNH theo yêu cầu của anh Huy (10/11/2026). Thay bằng số thật khi có xác nhận. */
 export const SO_LIEU_GIA_DINH = [
@@ -29,7 +29,7 @@ export const MANG_XA_HOI = [
   { id: "tiktok", ten: "TikTok", url: "" },
   { id: "zalo", ten: "Zalo", url: "https://zalo.me/0947686668" },
 ];
-export const DIA_CHI = "Tòa nhà VinaKIN Building, 280A5 Lương Định Của, Bình Trưng, Hồ Chí Minh";
+export const DIA_CHI = "280A5 Lương Định Của, Bình Trưng, Hồ Chí Minh";
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DIA_CHI)}`;
 
 export const MENU = [
@@ -58,12 +58,12 @@ export const MENU_CHINH: MucMenu[] = [
     label: "Hệ cửa",
     // 6 loại hệ của trang /he-cua, bấm vào là lọc sẵn. `so` = số hệ (tính 11/11/2026 từ he-cua-du-lieu.ts; cập nhật khi thêm hệ).
     con: [
-      { href: "/he-cua?h=w", label: "Cửa sổ", so: 45, anh: "/images/he-cua/mau-goc/civro-xw65-g1.webp" },
-      { href: "/he-cua?h=d", label: "Cửa đi", so: 27, anh: "/images/he-cua/mau-goc/civro-xd65-g1.webp" },
-      { href: "/he-cua?h=s", label: "Cửa trượt", so: 31, anh: "/images/he-cua/mau-goc/civro-pd65-enfini-pro-g1.webp" },
-      { href: "/he-cua?h=l", label: "Nâng trượt", so: 9, anh: "/images/he-cua/mau-goc/romadio-rd120ls-ss-g1.webp" },
-      { href: "/he-cua?h=f", label: "Xếp gấp", so: 3, anh: "/images/he-cua/mau-goc/romadio-rd80fd-g1.webp" },
-      { href: "/he-cua?h=v", label: "Vách kính", so: 4, anh: "/images/he-cua/mau-goc/romadio-rct65-g1.webp" },
+      { href: "/he-cua?h=w", label: "Cửa sổ", so: 13, anh: "/images/he-cua-gertio/gertio-nw90-3d.webp" },
+      { href: "/he-cua?h=d", label: "Cửa đi", so: 23, anh: "/images/he-cua-gertio/gertio-xd70ou-3d.webp" },
+      { href: "/he-cua?h=s", label: "Cửa trượt", so: 14, anh: "/images/he-cua-gertio/gertio-nd185ss-3d.webp" },
+      { href: "/he-cua?h=l", label: "Nâng trượt", so: 7, anh: "/images/he-cua-gertio/gertio-nd185ls-3d.webp" },
+      { href: "/he-cua?h=f", label: "Xếp gấp", so: 1, anh: "/images/he-cua-gertio/gertio-xdf120ls-3d.webp" },
+      { href: "/he-cua?h=v", label: "Vách kính", so: 2, anh: "/images/he-cua-gertio/gertio-xcw65-3d.webp" },
     ],
   },
   {
@@ -81,7 +81,7 @@ export const MENU_CHINH: MucMenu[] = [
     href: "/cong-trinh",
     label: "Công trình",
     con: [
-      { href: "/cong-trinh", label: "WINDUCA Projects" },
+      { href: "/cong-trinh", label: "GERTIO Projects" },
       { href: "/cong-trinh#cam-hung", label: "Cảm hứng kiến trúc" },
     ],
   },
@@ -246,7 +246,7 @@ export const CONG_TRINH_MINH_HOA: CongTrinhMinhHoa[] = [
 
 export const FAQ_CHUNG = [
   {
-    q: "WINDUCA có báo giá trên website không?",
+    q: "GERTIO có báo giá trên website không?",
     a: "Chi phí phụ thuộc vào bản vẽ và yêu cầu cụ thể của từng công trình, nên chúng tôi không đăng giá trên website. Anh chị gửi bản vẽ hoặc đăng ký tư vấn để đội kỹ thuật bóc tách và phản hồi.",
   },
   {
@@ -262,11 +262,11 @@ export const FAQ_CHUNG = [
     a: "Bản vẽ chỉ dùng để tư vấn cho đúng công trình đó, không chia sẻ cho bên thứ ba và được xóa sau 30 ngày. Anh chị có thể yêu cầu xóa sớm bất cứ lúc nào.",
   },
   {
-    q: "Cửa của WINDUCA được gia công ở đâu?",
-    a: "Bộ cửa được gia công chính xác theo bản vẽ tại xưởng WINDUCA, rồi lắp đặt tại công trình.",
+    q: "Cửa của GERTIO được gia công ở đâu?",
+    a: "Bộ cửa được gia công chính xác theo bản vẽ tại xưởng GERTIO, rồi lắp đặt tại công trình.",
   },
   {
     q: "Bảo hành và bảo trì thế nào?",
-    a: "Bảo hành và bảo trì theo chính sách công bố của WINDUCA. Thời hạn cụ thể sẽ được cập nhật khi có xác nhận.",
+    a: "Bảo hành và bảo trì theo chính sách công bố của GERTIO. Thời hạn cụ thể sẽ được cập nhật khi có xác nhận.",
   },
 ];

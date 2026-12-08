@@ -9,12 +9,12 @@
 <p>Có những công trình không đi theo lối mòn: mặt kính cong, góc cắt xiên, kích thước vượt khuôn mẫu. Ở đó, hệ cửa tiêu chuẩn chỉ là điểm khởi đầu và phần còn lại được hoàn thiện bằng chi tiết riêng theo ý đồ của kiến trúc sư.</p><p>Loại công trình này đòi hỏi phối hợp chặt chẽ giữa kiến trúc sư, nhà thầu và đội kỹ thuật ngay từ sớm. Phương án thi công, lắp đặt và dung sai càng được làm rõ sớm thì rủi ro phát sinh càng ít.</p><blockquote>Công trình đặc thù cần một người đối thoại, không chỉ một nhà cung cấp.</blockquote>
 [/col]
 [col span="5" span__sm="12"]
-<img src="{{ANH:giai-phap/cong-trinh-dac-thu-2.webp}}" alt="Mặt đứng kính cong của một công trình đặc thù"/><p class="wd-chu-thich">Mặt đứng kính cong của một công trình đặc thù. Ảnh minh họa, nguồn Pexels, không phải công trình của WINDUCA.</p>
+<img src="{{ANH:giai-phap/cong-trinh-dac-thu-2.webp}}" alt="Mặt đứng kính cong của một công trình đặc thù"/><p class="wd-chu-thich">Mặt đứng kính cong của một công trình đặc thù. Ảnh minh họa, nguồn Pexels, không phải công trình của GERTIO.</p>
 <h3>Không gian thường gặp</h3><ul><li>Hình khối, góc cắt hoặc kích thước ngoài tiêu chuẩn.</li><li>Cần chi tiết riêng theo bản vẽ của kiến trúc sư.</li><li>Phối hợp chặt chẽ giữa kiến trúc sư, nhà thầu và đội kỹ thuật.</li><li>Cân nhắc phương án thi công và lắp đặt từ sớm.</li></ul>
 [/col]
 [/row]
 [/section]
-[section bg_color="#f5f3ee" padding="60px"]
+[section bg_color="#f4f1ea" padding="60px"]
 [row]
 [col span="12"]
 <h2>Cân nhắc khi thiết kế</h2>
@@ -31,7 +31,7 @@
 [/col]
 [/row]
 [/section]
-[section bg_color="#f5f3ee" padding="60px"]
+[section bg_color="#f4f1ea" padding="60px"]
 [row]
 [col span="12"]
 <h2>Từ bản vẽ đến nghiệm thu</h2>
@@ -43,15 +43,15 @@
 [row h_align="center"]
 [col span="8" span__sm="12"]
 <h2>Câu hỏi thường gặp</h2>
-<h3>Công trình có hình khối đặc biệt có làm được không?</h3><p>Tùy bản vẽ cụ thể. Đội kỹ thuật sẽ xem xét và trao đổi phương án khả thi trước khi đề xuất hướng triển khai.</p><h3>Nên liên hệ ở giai đoạn nào của dự án?</h3><p>Càng sớm càng tốt, lý tưởng là giai đoạn thiết kế cơ sở hoặc kỹ thuật. Khi đó có thể tối ưu chi tiết thay vì xử lý lại sau.</p><h3>Kiến trúc sư có làm việc trực tiếp với đội kỹ thuật không?</h3><p>Có. WINDUCA sắp xếp để kiến trúc sư trao đổi trực tiếp với đội kỹ thuật về chi tiết và phương án triển khai.</p>
+<h3>Công trình có hình khối đặc biệt có làm được không?</h3><p>Tùy bản vẽ cụ thể. Đội kỹ thuật sẽ xem xét và trao đổi phương án khả thi trước khi đề xuất hướng triển khai.</p><h3>Nên liên hệ ở giai đoạn nào của dự án?</h3><p>Càng sớm càng tốt, lý tưởng là giai đoạn thiết kế cơ sở hoặc kỹ thuật. Khi đó có thể tối ưu chi tiết thay vì xử lý lại sau.</p><h3>Kiến trúc sư có làm việc trực tiếp với đội kỹ thuật không?</h3><p>Có. GERTIO sắp xếp để kiến trúc sư trao đổi trực tiếp với đội kỹ thuật về chi tiết và phương án triển khai.</p>
 [/col]
 [/row]
 [/section]
-[section bg_color="#231f20" dark="true" padding="60px"]
+[section bg_color="#2b2b2d" dark="true" padding="60px"]
 [row h_align="center"]
 [col span="9" span__sm="12" align="center"]
 <h2>Gửi bản vẽ, nhận đề xuất giải pháp phù hợp</h2>
-<p>Đội kỹ thuật WINDUCA xem bản vẽ và phản hồi hướng triển khai.</p>
+<p>Đội kỹ thuật GERTIO xem bản vẽ và phản hồi hướng triển khai.</p>
 [button text="Gửi bản vẽ để tư vấn" style="primary" radius="99" link="/danh-cho-kts/#tu-van"][button text="Liên hệ tư vấn" style="outline" radius="99" link="/lien-he/"]
 [/col]
 [/row]

@@ -278,7 +278,7 @@ export function BuocSoSanh({ ds, bo, moBang, veDanhSach }: { ds: HeCua[]; bo: (r
       </div>
       <div className="rounded-[18px] border border-[#e3e7ec] bg-white p-6">
         <h3 className="text-[1.15rem] font-bold">Bước tiếp theo</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-[#697280]">Số liệu do hãng công bố, mang tính tham khảo. Chuyên viên WINDUCA giúp chọn đúng hệ theo bản vẽ và cấu hình công trình.</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-[#697280]">Số liệu do hãng công bố, mang tính tham khảo. Chuyên viên GERTIO giúp chọn đúng hệ theo bản vẽ và cấu hình công trình.</p>
         <div className="mt-5 flex flex-col gap-3">
           <button type="button" onClick={moBang} disabled={ds.length < 2} className="nut nut-chinh disabled:opacity-50">
             Mở bảng so sánh {ds.length > 1 ? `(${ds.length} hệ)` : ""}

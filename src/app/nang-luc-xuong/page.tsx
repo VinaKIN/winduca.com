@@ -5,8 +5,8 @@ import { KhungAnh, KhungAnhChong } from "@/components/KhungAnh";
 import { PageHero, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Năng lực & Xưởng gia công | WINDUCA",
-  description: "Xưởng gia công WINDUCA: từ bản vẽ đến bộ cửa hoàn chỉnh, gia công chính xác theo bản vẽ kiến trúc sư.",
+  title: "Năng lực & Xưởng gia công | GERTIO",
+  description: "Xưởng gia công GERTIO: từ bản vẽ đến bộ cửa hoàn chỉnh, gia công chính xác theo bản vẽ kiến trúc sư.",
 };
 
 // 7 bước (chốt 09/11/2026). Chỉ mô tả định tính; không số liệu, không thiết bị, không thời gian.
@@ -33,9 +33,9 @@ export default function NangLucXuong() {
       <PageHero
         anhPhai="/images/xuong/xuong-chan-dung.webp"
         viTriAnh="center 22%"
-        chuThichAnh="Xưởng gia công WINDUCA"
+        chuThichAnh="Xưởng gia công GERTIO"
         soAnh="FIG. 00"
-        nhan="Xưởng gia công WINDUCA · Trung tâm sản xuất chính xác"
+        nhan="Xưởng gia công GERTIO · Trung tâm sản xuất chính xác"
         tieuDe="Mỗi bộ cửa bắt đầu từ một bản vẽ."
         moTa="Gia công chính xác theo bản vẽ kiến trúc sư, rồi lắp đặt tại công trình."
       >
@@ -44,7 +44,7 @@ export default function NangLucXuong() {
         </Link>
       </PageHero>
 
-      <Section tone="sang" nhan="Từ bản vẽ đến bộ cửa" tieuDe="Bảy bước của một bộ cửa WINDUCA.">
+      <Section tone="sang" nhan="Từ bản vẽ đến bộ cửa" tieuDe="Bảy bước của một bộ cửa GERTIO.">
         <ol className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
           {BUOC.map(([t, m], i) => (
             <li key={t} className="relative border-t border-accent pt-8">
@@ -131,7 +131,7 @@ export default function NangLucXuong() {
             </div>
           </div>
 <Hien>
-            <KhungAnh src="/images/xuong/tay-nghe-phu-kien.webp" alt="Kiểm tra tay nắm tại xưởng WINDUCA" chuThich="Kiểm tra bề mặt tay nắm" tyLe="aspect-[16/10]" viTri="center 35%" so="FIG. 02" diem={{ x: "44%", y: "48%", nhan: "Bề mặt tay nắm" }} />
+            <KhungAnh src="/images/xuong/tay-nghe-phu-kien.webp" alt="Kiểm tra tay nắm tại xưởng GERTIO" chuThich="Kiểm tra bề mặt tay nắm" tyLe="aspect-[16/10]" viTri="center 35%" so="FIG. 02" diem={{ x: "44%", y: "48%", nhan: "Bề mặt tay nắm" }} />
           </Hien>
         </div>
       </Section>

@@ -2,14 +2,14 @@
 [row]
 [col span="12"]
 <h2>Công trình</h2>
-             <p>Công trình thực tế của WINDUCA đang được cập nhật. Các ảnh dưới đây là cảm hứng kiến trúc, không phải công trình do WINDUCA thực hiện.</p>
+             <p>Công trình thực tế của GERTIO đang được cập nhật. Các ảnh dưới đây là cảm hứng kiến trúc, không phải công trình do GERTIO thực hiện.</p>
 [ux_html]<div class="wd-luoi-3"><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-01.webp}}" alt=""/><div class="wd-the-than"><h3>Biệt thự ven biển</h3><p>Miền Trung · Cửa trượt nâng. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-02.webp}}" alt=""/><div class="wd-the-than"><h3>Khách sạn trung tâm</h3><p>Miền Nam · Cửa xếp trượt. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-03.webp}}" alt=""/><div class="wd-the-than"><h3>Biệt thự vườn</h3><p>Miền Bắc · Cửa đi mở quay. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-04.webp}}" alt=""/><div class="wd-the-than"><h3>Nhà phố cải tạo</h3><p>Miền Bắc · Cửa sổ. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-05.webp}}" alt=""/><div class="wd-the-than"><h3>Biệt thự hồ bơi</h3><p>Miền Nam · Cửa trượt nâng. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-06.webp}}" alt=""/><div class="wd-the-than"><h3>Resort nghỉ dưỡng</h3><p>Miền Bắc · Cửa xếp trượt. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-07.webp}}" alt=""/><div class="wd-the-than"><h3>Biệt thự đồi</h3><p>Miền Trung · Cửa trượt nâng. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-08.webp}}" alt=""/><div class="wd-the-than"><h3>Nhà phố mặt tiền kính</h3><p>Miền Nam · Cửa đi mở quay. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-09.webp}}" alt=""/><div class="wd-the-than"><h3>Biệt thự nghỉ dưỡng</h3><p>Miền Trung · Cửa xếp trượt. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-10.webp}}" alt=""/><div class="wd-the-than"><h3>Khách sạn ven biển</h3><p>Miền Nam · Cửa trượt nâng. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-11.webp}}" alt=""/><div class="wd-the-than"><h3>Biệt thự ven sông</h3><p>Miền Nam · Cửa đi mở quay. Ảnh cảm hứng kiến trúc.</p></div></div><div class="wd-the"><img src="{{ANH:architecture/cong-trinh-12.webp}}" alt=""/><div class="wd-the-than"><h3>Nhà phố hiện đại</h3><p>Miền Bắc · Cửa sổ. Ảnh cảm hứng kiến trúc.</p></div></div></div>[/ux_html]
   
 [/col]
 [/row]
 [/section]
 
-[section bg_color="#231f20" dark="true" padding="60px"]
+[section bg_color="#2b2b2d" dark="true" padding="60px"]
 [row h_align="center"]
 [col span="9" span__sm="12" align="center"]
 <h2>Công trình của bạn là câu chuyện tiếp theo</h2>

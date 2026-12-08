@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CamOn } from "@/components/CamOn";
 
-export const metadata: Metadata = { title: "Cảm ơn | WINDUCA" };
+export const metadata: Metadata = { title: "Cảm ơn | GERTIO" };
 
 export default function CamOnPage() {
   return (

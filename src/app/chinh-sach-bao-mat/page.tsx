@@ -3,14 +3,14 @@ import Link from "next/link";
 import { ChinhSach } from "@/components/ChinhSach";
 import { DIA_CHI, EMAIL } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Chính sách bảo mật | WINDUCA" };
+export const metadata: Metadata = { title: "Chính sách bảo mật | GERTIO" };
 
 export default function ChinhSachBaoMat() {
   return (
     <ChinhSach tieuDe="Chính sách bảo mật" capNhat="09/11/2026 (bản nháp)">
       <p>
         Chính sách này giải thích chúng tôi thu thập, sử dụng và bảo vệ thông tin
-        cá nhân của anh chị khi sử dụng website winduca.com, theo quy định về bảo vệ dữ liệu cá nhân của Việt Nam (Nghị định
+        cá nhân của anh chị khi sử dụng website gertio.com, theo quy định về bảo vệ dữ liệu cá nhân của Việt Nam (Nghị định
         13/2023/NĐ-CP).
       </p>
 
@@ -34,7 +34,7 @@ export default function ChinhSachBaoMat() {
       <h2>3. Nơi lưu trữ và thời hạn</h2>
       <p>
         Website không lưu thông tin liên hệ của anh chị trên máy chủ web. Thông tin được chuyển tiếp và lưu trong hệ thống nội
-        bộ của WINDUCA có mã hóa, chỉ nhân sự được phân quyền mới truy cập. Thời hạn lưu: 12 tháng kể từ lần liên hệ cuối.
+        bộ của GERTIO có mã hóa, chỉ nhân sự được phân quyền mới truy cập. Thời hạn lưu: 12 tháng kể từ lần liên hệ cuối.
         Bản vẽ gửi để tư vấn được lưu 30 ngày rồi xóa; anh chị có thể yêu cầu xóa sớm.
       </p>
 
@@ -55,7 +55,7 @@ export default function ChinhSachBaoMat() {
 
       <h2>6. Thông tin liên hệ</h2>
       <p>
-        WINDUCA — [CHỖ TRỐNG] tên pháp nhân, mã số thuế. Địa chỉ: {DIA_CHI}. Hotline: 0947 686 668. Email: {EMAIL}.
+        GERTIO — [CHỖ TRỐNG] tên pháp nhân, mã số thuế. Địa chỉ: {DIA_CHI}. Hotline: 0947 686 668. Email: {EMAIL}.
       </p>
     </ChinhSach>
   );

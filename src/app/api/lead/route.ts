@@ -85,7 +85,7 @@ export async function POST(request: Request) {
   const ma = `${TIEN_TO[loai]}-${String(Math.floor(1000 + Math.random() * 9000))}`;
   fd.delete("website");
   fd.set("ma", ma);
-  fd.set("nguon", "winduca.com");
+  fd.set("nguon", "gertio.com");
 
   try {
     const r = await fetch(url, {

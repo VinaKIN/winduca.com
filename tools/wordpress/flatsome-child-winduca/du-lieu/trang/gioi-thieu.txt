@@ -1,6 +1,6 @@
 [ux_banner height="420px" height__sm="360px" bg="{{ANH:khung-cua-nhom-xem.jpg}}" bg_overlay="rgba(35,31,32,0.62)" class="wd-hero"]
 [text_box text_align="left" position_x="5" position_y="50" width="70" width__sm="100"]
-    <span class="wd-nhan">Giới thiệu</span><h1>WINDUCA – Premium Window &amp; Door</h1>
+    <span class="wd-nhan">Giới thiệu</span><h1>GERTIO – Premium Window &amp; Door</h1>
 <p>Giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện.</p>
     
 [/text_box]
@@ -13,7 +13,7 @@
  <h2>Cánh cửa là một phần của  kiến trúc. </h2>
      
    
-     <p>WINDUCA theo đuổi cửa nhôm kính như một thành phần của kiến trúc: đường nét mảnh, khẩu độ lớn, vận hành êm và đồng bộ từ hệ nhôm đến thi công.</p>
+     <p>GERTIO theo đuổi cửa nhôm kính như một thành phần của kiến trúc: đường nét mảnh, khẩu độ lớn, vận hành êm và đồng bộ từ hệ nhôm đến thi công.</p>
 <p>Chúng tôi làm việc cùng chủ nhà, kiến trúc sư và nhà thầu để mỗi bộ cửa đúng với bản vẽ và đúng với không gian sống mà nó thuộc về.</p>
     
 [/col]
@@ -29,14 +29,14 @@
 [col span="12"]
      <p>Tầm nhìn &amp; giá trị</p>
  <h2>Điều chúng tôi theo đuổi</h2>
-<p>Ba điều dẫn dắt cách WINDUCA làm việc với chủ nhà, kiến trúc sư và nhà thầu, từ bản vẽ đầu tiên đến ngày bàn giao.</p>
+<p>Ba điều dẫn dắt cách GERTIO làm việc với chủ nhà, kiến trúc sư và nhà thầu, từ bản vẽ đầu tiên đến ngày bàn giao.</p>
  [ux_html]<div class="wd-luoi-3"><div class="wd-the"><div class="wd-the-than"><h3>Tầm nhìn</h3><p>Trở thành đối tác giải pháp cửa nhôm kính kiến trúc đáng tin cậy của chủ nhà, kiến trúc sư và nhà thầu.</p></div></div><div class="wd-the"><div class="wd-the-than"><h3>Sứ mệnh</h3><p>Mang đến giải pháp cửa đồng bộ, đúng bản vẽ, từ tư vấn đến thi công và hậu mãi.</p></div></div><div class="wd-the"><div class="wd-the-than"><h3>Giá trị</h3><p>Chính xác trong từng chi tiết. Đồng bộ từ hệ nhôm đến thi công. Minh bạch trong thông tin.</p></div></div></div>[/ux_html]
    
 [/col]
 [/row]
 [/section]
 
-[section bg_color="#231f20" dark="true" padding="60px"]
+[section bg_color="#2b2b2d" dark="true" padding="60px"]
 [row h_align="center"]
 [col span="9" span__sm="12" align="center"]
 <p>03 · Cấu tạo</p>
@@ -50,7 +50,7 @@
 [/row]
 [/section]
 
-[section bg_color="#231f20" dark="true" padding="60px"]
+[section bg_color="#2b2b2d" dark="true" padding="60px"]
 [row h_align="center"]
 [col span="9" span__sm="12" align="center"]
 <span class="wd-nhan">Giải pháp đồng bộ</span><h2>Một giải pháp. Đồng bộ từng thành phần. </h2>
@@ -93,10 +93,10 @@
 [/row]
 [/section]
 
-[section bg_color="#231f20" dark="true" padding="60px"]
+[section bg_color="#2b2b2d" dark="true" padding="60px"]
 [row h_align="center"]
 [col span="9" span__sm="12" align="center"]
-<span class="wd-nhan">Kết nối với WINDUCA</span><h2>Cùng trao đổi về  công trình của bạn. </h2>
+<span class="wd-nhan">Kết nối với GERTIO</span><h2>Cùng trao đổi về  công trình của bạn. </h2>
  [button text="Liên hệ tư vấn" style="primary" radius="99" link="/lien-he/"][button text="Xem giải pháp theo công trình" style="outline" radius="99" link="/giai-phap/"]    
 [/col]
 [/row]

@@ -8,7 +8,7 @@ import { CONG_TRINH_MINH_HOA, KIEU_CUA, LOAI_DU_AN } from "@/lib/site";
 
 /**
  * Cảm hứng kiến trúc: bộ lọc gọn một hàng, gallery lệch (ảnh đầu to), hover hiện chi tiết.
- * Đây là ảnh cảm hứng, KHÔNG phải công trình do WINDUCA thực hiện.
+ * Đây là ảnh cảm hứng, KHÔNG phải công trình do GERTIO thực hiện.
  */
 export function CongTrinhLuoi() {
   const [loai, setLoai] = useState("Tất cả");

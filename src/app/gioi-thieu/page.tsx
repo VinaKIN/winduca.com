@@ -9,8 +9,8 @@ import { QuyTrinhTuongTac } from "@/components/QuyTrinhTuongTac";
 import { PageHero, Wrap } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Giới thiệu | WINDUCA",
-  description: "WINDUCA: giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện.",
+  title: "Giới thiệu | GERTIO",
+  description: "GERTIO: giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện.",
 };
 
 /**
@@ -41,7 +41,7 @@ export default function GioiThieu() {
       <PageHero
         congNghe
         nhan="Giới thiệu"
-        tieuDe="WINDUCA – Premium Window & Door"
+        tieuDe="GERTIO – Premium Window & Door"
         moTa="Giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện."
         anh="/images/khung-cua-nhom-xem.jpg"
       />
@@ -65,7 +65,7 @@ export default function GioiThieu() {
             </Hien>
             <Hien tre={200} className="space-y-4">
               <p className="text-lg text-white/90">
-                WINDUCA theo đuổi cửa nhôm kính như một thành phần của kiến trúc: đường nét mảnh, khẩu độ lớn, vận hành êm và đồng bộ từ hệ nhôm đến thi công.
+                GERTIO theo đuổi cửa nhôm kính như một thành phần của kiến trúc: đường nét mảnh, khẩu độ lớn, vận hành êm và đồng bộ từ hệ nhôm đến thi công.
               </p>
               <p className="text-base text-white/70">
                 Chúng tôi làm việc cùng chủ nhà, kiến trúc sư và nhà thầu để mỗi bộ cửa đúng với bản vẽ và đúng với không gian sống mà nó thuộc về.
@@ -83,7 +83,7 @@ export default function GioiThieu() {
             <h2 className="mt-4 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light leading-[1.15] tracking-[-0.01em]">Điều chúng tôi theo đuổi</h2>
             <span className="gach-do mt-5" aria-hidden="true" />
             <p className="mt-5 max-w-md text-base font-light leading-relaxed text-white/75">
-              Ba điều dẫn dắt cách WINDUCA làm việc với chủ nhà, kiến trúc sư và nhà thầu, từ bản vẽ đầu tiên đến ngày bàn giao.
+              Ba điều dẫn dắt cách GERTIO làm việc với chủ nhà, kiến trúc sư và nhà thầu, từ bản vẽ đầu tiên đến ngày bàn giao.
             </p>
           </Hien>
           <ul className="space-y-4">
@@ -130,7 +130,7 @@ export default function GioiThieu() {
         <div className="luoi-ban-ve-toi pointer-events-none absolute inset-0" aria-hidden="true" />
         <Wrap className="relative">
           <Hien>
-            <p className="nhan-muc text-accent">Kết nối với WINDUCA</p>
+            <p className="nhan-muc text-accent">Kết nối với GERTIO</p>
             <h2 className="mt-3 max-w-3xl text-[clamp(1.75rem,3vw,2.75rem)] font-light leading-[1.12] tracking-[-0.01em]">
               Cùng trao đổi về <span className="font-semibold">công trình của bạn.</span>
             </h2>

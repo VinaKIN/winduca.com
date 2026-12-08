@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker nhận biểu mẫu WINDUCA (thay /api/lead khi web chạy tĩnh trên GitHub Pages).
+ * Cloudflare Worker nhận biểu mẫu GERTIO (thay /api/lead khi web chạy tĩnh trên GitHub Pages).
  *
  * NGUYÊN TẮC DỮ LIỆU KHÁCH (quy tắc dữ liệu khách):
  * - Worker KHÔNG lưu và KHÔNG ghi log tên, SĐT, email, bản vẽ.
@@ -68,7 +68,7 @@ async function thongBao(env, ma, loai) {
       fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: env.NOTIFY_EMAIL_FROM, to: [env.NOTIFY_EMAIL_TO], subject: `WINDUCA: ${ma}`, text }),
+        body: JSON.stringify({ from: env.NOTIFY_EMAIL_FROM, to: [env.NOTIFY_EMAIL_TO], subject: `GERTIO: ${ma}`, text }),
       }),
     );
   }
@@ -114,7 +114,7 @@ export default {
     fd.delete("website");
     fd.delete("cf-turnstile-response");
     fd.set("ma", ma);
-    fd.set("nguon", "winduca.com");
+    fd.set("nguon", "gertio.com");
 
     try {
       const r = await fetch(env.LEAD_WEBHOOK_URL, {

@@ -1,5 +1,5 @@
-// Đóng gói website WINDUCA thành thư mục TĨNH để đưa lên hosting dùng chung (cPanel/Apache) ở GỐC tên miền.
-// Chạy từ gốc repo:  npm run dong-goi -- --url https://winduca.com [--lead https://...workers.dev] [--ga G-XXXX] [--indexable]
+// Đóng gói website GERTIO thành thư mục TĨNH để đưa lên hosting dùng chung (cPanel/Apache) ở GỐC tên miền.
+// Chạy từ gốc repo:  npm run dong-goi -- --url https://gertio.com [--lead https://...workers.dev] [--ga G-XXXX] [--indexable]
 // Kết quả: dist/winduca-hosting/ (đưa nội dung thư mục này lên hosting) và dist/winduca-hosting.zip.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, renameSync, rmSync, writeFileSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -16,7 +16,7 @@ const arg = (ten) => {
 };
 const url = (arg("--url") ?? "").replace(/\/+$/, "");
 if (!/^https:\/\/[a-z0-9.-]+$/i.test(url)) {
-  console.error("Thiếu hoặc sai --url. Ví dụ: npm run dong-goi -- --url https://winduca.com");
+  console.error("Thiếu hoặc sai --url. Ví dụ: npm run dong-goi -- --url https://gertio.com");
   process.exit(1);
 }
 const lead = arg("--lead") ?? "";
@@ -79,7 +79,7 @@ let loi = 0;
     if (f.isDirectory()) quet(p);
     else if (/\.(html|txt|xml|json)$/.test(f.name) && statSync(p).size < 3e6) {
       const t = readFileSync(p, "utf8");
-      if (t.includes("vinakin.github.io") || t.includes('"/winduca.com/')) {
+      if (t.includes("vinakin.github.io") || t.includes('"/gertio.com/')) {
         console.warn("Còn đường dẫn GitHub Pages trong:", p);
         loi++;
       }

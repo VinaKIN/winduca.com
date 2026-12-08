@@ -30,7 +30,7 @@ add_filter('category_link', function ($link, $id) {
 
 // Hộp nhập cho nhóm biên tập: kết luận "Tóm lại" và kiểu ảnh
 add_action('add_meta_boxes', function () {
-    add_meta_box('wd_bai', 'Thông tin bài WINDUCA', function ($p) {
+    add_meta_box('wd_bai', 'Thông tin bài GERTIO', function ($p) {
         wp_nonce_field('wd_bai', 'wd_bai_n');
         $k = get_post_meta($p->ID, 'wd_ket_luan', true);
         $kieu = get_post_meta($p->ID, 'wd_kieu', true);
@@ -55,7 +55,7 @@ add_action('pre_get_posts', function ($q) {
 function winduca_muc_tin_tuc() {
     return [
         'kien-thuc' => ['Kiến thức', 'Bài chuyên môn về kiến trúc, công nghệ cửa, vật liệu và kỹ thuật.'],
-        'hoat-dong' => ['Tin hoạt động', 'Ra mắt, triển lãm, hợp tác và hoạt động của WINDUCA.'],
+        'hoat-dong' => ['Tin hoạt động', 'Ra mắt, triển lãm, hợp tác và hoạt động của GERTIO.'],
         'cong-trinh' => ['Câu chuyện công trình', 'Công trình và giải pháp triển khai, khi có sự đồng ý của chủ đầu tư.'],
         'tai-lieu' => ['Tài liệu', 'Catalog, hồ sơ kỹ thuật và bảng màu khi đã được kiểm duyệt.'],
     ];
@@ -70,11 +70,11 @@ function winduca_se_co() {
 }
 function winduca_mau_chu_de($ten) {
     $m = [
-        'Kiến trúc và thiết kế' => ['#b8122b', '#e31937'],
+        'Kiến trúc và thiết kế' => ['#5f1721', '#7b1e2b'],
         'Vật liệu và kỹ thuật' => ['#2f5d80', '#4f86b0'],
         'Công nghệ cửa' => ['#8a5a12', '#d19a2e'],
     ];
-    return $m[$ten] ?? ['#b8122b', '#e31937'];
+    return $m[$ten] ?? ['#5f1721', '#7b1e2b'];
 }
 function winduca_chu_de($id) {
     $t = get_the_terms($id, 'chu-de');
@@ -144,12 +144,12 @@ function winduca_trang_tin_tuc($muc = null) {
       <div class="mx-auto w-full max-w-[1440px] px-5 md:px-10">
         <div class="the-hien">
           <div class="flex items-center justify-between gap-4 pb-5 text-[13px] font-medium tracking-[0.02em] text-than-chi/70">
-            <span class="inline-flex items-center gap-3"><i class="h-px w-8 bg-accent" aria-hidden="true"></i>WINDUCA · Tin tức</span>
+            <span class="inline-flex items-center gap-3"><i class="h-px w-8 bg-accent" aria-hidden="true"></i>GERTIO · Tin tức</span>
             <span class="hidden sm:inline"><?php echo esc_html($m ? $m[0] : 'Kiến thức · Hoạt động · Công trình · Tài liệu'); ?></span>
           </div>
           <div class="grid gap-6 pb-10 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-14">
             <h1 class="text-[clamp(2.3rem,5.4vw,4.6rem)] font-light leading-[1.04] tracking-[-0.02em] [text-wrap:balance]">
-              <?php if ($m) : ?><span class="font-semibold"><?php echo esc_html($m[0]); ?></span> của WINDUCA<?php else : ?>Tin tức và <span class="font-semibold">kiến thức.</span><?php endif; ?>
+              <?php if ($m) : ?><span class="font-semibold"><?php echo esc_html($m[0]); ?></span> của GERTIO<?php else : ?>Tin tức và <span class="font-semibold">kiến thức.</span><?php endif; ?>
             </h1>
             <p class="max-w-md text-[16px] leading-relaxed text-than-chi/75 md:justify-self-end"><?php echo esc_html($m ? $m[1] : 'Bài chuyên môn về kiến trúc, công nghệ cửa và vật liệu, viết gọn và dễ đọc. Chọn chuyên mục hoặc tìm theo từ khóa.'); ?></p>
           </div>
@@ -272,7 +272,7 @@ function winduca_trang_tin_tuc($muc = null) {
         <div class="flex flex-wrap items-end justify-between gap-8">
           <div>
             <h2 class="max-w-2xl text-[clamp(1.6rem,2.8vw,2.4rem)] font-semibold leading-tight">Cần hỏi thêm về cửa cho công trình của bạn?</h2>
-            <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-white/80">Gửi bản vẽ hoặc mô tả không gian, đội kỹ thuật WINDUCA sẽ phản hồi hướng triển khai.</p>
+            <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-white/80">Gửi bản vẽ hoặc mô tả không gian, đội kỹ thuật GERTIO sẽ phản hồi hướng triển khai.</p>
           </div>
           <div class="flex flex-wrap gap-3">
             <a href="<?php echo $url('/danh-cho-kts/#tu-van'); ?>" class="nut nut-chinh">Gửi bản vẽ để tư vấn</a>

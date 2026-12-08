@@ -32,7 +32,7 @@ export function Footer() {
               <div className="grid gap-6 md:grid-cols-[0.9fr_1.3fr] md:items-center">
                 <h2 className="text-[clamp(1.75rem,3.2vw,2.75rem)] font-light leading-[1.12]">
                   Trải nghiệm
-                  <span className="block">không gian WINDUCA</span>
+                  <span className="block">không gian GERTIO</span>
                 </h2>
                 <div>
                 <ul className="grid gap-x-6 gap-y-3.5 text-[15px] font-medium sm:grid-cols-2">
@@ -72,8 +72,8 @@ export function Footer() {
             <div className="flex flex-col justify-between gap-6">
               <div className="w-fit">
                 <Image
-                  src={asset("/brand/WINDUCA-ngang-am-ban-trong.svg")}
-                  alt="WINDUCA"
+                  src={asset("/brand/GERTIO-ngang-trang.svg")}
+                  alt="GERTIO"
                   width={677}
                   height={102}
                   className="h-auto w-[280px] md:w-[360px]"
@@ -136,7 +136,7 @@ export function Footer() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-5 text-[15px] font-light text-white/70 before:mb-0 before:block before:h-px before:w-full before:bg-white/15">
-            <p>Copyright © 2026 WINDUCA. All rights reserved.</p>
+            <p>Copyright © 2026 GERTIO. All rights reserved.</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2 pr-16 text-sm">
               <li>
                 <Link href="/chinh-sach-bao-mat" className="inline-block py-2.5 hover:text-white">

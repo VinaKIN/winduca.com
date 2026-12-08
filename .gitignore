@@ -45,3 +45,8 @@ next-env.d.ts
 !.env.example
 
 _luu-tru/
+
+# Gói plugin GERTIO Front sinh ra từ npm run dong-goi (không đưa lên git)
+/tools/wordpress/*.zip
+/tools/wordpress/gertio-front/site/
+/tools/wordpress/gertio-front-anh/site/

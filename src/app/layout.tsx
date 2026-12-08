@@ -19,17 +19,17 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "WINDUCA — Cửa nhôm kiến trúc cao cấp",
+  title: "GERTIO — Cửa nhôm kiến trúc cao cấp",
   description:
     "Hệ thống nhôm cầu cách nhiệt tiêu chuẩn châu Âu cho biệt thự và penthouse. Nhận hộp mẫu góc nhôm, đặt lịch trải nghiệm.",
-  icons: { icon: asset("/brand/WINDUCA-bieu-tuong-mau.svg") },
+  icons: { icon: asset("/brand/GERTIO-bieu-tuong-mau.svg") },
   metadataBase: new URL(GOC),
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "vi_VN",
-    siteName: "WINDUCA",
-    title: "WINDUCA — Cửa nhôm kiến trúc cao cấp",
+    siteName: "GERTIO",
+    title: "GERTIO — Cửa nhôm kiến trúc cao cấp",
     description: "Giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện.",
     images: [{ url: asset("/images/hero.jpg"), width: 1536, height: 1024, alt: "Cửa kính khổ lớn mở ra không gian sống" }],
   },
@@ -64,8 +64,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@graph": [
-                { "@type": "Organization", name: "WINDUCA", url: GOC, logo: `${GOC}/brand/WINDUCA-bieu-tuong-mau.svg`, telephone: HOTLINE, slogan: "Premium Window & Door" },
-                { "@type": "WebSite", name: "WINDUCA", url: GOC, inLanguage: "vi" },
+                { "@type": "Organization", name: "GERTIO", url: GOC, logo: `${GOC}/brand/GERTIO-bieu-tuong-mau.svg`, telephone: HOTLINE, slogan: "Premium Window & Door" },
+                { "@type": "WebSite", name: "GERTIO", url: GOC, inLanguage: "vi" },
               ],
             }),
           }}

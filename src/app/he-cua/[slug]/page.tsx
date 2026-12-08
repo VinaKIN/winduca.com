@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/he-cua/[slug]">):
   const { slug } = await params;
   const k = KIEU_CUA.find((x) => x.slug === slug);
   if (!k) return {};
-  return { title: `${k.ten} | WINDUCA`, description: `${k.ten} WINDUCA: ${k.tagline}` };
+  return { title: `${k.ten} | GERTIO`, description: `${k.ten} GERTIO: ${k.tagline}` };
 }
 
 export default async function KieuCuaPage({ params }: PageProps<"/he-cua/[slug]">) {

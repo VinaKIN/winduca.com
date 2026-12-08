@@ -1,8 +1,8 @@
 @AGENTS.md
 
-# WINDUCA
+# GERTIO
 
-Website WINDUCA thuộc VinaKIN Group. Giao diện và nội dung dùng tiếng Việt.
+Website GERTIO thuộc VinaKIN Group. Giao diện và nội dung dùng tiếng Việt.
 
 ## Cấu trúc
 
@@ -69,7 +69,7 @@ Build tĩnh xuất thư mục `out/`; bản này không có route API. Workflow 
 
 ## Dữ liệu website (cập nhật 12/11/2026)
 
-**Bản xem thử:** https://vinakin.github.io/winduca.com/ (GitHub Pages, build tĩnh từ nhánh `main` của `VinaKIN/winduca.com`). Công nghệ: Next.js 16.4 App Router, React 19, Tailwind v4, TypeScript; xuất tĩnh nên `basePath` là `/winduca.com` và ảnh dùng `asset()` (`src/lib/asset.ts`).
+**Bản xem thử:** https://vinakin.github.io/winduca.com/ (GitHub Pages, build tĩnh từ nhánh `main` của `VinaKIN/winduca.com`). Công nghệ: Next.js 16.4 App Router, React 19, Tailwind v4, TypeScript; xuất tĩnh nên `basePath` là `/gertio.com` và ảnh dùng `asset()` (`src/lib/asset.ts`).
 
 ### Bản đồ trang (App Router, `src/app/`)
 
@@ -82,10 +82,10 @@ Build tĩnh xuất thư mục `out/`; bản này không có route API. Workflow 
 | `/giai-phap`, `/giai-phap/<slug>` | 8 loại công trình, bài chi tiết, hỏi đáp, quy trình 5 bước | `lib/giai-phap.ts`, ảnh `public/images/giai-phap/` (Pexels) |
 | `/cong-trinh`, `/cong-trinh/<slug>` | Công trình tiêu biểu: 12 mục cảm hứng (minh họa), `DU_AN` thật hiện rỗng | `lib/site.ts` (`CONG_TRINH_MINH_HOA`), `lib/du-an.ts` |
 | `/hop-tac` | Đối tác: 3 nhóm, lý do, lộ trình, hỏi đáp, khu vực; form ở chân trang `#dang-ky-tham-quan` | `lib/doi-tac.ts`, `components/DoiTacTuongTac.tsx` |
-| `/tin-tuc`, `/tin-tuc/<bài>`, 4 chuyên mục con | Tạp chí tối giản: bài nổi bật, tìm kiếm, lọc, thanh tiến độ đọc, mục lục nổi | `lib/bai-viet.ts` (9 bài kiến thức), `components/TinTucDanhSach.tsx`, `AnhBai.tsx` (khung ảnh chung: bài có `kieu: "ky-thuat"` dùng mẫu 3D/bản vẽ 2D của WINDUCA trên nền tối kẻ lưới; thanh màu theo chủ đề qua `mauChuDe`), `TinTucTrang.tsx`, `DocBai.tsx` |
+| `/tin-tuc`, `/tin-tuc/<bài>`, 4 chuyên mục con | Tạp chí tối giản: bài nổi bật, tìm kiếm, lọc, thanh tiến độ đọc, mục lục nổi | `lib/bai-viet.ts` (9 bài kiến thức), `components/TinTucDanhSach.tsx`, `AnhBai.tsx` (khung ảnh chung: bài có `kieu: "ky-thuat"` dùng mẫu 3D/bản vẽ 2D của GERTIO trên nền tối kẻ lưới; thanh màu theo chủ đề qua `mauChuDe`), `TinTucTrang.tsx`, `DocBai.tsx` |
 | `/chinh-sach*`, `/dieu-khoan-su-dung`, `/lien-he`, `/cam-on` | Pháp lý (bản nháp chờ pháp chế), liên hệ, cảm ơn | `page.tsx`, `components/LeadForm.tsx` |
 
-Menu và hằng số chung ở `src/lib/site.ts` (`MENU_CHINH`, hotline 0947 686 668, email info@winduca.com, địa chỉ showroom). Menu "Hệ cửa" có 6 loại hệ kèm số hệ ghi tay (`so`), cập nhật khi thêm hệ.
+Menu và hằng số chung ở `src/lib/site.ts` (`MENU_CHINH`, hotline 0947 686 668, email info@gertio.com, địa chỉ showroom). Menu "Hệ cửa" có 6 loại hệ kèm số hệ ghi tay (`so`), cập nhật khi thêm hệ.
 
 ### Thành phần dùng chung (`src/components/`)
 
@@ -112,7 +112,7 @@ Menu và hằng số chung ở `src/lib/site.ts` (`MENU_CHINH`, hotline 0947 686
 - `tools/` chạy từ gốc repo, theo thứ tự: `gen3` → `them-anh-civro` → `them-anh-ponzio` → `them-anh-3d "<thư mục ROMADIO>"` → `bo-sung-tag` → `chuan-hoa-anh` (cuối). Chi tiết ở `docs/BAN-GIAO.md`.
 - Ảnh hệ cửa chuẩn hóa theo khối lượng điểm ảnh; tệp hậu tố `-p<số>` là ảnh chụp, hiển thị kiểu phủ kín và không bị chuẩn hóa.
 - Thư mục `src/app/api` chỉ dùng bản chạy thật (Vercel); build GitHub Pages phải tạm chuyển ra ngoài (xem mục Lệnh).
-- Xem thử cục bộ đã build: copy `out/` vào thư mục phục vụ tĩnh dưới đường dẫn `/winduca.com/`.
+- Xem thử cục bộ đã build: copy `out/` vào thư mục phục vụ tĩnh dưới đường dẫn `/gertio.com/`.
 
 ### Việc còn mở
 
@@ -124,6 +124,6 @@ Menu và hằng số chung ở `src/lib/site.ts` (`MENU_CHINH`, hotline 0947 686
 
 - Quy trình và dữ liệu Hệ cửa: [docs/BAN-GIAO.md](docs/BAN-GIAO.md)
 - Token, linh kiện và quy tắc giao diện: [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md)
-- Tên miền riêng (17/11/2026): winduca.com trỏ về GitHub Pages (4 bản ghi A + CNAME www ở PA Việt Nam). Workflow Pages đặt `CUSTOM_DOMAIN=true` nên build không có basePath; `public/CNAME` = winduca.com. Chờ: xác thực email chủ thể tên miền ở PA, khai Custom domain + Enforce HTTPS trong Settings > Pages.
+- Tên miền riêng (17/11/2026): gertio.com trỏ về GitHub Pages (4 bản ghi A + CNAME www ở PA Việt Nam). Workflow Pages đặt `CUSTOM_DOMAIN=true` nên build không có basePath; `public/CNAME` = gertio.com. Chờ: xác thực email chủ thể tên miền ở PA, khai Custom domain + Enforce HTTPS trong Settings > Pages.
 
 - WordPress (17/11/2026): theme `winduca` dựng từ bản build tĩnh bằng `tools/wordpress/tao-theme.py` (dùng lại CSS đã biên dịch, phông, ảnh; tệp viết tay ở `tools/wordpress/mau/`). Site thử trên Local WP: C:\Users\OS\Local Sites\winduca (winduca.local). Đã có: header + menu, chân trang, trang chủ. Còn: Tin tức, Hệ cửa (115), trang tĩnh, biểu mẫu, xuất gói Duplicator.

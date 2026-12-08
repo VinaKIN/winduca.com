@@ -5,8 +5,8 @@ import { PageHero, Section } from "@/components/ui";
 import { DIA_CHI, HOTLINE, HOTLINE_TEL, MAPS_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Trải nghiệm WINDUCA — Hộp mẫu góc nhôm & Showroom",
-  description: "Nhận hộp mẫu góc nhôm tại nhà, hoặc đặt lịch trải nghiệm tại showroom WINDUCA.",
+  title: "Trải nghiệm GERTIO — Hộp mẫu góc nhôm & Showroom",
+  description: "Nhận hộp mẫu góc nhôm tại nhà, hoặc đặt lịch trải nghiệm tại showroom GERTIO.",
 };
 
 export default function TraiNghiem() {
@@ -18,7 +18,7 @@ export default function TraiNghiem() {
         chuThichAnh="Mẫu góc nhôm và tay nắm"
         nhan="Trải nghiệm"
         tieuDe="Chạm vào chất liệu, trước khi quyết định."
-        moTa="Nhận hộp mẫu góc nhôm tại nhà, hoặc đặt lịch trải nghiệm tại showroom WINDUCA."
+        moTa="Nhận hộp mẫu góc nhôm tại nhà, hoặc đặt lịch trải nghiệm tại showroom GERTIO."
       >
         <a href="#sample-box" className="nut nut-chinh">
           Nhận hộp mẫu góc nhôm
@@ -51,12 +51,12 @@ export default function TraiNghiem() {
       </Section>
 
       {/* Showroom */}
-      <Section gon id="showroom" tone="sang" nhan="02 · Showroom" tieuDe="Showroom WINDUCA" moTa="Xem cửa mẫu, chạm vật liệu và trao đổi bản vẽ cùng chuyên viên tư vấn.">
+      <Section gon id="showroom" tone="sang" nhan="02 · Showroom" tieuDe="Showroom GERTIO" moTa="Xem cửa mẫu, chạm vật liệu và trao đổi bản vẽ cùng chuyên viên tư vấn.">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
             <ol className="space-y-6">
               {[
-                ["Đón tiếp", "Chuyên viên tư vấn WINDUCA đón anh chị theo lịch đã hẹn."],
+                ["Đón tiếp", "Chuyên viên tư vấn GERTIO đón anh chị theo lịch đã hẹn."],
                 ["Xem cửa mẫu", "Xem các kiểu cửa và cảm nhận vận hành."],
                 ["Chạm mẫu & chọn màu", "So màu hoàn thiện và chi tiết phụ kiện."],
                 ["Trao đổi bản vẽ & tư vấn", "Mang theo bản vẽ hoặc ảnh công trình để trao đổi."],

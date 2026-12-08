@@ -4,7 +4,7 @@ import { mauChuDe } from "@/lib/bai-viet";
 
 /**
  * Ruột khung ảnh bài viết, dùng chung cho thẻ, bài nổi bật và trang bài (12/11/2026). Đặt trong phần tử cha có
- * `relative overflow-hidden`. Ảnh kỹ thuật của WINDUCA (mẫu 3D, bản vẽ 2D nền trong) nằm trên nền tối kẻ lưới kiểu
+ * `relative overflow-hidden`. Ảnh kỹ thuật của GERTIO (mẫu 3D, bản vẽ 2D nền trong) nằm trên nền tối kẻ lưới kiểu
  * bản vẽ, giữ nguyên tỉ lệ; ảnh còn lại phủ kín khung. Thanh mảnh dưới ảnh mang màu của chủ đề.
  */
 export function AnhBai({ anh, kieu, chuDe, sizes, quality = 60, priority = false, zoom = "" }: { anh: string; kieu?: "ky-thuat"; chuDe: string; sizes: string; quality?: number; priority?: boolean; zoom?: string }) {

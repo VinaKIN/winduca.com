@@ -29,7 +29,7 @@
      ]
     }
    ],
-   "ketLuan": "Anh chị có thể gửi bản vẽ hoặc mô tả không gian để đội kỹ thuật WINDUCA gợi ý kiểu cửa phù hợp."
+   "ketLuan": "Anh chị có thể gửi bản vẽ hoặc mô tả không gian để đội kỹ thuật GERTIO gợi ý kiểu cửa phù hợp."
   },
   {
    "slug": "cach-doc-ban-ve-cua-truoc-khi-dat-hang",
@@ -60,7 +60,7 @@
      ]
     }
    ],
-   "ketLuan": "Anh chị có thể gửi bản vẽ để đội kỹ thuật WINDUCA cùng rà soát trước khi chốt cấu hình."
+   "ketLuan": "Anh chị có thể gửi bản vẽ để đội kỹ thuật GERTIO cùng rà soát trước khi chốt cấu hình."
   },
   {
    "slug": "kinh-hop-trong-cua-nhom-nen-hoi-gi",
@@ -119,7 +119,7 @@
      ]
     }
    ],
-   "ketLuan": "Chính sách bảo hành và hậu mãi cụ thể đang được hoàn thiện. Anh chị liên hệ WINDUCA để được hỗ trợ khi cần."
+   "ketLuan": "Chính sách bảo hành và hậu mãi cụ thể đang được hoàn thiện. Anh chị liên hệ GERTIO để được hỗ trợ khi cần."
   },
   {
    "slug": "anh-sang-tu-nhien-va-cua-kinh-lon",
@@ -149,7 +149,7 @@
      ]
     }
    ],
-   "ketLuan": "Anh chị có thể gửi bản vẽ để đội kỹ thuật WINDUCA cùng kiến trúc sư cân nhắc giải pháp cửa phù hợp từng hướng nhà."
+   "ketLuan": "Anh chị có thể gửi bản vẽ để đội kỹ thuật GERTIO cùng kiến trúc sư cân nhắc giải pháp cửa phù hợp từng hướng nhà."
   },
   {
    "slug": "cua-truot-nang-khac-gi-cua-truot-thuong",
@@ -182,7 +182,7 @@
      ]
     }
    ],
-   "ketLuan": "Chọn kiểu cửa theo khẩu độ, mục đích sử dụng và bản vẽ công trình. Anh chị có thể gửi bản vẽ để đội kỹ thuật WINDUCA tư vấn."
+   "ketLuan": "Chọn kiểu cửa theo khẩu độ, mục đích sử dụng và bản vẽ công trình. Anh chị có thể gửi bản vẽ để đội kỹ thuật GERTIO tư vấn."
   },
   {
    "slug": "cach-doc-chi-so-uw-cua-cach-nhiet",
@@ -215,7 +215,7 @@
      ]
     }
    ],
-   "ketLuan": "Chỉ số Uw của từng hệ cửa WINDUCA sẽ được công bố cùng tài liệu kiểm định khi có xác nhận chính thức."
+   "ketLuan": "Chỉ số Uw của từng hệ cửa GERTIO sẽ được công bố cùng tài liệu kiểm định khi có xác nhận chính thức."
   },
   {
    "slug": "anode-hoa-hay-son-tinh-dien",
@@ -279,7 +279,7 @@
      ]
     }
    ],
-   "ketLuan": "Anh chị có thể gửi bản vẽ để đội kỹ thuật WINDUCA tư vấn chi tiết phù hợp với công trình."
+   "ketLuan": "Anh chị có thể gửi bản vẽ để đội kỹ thuật GERTIO tư vấn chi tiết phù hợp với công trình."
   }
  ],
  "the": [
@@ -432,7 +432,7 @@
   {
    "id": "hoat-dong",
    "ten": "Tin hoạt động",
-   "mota": "Ra mắt, triển lãm, hợp tác và hoạt động của WINDUCA.",
+   "mota": "Ra mắt, triển lãm, hợp tác và hoạt động của GERTIO.",
    "href": "/tin-tuc/hoat-dong"
   },
   {

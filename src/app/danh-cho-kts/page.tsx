@@ -11,26 +11,26 @@ import { asset } from "@/lib/asset";
 import { KIEU_CUA } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Dành cho kiến trúc sư | Thư viện kỹ thuật WINDUCA",
+  title: "Dành cho kiến trúc sư | Thư viện kỹ thuật GERTIO",
   description: "Thư viện kỹ thuật, mô tả kỹ thuật mẫu và tư vấn chi tiết theo bản vẽ dành cho kiến trúc sư và nhà thiết kế.",
 };
 
 /** Mô tả kỹ thuật mẫu: CHỈ định tính. Số liệu chỉ thêm khi có phiếu kiểm định. */
 function moTaKyThuat(ten: string, cachMo: string): string {
   return [
-    `${ten} — hệ nhôm cầu cách nhiệt tiêu chuẩn châu Âu, thương hiệu WINDUCA.`,
+    `${ten} — hệ nhôm cầu cách nhiệt tiêu chuẩn châu Âu, thương hiệu GERTIO.`,
     `Cách mở: ${cachMo.toLowerCase()}.`,
     "Khung nhôm gồm hai nửa liên kết bằng thanh cầu cách nhiệt polyamide.",
     "Bề mặt hoàn thiện: anode hóa hoặc sơn tĩnh điện, màu theo chỉ định của chủ đầu tư.",
     "Kính hộp, gioăng EPDM ôm sát khung và kính.",
-    "Phụ kiện đồng bộ màu và đường nét với khung cửa; tay nắm khắc chữ WINDUCA.",
-    "Gia công chính xác theo bản vẽ kiến trúc tại xưởng WINDUCA; lắp đặt tại công trình.",
+    "Phụ kiện đồng bộ màu và đường nét với khung cửa; tay nắm khắc chữ GERTIO.",
+    "Gia công chính xác theo bản vẽ kiến trúc tại xưởng GERTIO; lắp đặt tại công trình.",
     "Thông số kỹ thuật (hệ số truyền nhiệt, độ kín, tải gió): theo kết quả kiểm định khi có xác nhận.",
   ].join("\n");
 }
 
 const PORTAL: { t: string; m: string; href?: string; nut?: string; anh?: string }[] = [
-  { t: "Thư viện catalog", m: "Catalog các hệ cửa của WINDUCA.", anh: "/images/materials/showroom-display.webp" },
+  { t: "Thư viện catalog", m: "Catalog các hệ cửa của GERTIO.", anh: "/images/materials/showroom-display.webp" },
   { t: "Mặt cắt DWG", m: "Bản vẽ mặt cắt cho hồ sơ thiết kế.", anh: "/images/mat-cat-khung-cua.jpg" },
   { t: "Mô hình BIM", m: "Mô hình BIM dùng trong phần mềm thiết kế.", anh: "/images/engineering/exploded-windows.webp" },
   { t: "Hồ sơ kỹ thuật PDF", m: "Mô tả kỹ thuật và hồ sơ năng lực.", anh: "/images/engineering/section-drawing-2.webp" },
@@ -46,7 +46,7 @@ const FAQ_KTS = [
     a: "Các tệp DWG, BIM và catalog đang được hoàn thiện cùng đội kỹ thuật. Anh chị đăng ký ở mục Thư viện để được báo khi có tệp.",
   },
   {
-    q: "WINDUCA hỗ trợ kiến trúc sư những gì?",
+    q: "GERTIO hỗ trợ kiến trúc sư những gì?",
     a: "Quyền lợi dành cho kiến trúc sư là tài liệu kỹ thuật, hỗ trợ kỹ thuật theo bản vẽ và mẫu vật để chạm thử.",
   },
   {
@@ -54,7 +54,7 @@ const FAQ_KTS = [
     a: "Bản vẽ chỉ dùng để tư vấn cho đúng công trình đó, không chia sẻ cho bên thứ ba, được xóa sau 30 ngày. Anh chị có thể yêu cầu xóa sớm.",
   },
   {
-    q: "Chi tiết WINDUCA đề xuất có thay thế thiết kế của tôi không?",
+    q: "Chi tiết GERTIO đề xuất có thay thế thiết kế của tôi không?",
     a: "Không. Đó là chi tiết và giải pháp tham khảo. Kiến trúc sư chịu trách nhiệm thiết kế cuối cùng của công trình.",
   },
 ];
@@ -101,7 +101,7 @@ export default function DanhChoKts() {
         </ul>
       </Section>
 
-      <Section gon tone="nga" nhan="Cấu tạo & mặt cắt" tieuDe="Hình minh họa cấu tạo nhôm kính" moTa="Hình tham khảo về cấu tạo profile, kính và gioăng. Bản vẽ và mặt cắt chính thức của WINDUCA sẽ thay thế khi được xác nhận.">
+      <Section gon tone="nga" nhan="Cấu tạo & mặt cắt" tieuDe="Hình minh họa cấu tạo nhôm kính" moTa="Hình tham khảo về cấu tạo profile, kính và gioăng. Bản vẽ và mặt cắt chính thức của GERTIO sẽ thay thế khi được xác nhận.">
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {["profile-1", "profile-2", "profile-3", "profile-4", "section-drawing-1"].map((n) => (
             <li key={n} className="relative h-[24svh] min-h-[140px] overflow-hidden rounded-[16px] bg-white">
@@ -159,7 +159,7 @@ export default function DanhChoKts() {
           ))}
         </ol>
         <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-than-chi/70">
-          Chi tiết WINDUCA đề xuất mang tính tham khảo; kiến trúc sư chịu trách nhiệm thiết kế cuối cùng.
+          Chi tiết GERTIO đề xuất mang tính tham khảo; kiến trúc sư chịu trách nhiệm thiết kế cuối cùng.
         </p>
       </Section>
 

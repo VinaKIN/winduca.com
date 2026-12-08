@@ -1,11 +1,11 @@
-# Hướng dẫn đóng gói và đưa website WINDUCA lên tên miền (hosting dùng chung với winboss.biz)
+# Hướng dẫn đóng gói và đưa website GERTIO lên tên miền (hosting dùng chung với winboss.biz)
 
 Cập nhật 17/11/2026. Dành cho người triển khai (bạn hoặc kỹ thuật viên). Không cần biết lập trình để làm các bước B đến E.
 
 ## 1. Cách làm, tóm tắt
 
 - Website là **Next.js**. Hosting dùng chung (cPanel, Apache) không chạy được máy chủ Node, nên ta **xuất bản tĩnh**: một thư mục gồm HTML, CSS, JS và ảnh. Đưa thư mục này lên tên miền là xong, không cần cài gì trên hosting.
-- Website của winboss.biz là WordPress trên cùng hosting. **winduca.com là một tên miền riêng, thư mục riêng**, không đụng tới WordPress, không cài vào WordPress.
+- Website của winboss.biz là WordPress trên cùng hosting. **gertio.com là một tên miền riêng, thư mục riêng**, không đụng tới WordPress, không cài vào WordPress.
 - Việc cần Node chỉ làm **một lần trên máy tính của bạn** khi đóng gói (bước A).
 - Biểu mẫu liên hệ trên hosting tĩnh không có máy chủ nhận. Có 2 cách: mặc định mở thư mailto, hoặc nối Cloudflare Worker (mục 7).
 
@@ -15,19 +15,19 @@ Tên gọi trong hướng dẫn: **gói hosting** = thư mục `dist/winduca-hos
 
 | Hạng mục | Ghi chú |
 |---|---|
-| Tên miền `winduca.com` | Quyền sửa DNS (hoặc đổi nameserver) |
+| Tên miền `gertio.com` | Quyền sửa DNS (hoặc đổi nameserver) |
 | Hosting của winboss.biz | Vào được cPanel, còn tối thiểu 200 MB trống (gói giải nén khoảng 47 MB) |
 | Máy tính có Node.js 22 và Git | Chỉ để đóng gói. Tải Node tại nodejs.org |
-| Email `info@winduca.com` | Tạo trong cPanel, để nhận thư từ biểu mẫu (mục 7) |
+| Email `info@gertio.com` | Tạo trong cPanel, để nhận thư từ biểu mẫu (mục 7) |
 | Chưa có, cần hỏi | Kho nhận lead (`LEAD_WEBHOOK_URL`), email chung, link mạng xã hội, ID Google Analytics |
 
 ## 3. Bước A. Đóng gói trên máy bạn
 
 ```bash
 git clone https://github.com/VinaKIN/winduca.com.git
-cd winduca.com
+cd gertio.com
 npm ci
-npm run dong-goi -- --url https://winduca.com
+npm run dong-goi -- --url https://gertio.com
 ```
 
 Kết quả nằm ở `dist/`:
@@ -46,68 +46,68 @@ Lần đầu hãy đóng gói **không có `--indexable`** để kiểm tra trư
 
 Script tự kiểm tra: không còn đường dẫn `vinakin.github.io`, có `index.html`, `404.html`, `.htaccess`, `sitemap.xml`, `robots.txt`. Thư mục `src/app/api` được gỡ tạm khi build và luôn được trả lại.
 
-Lưu ý: **không** dùng `GITHUB_PAGES=true` để đóng gói cho tên miền, vì chế độ đó thêm tiền tố `/winduca.com` vào mọi đường dẫn và làm mất ảnh, CSS.
+Lưu ý: **không** dùng `GITHUB_PAGES=true` để đóng gói cho tên miền, vì chế độ đó thêm tiền tố `/gertio.com` vào mọi đường dẫn và làm mất ảnh, CSS.
 
 ## 4. Bước B. Tạo tên miền trên hosting (cPanel)
 
 1. cPanel > **Domains** > **Create A New Domain** (hoặc "Addon Domains" ở bản cũ).
-2. Nhập `winduca.com`. **Bỏ chọn** "Share document root". Đặt **Document Root** là một thư mục riêng, ví dụ `/home/<tài-khoản>/winduca.com` (nằm **ngoài** `public_html` của winboss.biz). Thư mục này chính là "thư mục gốc của tên miền" ở các bước sau.
+2. Nhập `gertio.com`. **Bỏ chọn** "Share document root". Đặt **Document Root** là một thư mục riêng, ví dụ `/home/<tài-khoản>/gertio.com` (nằm **ngoài** `public_html` của winboss.biz). Thư mục này chính là "thư mục gốc của tên miền" ở các bước sau.
 3. Không chọn tạo bản WordPress. Đây là website tĩnh.
-4. Tạo email `info@winduca.com` (cPanel > Email Accounts).
+4. Tạo email `info@gertio.com` (cPanel > Email Accounts).
 
 ## 5. Bước C. Trỏ tên miền và bật HTTPS
 
-1. Ở nơi quản lý tên miền, trỏ **A record** của `winduca.com` và `www` về **địa chỉ IP của hosting** (xem ở cPanel, mục "Shared IP Address"). Hoặc đổi nameserver theo thông tin nhà cung cấp hosting. Chờ vài phút đến vài giờ.
-2. Khi tên miền đã trỏ đúng: cPanel > **SSL/TLS Status** > chọn `winduca.com` và `www.winduca.com` > **Run AutoSSL**.
-3. Nếu `winduca.com` đang chạy ở nơi khác và có email, hãy sao chép bản ghi MX, SPF trước khi đổi DNS để không mất thư.
+1. Ở nơi quản lý tên miền, trỏ **A record** của `gertio.com` và `www` về **địa chỉ IP của hosting** (xem ở cPanel, mục "Shared IP Address"). Hoặc đổi nameserver theo thông tin nhà cung cấp hosting. Chờ vài phút đến vài giờ.
+2. Khi tên miền đã trỏ đúng: cPanel > **SSL/TLS Status** > chọn `gertio.com` và `www.gertio.com` > **Run AutoSSL**.
+3. Nếu `gertio.com` đang chạy ở nơi khác và có email, hãy sao chép bản ghi MX, SPF trước khi đổi DNS để không mất thư.
 
 ## 6. Bước D. Tải gói lên
 
-1. cPanel > **File Manager** > vào thư mục gốc của `winduca.com` (bước B) > **Settings** > bật **Show Hidden Files**.
+1. cPanel > **File Manager** > vào thư mục gốc của `gertio.com` (bước B) > **Settings** > bật **Show Hidden Files**.
 2. **Upload** `winduca-hosting.zip` > chuột phải > **Extract** ngay tại thư mục đó > xóa tệp zip.
 3. Kiểm tra `index.html` và `.htaccess` nằm **trực tiếp** trong thư mục gốc (không nằm trong thư mục con `winduca-hosting`). Nếu nằm trong thư mục con, chọn tất cả và **Move** lên một cấp.
 4. Hoặc dùng FTP: tải toàn bộ **nội dung** của `dist/winduca-hosting` (kể cả `.htaccess`) vào thư mục gốc.
 
 ## 7. Bước E. Kiểm tra sau khi lên mạng
 
-Mở `https://winduca.com` và kiểm tra:
+Mở `https://gertio.com` và kiểm tra:
 - Trang chủ, `/he-cua/`, `/tin-tuc/`, `/lien-he/` mở được, có ảnh và chữ đúng.
-- `http://winduca.com` và `https://www.winduca.com` đều chuyển về `https://winduca.com`.
-- Địa chỉ không tồn tại (ví dụ `/abc/`) hiện trang 404 của WINDUCA.
+- `http://gertio.com` và `https://www.gertio.com` đều chuyển về `https://gertio.com`.
+- Địa chỉ không tồn tại (ví dụ `/abc/`) hiện trang 404 của GERTIO.
 - Biểu mẫu "Nhận hộp mẫu" mở thư mailto hoặc gửi được (tuỳ cách ở mục 8).
-- Xem trên điện thoại. Mở `https://winduca.com/sitemap.xml`, thấy địa chỉ bắt đầu `https://winduca.com/`.
+- Xem trên điện thoại. Mở `https://gertio.com/sitemap.xml`, thấy địa chỉ bắt đầu `https://gertio.com/`.
 - Ở bản xem thử, `view-source` của trang chủ có `<meta name="robots" content="noindex, nofollow">`.
 - winboss.biz vẫn hoạt động bình thường.
 
 ## 8. Biểu mẫu liên hệ (đọc kỹ, liên quan quy tắc dữ liệu khách)
 
-Quy tắc của WINDUCA: **website và hosting không lưu tên, số điện thoại, bản vẽ của khách**. Vì vậy không tự viết PHP lưu dữ liệu vào hosting hoặc gửi thư có số điện thoại qua hosting.
+Quy tắc của GERTIO: **website và hosting không lưu tên, số điện thoại, bản vẽ của khách**. Vì vậy không tự viết PHP lưu dữ liệu vào hosting hoặc gửi thư có số điện thoại qua hosting.
 
 | Cách | Khi nào dùng | Làm thế nào |
 |---|---|---|
-| **1. Mở thư mailto (mặc định)** | Mở web trước, chưa có kho nhận lead | Không cần làm gì. Khách bấm gửi thì trình thư của họ mở sẵn thư tới `info@winduca.com`. Tệp bản vẽ khách phải tự đính kèm |
-| **2. Cloudflare Worker** | Có kho nhận lead hoặc muốn thông báo Telegram | Làm theo `worker/README.md`. Đặt `ALLOWED_ORIGINS = "https://winduca.com,https://www.winduca.com"` trong `worker/wrangler.toml`, rồi đóng gói lại với `--lead https://winduca-lead.<tài-khoản>.workers.dev` |
+| **1. Mở thư mailto (mặc định)** | Mở web trước, chưa có kho nhận lead | Không cần làm gì. Khách bấm gửi thì trình thư của họ mở sẵn thư tới `info@gertio.com`. Tệp bản vẽ khách phải tự đính kèm |
+| **2. Cloudflare Worker** | Có kho nhận lead hoặc muốn thông báo Telegram | Làm theo `worker/README.md`. Đặt `ALLOWED_ORIGINS = "https://gertio.com,https://www.gertio.com"` trong `worker/wrangler.toml`, rồi đóng gói lại với `--lead https://winduca-lead.<tài-khoản>.workers.dev` |
 
 Cách 2 cần kho nhận lead (`LEAD_WEBHOOK_URL`, `LEAD_WEBHOOK_SECRET`), **hiện chưa có**. Nếu chưa có thì dùng cách 1.
 
 ## 9. Mở web chính thức (go-live)
 
 1. Đóng gói lại với `--indexable` (và `--lead`, `--ga` nếu đã có), tải lên đè.
-2. Mở `https://winduca.com/robots.txt` thấy `Allow` và địa chỉ sitemap. Trang chủ không còn thẻ noindex.
-3. Đăng ký **Google Search Console**, gửi `https://winduca.com/sitemap.xml`.
+2. Mở `https://gertio.com/robots.txt` thấy `Allow` và địa chỉ sitemap. Trang chủ không còn thẻ noindex.
+3. Đăng ký **Google Search Console**, gửi `https://gertio.com/sitemap.xml`.
 4. Thay các nội dung tạm trước khi mở: ảnh stock có nhãn "Minh họa", số liệu "—" ở trang chủ, link mạng xã hội, thông tin pháp lý ở các trang chính sách.
 5. Bản xem thử `https://vinakin.github.io/winduca.com/` vẫn chặn Google, không cần xử lý.
 
 ## 10. Cập nhật website về sau
 
-1. Sửa nội dung ở mã nguồn, `git pull`, `npm run dong-goi -- --url https://winduca.com ...` (cùng các tuỳ chọn như lần mở web).
-2. Sao lưu: cPanel > **Backup** hoặc tải thư mục gốc `winduca.com` về máy.
+1. Sửa nội dung ở mã nguồn, `git pull`, `npm run dong-goi -- --url https://gertio.com ...` (cùng các tuỳ chọn như lần mở web).
+2. Sao lưu: cPanel > **Backup** hoặc tải thư mục gốc `gertio.com` về máy.
 3. Xóa nội dung cũ trong thư mục gốc (giữ lại `.well-known` nếu có, dùng cho SSL), tải gói mới lên. Cần xóa thư mục `_next` cũ để không tích rác.
 4. Mở trang và nhấn Ctrl+F5 để thấy bản mới. Trang HTML luôn được trình duyệt kiểm tra lại, ảnh và JS có mã băm trong tên nên không bị kẹt bản cũ.
 
 ## 11. Dùng chung hosting với winboss.biz: lưu ý
 
-- Hai tên miền độc lập về thư mục, `.htaccess` và SSL. Lỗi ở một bên không kéo theo bên kia, miễn là không đặt winduca.com vào thư mục WordPress.
+- Hai tên miền độc lập về thư mục, `.htaccess` và SSL. Lỗi ở một bên không kéo theo bên kia, miễn là không đặt gertio.com vào thư mục WordPress.
 - Website tĩnh rất nhẹ cho máy chủ. Thứ tốn băng thông nhất là ảnh (khoảng 35 MB). Nên đặt **Cloudflare (gói miễn phí)** phía trước để lưu đệm ảnh và giảm tải cho hosting. Làm sau khi web đã chạy ổn.
 - Nếu hosting dùng **Nginx thuần** (không đọc `.htaccess`): cần cấu hình `try_files $uri $uri/ =404;`, `error_page 404 /404.html;`, chuyển http sang https, và đặt thời gian lưu đệm tương tự `.htaccess`. Hỏi nhà cung cấp hosting nếu không rõ.
 - Các hosting chạy **LiteSpeed** đọc `.htaccess` như Apache, dùng được ngay.
@@ -118,7 +118,7 @@ Cách 2 cần kho nhận lead (`LEAD_WEBHOOK_URL`, `LEAD_WEBHOOK_SECRET`), **hi�
 |---|---|
 | Vào trang chủ thấy danh sách tệp hoặc 403 | `index.html` không nằm trực tiếp trong thư mục gốc. Xem bước 6.3 |
 | Vào `/he-cua/` báo 404 | Thiếu `.htaccess` (tệp ẩn chưa được tải lên) hoặc host không cho dùng `.htaccess`. Bật Show Hidden Files, tải lại |
-| Trang mất ảnh và CSS, đường dẫn có `/winduca.com/` | Đóng gói sai chế độ. Chạy lại `npm run dong-goi`, không đặt `GITHUB_PAGES` |
+| Trang mất ảnh và CSS, đường dẫn có `/gertio.com/` | Đóng gói sai chế độ. Chạy lại `npm run dong-goi`, không đặt `GITHUB_PAGES` |
 | Cảnh báo "không bảo mật" | AutoSSL chưa chạy hoặc DNS chưa trỏ đúng. Làm lại bước 5 |
 | Lỗi 500 sau khi tải `.htaccess` | Hosting không có một mô-đun (ít gặp). Mở `.htaccess`, bỏ từng khối `<IfModule ...>` nghi ngờ (khối Expires hoặc Headers) |
 | Google không thấy trang | Vẫn đang noindex. Đóng gói lại với `--indexable` |

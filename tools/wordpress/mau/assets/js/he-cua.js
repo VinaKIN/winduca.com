@@ -1,4 +1,4 @@
-/* WINDUCA: trang Hệ cửa (115 hệ). Bản vanilla JS của HeCuaDanhSach.tsx: tab hãng, tìm kiếm, lọc nhiều chọn, phân trang,
+/* GERTIO: trang Hệ cửa (115 hệ). Bản vanilla JS của HeCuaDanhSach.tsx: tab hãng, tìm kiếm, lọc nhiều chọn, phân trang,
    so sánh tối đa 3 hệ, hộp chi tiết có thư viện ảnh, bộ lọc điện thoại và hộp "Chọn hệ" 5 bước. */
 (function () {
   var nguon = document.getElementById('wd-he-cua');

@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/cong-trinh/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = CONG_TRINH_MINH_HOA.find((x) => x.slug === slug);
-  return c ? { title: `${c.ten} | WINDUCA` } : {};
+  return c ? { title: `${c.ten} | GERTIO` } : {};
 }
 
 export default async function ChiTiet({ params }: PageProps<"/cong-trinh/[slug]">) {
@@ -61,11 +61,11 @@ export default async function ChiTiet({ params }: PageProps<"/cong-trinh/[slug]"
               </dl>
               <p className="mt-4 text-[15px] leading-relaxed text-than-chi/75">
                 Một không gian mở ra khoảng sân và tầm nhìn, nơi khung cửa mảnh nhường chỗ cho ánh sáng. Nội dung này chỉ mang tính gợi ý bố cục và vật liệu; đây không phải
-                công trình do WINDUCA thực hiện.
+                công trình do GERTIO thực hiện.
               </p>
               {kieu && (
                 <Link href={`/he-cua/${kieu.slug}`} className="mt-4 inline-block text-sm font-semibold tracking-[0.02em] text-accent">
-                  Xem {kieu.ten.toLowerCase()} WINDUCA
+                  Xem {kieu.ten.toLowerCase()} GERTIO
                 </Link>
               )}
             </Hien>

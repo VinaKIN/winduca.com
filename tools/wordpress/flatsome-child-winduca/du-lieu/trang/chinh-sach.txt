@@ -6,7 +6,7 @@
 <p>Cách chúng tôi thu thập, sử dụng và bảo vệ thông tin.</p>
 </a></li>
 <li><a href="/dieu-khoan-su-dung/"><h3>Điều khoản sử dụng</h3>
-<p>Quy định khi sử dụng website WINDUCA.</p>
+<p>Quy định khi sử dụng website GERTIO.</p>
 </a></li>
 <li><a href="/chinh-sach-cookie/"><h3>Chính sách cookie</h3>
 <p>Cookie cần thiết và cookie đo lường (chỉ khi đồng ý).</p>

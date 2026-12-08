@@ -2,7 +2,7 @@
 
 Dùng lại CSS đã biên dịch (Tailwind), phông và ảnh; chuyển HTML dựng sẵn của từng trang thành mẫu PHP.
 Chạy:  python tools/wordpress/tao-theme.py "C:\\Users\\OS\\Local Sites\\winduca\\app\\public\\wp-content\\themes\\winduca"
-Trước đó phải có dist/winduca-hosting (npm run dong-goi -- --url https://winduca.com).
+Trước đó phải có dist/winduca-hosting (npm run dong-goi -- --url https://gertio.com).
 """
 import os, re, shutil, sys
 

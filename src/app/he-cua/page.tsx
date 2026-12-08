@@ -5,7 +5,7 @@ import { Wrap } from "@/components/ui";
 import { HE_CUA_DS } from "@/lib/he-cua-du-lieu";
 
 export const metadata: Metadata = {
-  title: "Hệ cửa | WINDUCA",
+  title: "Hệ cửa | GERTIO",
   description: "Chọn hệ cửa nhôm kính theo thông số kỹ thuật: lọc theo hãng, hệ thống, kết cấu và chức năng, so sánh tối đa 3 hệ để so nhanh.",
 };
 

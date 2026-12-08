@@ -1,6 +1,6 @@
-# WINDUCA — Hướng dẫn hệ thiết kế (token và linh kiện)
+# GERTIO — Hướng dẫn hệ thiết kế (token và linh kiện)
 
-> Phiên bản 11/11/2026. Viết theo khung của bản mô tả "Window Product" mà anh Huy cung cấp, nhưng áp dụng cho **website WINDUCA** và dùng **token đang chạy trong mã** (`src/app/globals.css`). Chỉ mượn cấu trúc quy tắc của bản mô tả, không dùng token hay tên của trang nguồn.
+> Phiên bản 11/11/2026. Viết theo khung của bản mô tả "Window Product" mà anh Huy cung cấp, nhưng áp dụng cho **website GERTIO** và dùng **token đang chạy trong mã** (`src/app/globals.css`). Chỉ mượn cấu trúc quy tắc của bản mô tả, không dùng token hay tên của trang nguồn.
 > Quy ước: **must** = bắt buộc, kiểm tra được; **should** = khuyến nghị. Ngôn ngữ giao diện: tiếng Việt. Ranh đỏ VinaKIN áp dụng cho mọi ví dụ nội dung: không giá, không tên hãng hay đối thủ, không số liệu chưa xác nhận, không dữ liệu khách hàng.
 
 ---
@@ -197,7 +197,7 @@ Kích thước vùng chạm: mục tiêu con trỏ **must** ≥ 24×24px (WCAG 2
 - **Giải phẫu:** ảnh trong khung viền mỏng, thước kẻ, số FIG, điểm đánh dấu đỏ, chú thích.
 - **Ảnh trang trí** (`alt=""`) **must** là nền hoặc lặp lại thông tin có sẵn; ảnh có ý nghĩa **must** có `alt` mô tả ngắn.
 - **Điểm đánh dấu và chú thích:** **must** là thông tin bổ sung, không phải nguồn duy nhất của nội dung.
-- **Ảnh minh họa:** ảnh stock hoặc ảnh tạm **must** ghi nguồn trong `public/images/NGUON-ANH.md`; nội dung cạnh ảnh **must** nói rõ khi không phải công trình hay sản phẩm của WINDUCA.
+- **Ảnh minh họa:** ảnh stock hoặc ảnh tạm **must** ghi nguồn trong `public/images/NGUON-ANH.md`; nội dung cạnh ảnh **must** nói rõ khi không phải công trình hay sản phẩm của GERTIO.
 
 ### 3.11 Linh kiện riêng của trang hệ cửa (bổ sung 11/11/2026)
 
@@ -248,7 +248,7 @@ Các linh kiện dưới đây dùng ma trận 7 trạng thái ở mục 3.0; m�
 
 #### 3.11.8 Trang Hệ cửa kiểu Winboss (`HeCuaDanhSach`, dựng lại 11/11/2026)
 - **Bố cục:** trang chỉ còn một khung bo góc 28px (nhãn nhỏ, tiêu đề light kèm chữ đậm, mô tả hai dòng), rồi tab hãng, ô tìm kiếm, hàng "Lọc theo", lưới thẻ, phân trang. Nền xám nhạt có quầng đỏ mờ góc phải. Các khối cũ (4 kiểu cửa, so sánh kiểu cửa, cấu hình cửa) đã gỡ khỏi trang này; 4 trang kiểu cửa riêng vẫn còn.
-- **Tab hãng (Tất cả · Romadio · Civro · Ponzio):** nhóm chọn một (`role="radiogroup"`, roving tabindex, `phimNhomChon`), kèm số đếm theo các bộ lọc khác. Trên trang này (theo yêu cầu 11/11/2026) hiện tên hãng và mã hệ như trang gốc; các trang khác của WINDUCA vẫn không nêu tên hãng.
+- **Tab hãng (Tất cả · Romadio · Civro · Ponzio):** nhóm chọn một (`role="radiogroup"`, roving tabindex, `phimNhomChon`), kèm số đếm theo các bộ lọc khác. Trên trang này (theo yêu cầu 11/11/2026) hiện tên hãng và mã hệ như trang gốc; các trang khác của GERTIO vẫn không nêu tên hãng.
 - **Nút Bộ lọc dạng dock (điện thoại, dưới `md`):** hàng lọc thả xuống ẩn; nút cố định cách đáy 16px ở giữa, có số bộ lọc đang bật; bấm mở tấm trượt từ dưới (`role="dialog"`, `aria-modal`, giữ focus, Esc đóng) gồm ba nhóm chip `aria-pressed` và nút "Xem N hệ" cố định ở đáy. Các phần tử `fixed` của trang này (dock, tấm lọc, thanh so sánh, hộp thoại) dựng qua `createPortal` vào `<body>` vì khung bao ngoài có `backdrop-filter` làm `fixed` tính sai.
 - **Lọc thả xuống chọn nhiều (từ `md` trở lên):** Hệ thống · Kết cấu · Chức năng; nút `aria-expanded` + `aria-controls`, danh sách là `role="group"` các chip `aria-pressed`, đóng bằng Esc hoặc bấm ra ngoài. Hệ "có cả hai" phiên bản khớp cả hai giá trị Kết cấu; Hệ thống khớp theo ký tự (cửa sổ trượt thuộc cả Cửa sổ và Trượt).
 - **Thẻ:** nền giấy kẻ ô có dấu góc, nhãn hãng, ô chọn so sánh (vùng bấm 44px), ảnh, mã hệ + loại, 3 chỉ số (U-value, Cách âm, Kín nước), nhãn chức năng. Cả thẻ bấm được qua nút ở tiêu đề (kỹ thuật "liên kết kéo giãn"), ô chọn so sánh nằm trên lớp đó. Hiệu ứng: rê chuột nâng thẻ 3px, viền đậm, ảnh phóng nhẹ; thẻ hiện dần khi đổi trang hoặc bộ lọc (tắt khi người dùng giảm chuyển động).

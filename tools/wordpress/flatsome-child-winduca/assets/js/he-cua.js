@@ -1,4 +1,4 @@
-/* WINDUCA: danh sách Hệ cửa (115 hệ): tab hãng, tìm kiếm, lọc nhiều chọn, phân trang, hộp chi tiết có bản vẽ và thông số. */
+/* GERTIO: danh sách Hệ cửa (39 hệ): tab dòng N / X, tìm kiếm, lọc nhiều chọn, phân trang, hộp chi tiết có bản vẽ và thông số. */
 (function () {
   var goc = document.getElementById('wd-hc');
   var nguon = document.getElementById('wd-hc-du-lieu');
@@ -9,7 +9,7 @@
   var HOTLINE = goc.getAttribute('data-hotline');
   var TEL = goc.getAttribute('data-tel');
 
-  var HANG = { romadio: 'Romadio', civro: 'Civro', ponzio: 'Ponzio' };
+  var HANG = { n: 'Dòng N', x: 'Dòng X' };
   var TAG = { cn: 'Cách nhiệt cao', an: 'An ninh cao', de: 'Dễ tiếp cận', sm: 'Thông minh / Có động cơ' };
   var KC = { t: 'Có cầu cách nhiệt', n: 'Không cầu nhiệt', tn: 'Có cả hai phiên bản' };
   var HE = { w: 'Cửa sổ', d: 'Cửa đi', s: 'Cửa trượt', l: 'Nâng trượt', f: 'Xếp gấp', v: 'Vách kính' };
@@ -48,14 +48,14 @@
     if (!n) return '';
     return /^đến /i.test(n) ? '≤ ' + n.replace(/^đến /i, '') : n;
   }
-  function url(p) { return ASSET + p; }
+  function url(p) { return /^https?:\/\//.test(p) ? p : ASSET + p; }
   function anh(r) {
     var a = (r.anh.c && r.anh.c[0]) || (r.anh.d && r.anh.d[0]);
     return a ? '<img src="' + e(url(a)) + '" alt="' + e(HANG[r.hang] + ' ' + r.ma) + '" loading="lazy">' : '<span class="wd-hc-khong">Bản vẽ đang được cập nhật</span>';
   }
   function chiSo(r) {
     var ds = [['U-value', uVal(r)], ['Cách âm · dB', dbVal(r)], ['Kín nước', r.kinNuoc]];
-    if (!ds.some(function (x) { return x[1]; })) return '<p class="wd-hc-chua">Hãng chưa công bố thông số</p>';
+    if (!ds.some(function (x) { return x[1]; })) return '<p class="wd-hc-chua">Thông số đang được cập nhật</p>';
     return '<dl class="wd-hc-so">' + ds.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + (e(x[1]) || '—') + '</dd></div>'; }).join('') + '</dl>';
   }
 
@@ -64,13 +64,13 @@
     var soTrang = Math.max(1, Math.ceil(ds.length / MOT));
     if (S.p > soTrang) S.p = soTrang;
     var bd = (S.p - 1) * MOT;
-    var h = '<div class="wd-hc-thanh"><div class="wd-hc-tab" role="group" aria-label="Lọc theo hãng">';
-    [['', 'Tất cả'], ['romadio', 'Romadio'], ['civro', 'Civro'], ['ponzio', 'Ponzio']].forEach(function (t) {
+    var h = '<div class="wd-hc-thanh"><div class="wd-hc-tab" role="group" aria-label="Lọc theo dòng hệ">';
+    [['', 'Tất cả'], ['n', 'Dòng N'], ['x', 'Dòng X']].forEach(function (t) {
       var n = DU.filter(function (r) { return khop(r, true) && (t[0] === '' || r.hang === t[0]); }).length;
       h += '<button type="button" data-b="' + t[0] + '" aria-pressed="' + (S.b === t[0]) + '">' + t[1] + ' <em>' + n + '</em></button>';
     });
     h += '</div><div class="wd-hc-tim"><span role="status" aria-live="polite">' + ds.length + ' / ' + DU.length + ' hệ</span>' +
-      '<input type="search" id="wd-hc-q" placeholder="Tìm hệ: XW98, WS 75 THI…" aria-label="Tìm hệ cửa" value="' + e(S.q) + '"></div></div>';
+      '<input type="search" id="wd-hc-q" placeholder="Tìm hệ: ND120SS, XW70OU…" aria-label="Tìm hệ cửa" value="' + e(S.q) + '"></div></div>';
     h += '<div class="wd-hc-loc">';
     NHOM.forEach(function (g) {
       h += '<fieldset><legend>' + g[1] + '</legend>';
@@ -99,12 +99,12 @@
     return h;
   }
 
-  var BUOC_TEN = [['Hãng', 'Chọn hãng', 'Bỏ trống để xem cả ba hãng.'], ['Loại hệ', 'Chọn loại hệ', 'Chọn một hoặc nhiều loại hệ cửa.'],
+  var BUOC_TEN = [['Dòng hệ', 'Chọn dòng hệ', 'Bỏ trống để xem cả hai dòng N và X.'], ['Loại hệ', 'Chọn loại hệ', 'Chọn một hoặc nhiều loại hệ cửa.'],
     ['Đặc điểm', 'Chọn đặc điểm', 'Kết cấu và chức năng bạn quan tâm, hoặc tìm theo mã hệ.'], ['Danh sách', 'Danh sách hệ cửa', 'Bấm thẻ để xem thông số, tích ô góc thẻ để so sánh.'],
     ['So sánh', 'So sánh và tư vấn', 'Đặt tối đa 3 hệ cạnh nhau hoặc nhận tư vấn.']];
-  var ANH_HANG = { '': '/images/he-cua/mau-goc/civro-xw65-g1.webp', romadio: '/images/he-cua/mau-goc/romadio-rd80fd-g1.webp', civro: '/images/he-cua/mau-goc/civro-xd65-g1.webp', ponzio: '/images/he-cua/mau-goc/ponzio-ws-65-thi-g1.webp' };
-  var ANH_HE = { w: '/images/he-cua/mau-goc/civro-xw65-g1.webp', d: '/images/he-cua/mau-goc/civro-xd65-g1.webp', s: '/images/he-cua/mau-goc/civro-pd65-enfini-pro-g1.webp', l: '/images/he-cua/mau-goc/romadio-rd120ls-ss-g1.webp', f: '/images/he-cua/mau-goc/romadio-rd80fd-g1.webp', v: '/images/he-cua/mau-goc/romadio-rct65-g1.webp' };
-  var MO_TA = { t: 'Khung nhôm có thanh cầu ngăn dẫn nhiệt.', n: 'Khung nhôm liền, gọn nhẹ.', cn: 'U-value thấp theo số liệu hãng.', an: 'Chống đột nhập từ cấp RC2 trở lên.', de: 'Ngưỡng thấp, dễ đi qua.', sm: 'Vận hành bằng động cơ.' };
+  var ANH_HANG = { '': 'https://gertio.com/wp-content/uploads/2026/12/gertio-nd120ss-3d.webp', n: 'https://gertio.com/wp-content/uploads/2026/12/gertio-nd120ss-3d.webp', x: 'https://gertio.com/wp-content/uploads/2026/12/gertio-xd120ss-3d.webp' };
+  var ANH_HE = { w: 'https://gertio.com/wp-content/uploads/2026/12/gertio-nw90-3d.webp', d: 'https://gertio.com/wp-content/uploads/2026/12/gertio-xd70ou-3d.webp', s: 'https://gertio.com/wp-content/uploads/2026/12/gertio-nd185ss-3d.webp', l: 'https://gertio.com/wp-content/uploads/2026/12/gertio-nd185ls-3d.webp', f: 'https://gertio.com/wp-content/uploads/2026/12/gertio-xdf120ls-3d.webp', v: 'https://gertio.com/wp-content/uploads/2026/12/gertio-xcw65-3d.webp' };
+  var MO_TA = { t: 'Khung nhôm có thanh cầu ngăn dẫn nhiệt.', n: 'Khung nhôm liền, gọn nhẹ.', cn: 'U-value thấp theo số liệu công bố.', an: 'Chống đột nhập từ cấp RC2 trở lên.', de: 'Ngưỡng thấp, dễ đi qua.', sm: 'Vận hành bằng động cơ.' };
 
   function demHang(h) { return DU.filter(function (r) { return khop(r, 'b') && (h === '' || r.hang === h); }).length; }
   function demNhom(g, v) {
@@ -124,7 +124,7 @@
     var h = '';
     if (BUOC === 1) {
       h += '<div class="wd-hc-chon-luoi">';
-      [['', 'Tất cả hãng'], ['romadio', 'Romadio'], ['civro', 'Civro'], ['ponzio', 'Ponzio']].forEach(function (t) {
+      [['', 'Tất cả dòng'], ['n', 'Dòng N'], ['x', 'Dòng X']].forEach(function (t) {
         h += theChon('data-b="' + t[0] + '"', S.b === t[0], ANH_HANG[t[0]], t[1], demHang(t[0]));
       });
       return h + '</div>';
@@ -141,13 +141,13 @@
         g[2].forEach(function (o) { h += theChon('data-k="' + g[0] + '" data-v="' + o[0] + '"', S[g[0]].indexOf(o[0]) >= 0, '', o[1], demNhom(g[0], o[0]), MO_TA[o[0]]); });
         h += '</div>';
       });
-      return h + '<div class="wd-hc-tim wd-hc-tim-buoc"><span>Tìm theo mã hệ</span><input type="search" id="wd-hc-q" placeholder="XW98, WS 75 THI…" aria-label="Tìm hệ cửa" value="' + e(S.q) + '"></div>';
+      return h + '<div class="wd-hc-tim wd-hc-tim-buoc"><span>Tìm theo mã hệ</span><input type="search" id="wd-hc-q" placeholder="ND120SS, XW70OU…" aria-label="Tìm hệ cửa" value="' + e(S.q) + '"></div>';
     }
     if (BUOC === 4) return dsHtml();
     var ds = CMP.length;
     h += '<div class="wd-hc-b5"><div class="wd-hc-b5-tt"><h4>So sánh các hệ đã chọn</h4><p>' + (ds ? 'Bạn đã chọn ' + ds + '/3 hệ ở bước danh sách.' : 'Bạn chưa tích ô so sánh ở bước danh sách. Quay lại bước 4 và tích tối đa 3 hệ.') + '</p>' +
       '<p><button type="button" class="button primary" data-ss="1"' + (ds < 2 ? ' disabled' : '') + '>Xem bảng so sánh</button></p></div>' +
-      '<div class="wd-hc-b5-tt"><h4>Bước tiếp theo</h4><p>Gửi nhu cầu cho đội ngũ WINDUCA, kèm hệ bạn quan tâm, để được tư vấn theo công trình.</p>' +
+      '<div class="wd-hc-b5-tt"><h4>Bước tiếp theo</h4><p>Gửi nhu cầu cho đội ngũ GERTIO, kèm hệ bạn quan tâm, để được tư vấn theo công trình.</p>' +
       '<p><a class="button primary" href="' + e(LIEN_HE) + '">Nhận tư vấn</a> <a class="button is-outline" href="' + e(TEL) + '">Gọi ' + e(HOTLINE) + '</a></p></div></div>';
     return h;
   }
@@ -187,7 +187,7 @@
       (r.tags.length ? '<p class="wd-hc-tag">' + r.tags.map(function (t) { return '<i>' + TAG[t] + '</i>'; }).join('') + '</p>' : '') +
       chiSo(r) + (spec.length ? '<dl class="wd-hc-bang">' + spec.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + e(x[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
       (r.ghiChu ? '<p>' + e(r.ghiChu) + '</p>' : '') +
-      '<p class="wd-hc-luu-y">' + (r.them ? 'Thông tin lấy từ tài liệu hãng cung cấp' : 'Số liệu do hãng công bố') + ', mang tính tham khảo. Giá trị thực tế phụ thuộc kích thước, kính và cấu hình công trình; vui lòng liên hệ để được xác nhận.</p>' +
+      '<p class="wd-hc-luu-y">' + (r.them ? 'Thông tin lấy từ tài liệu hãng cung cấp' : 'Số liệu do GERTIO công bố') + ', mang tính tham khảo. Giá trị thực tế phụ thuộc kích thước, kính và cấu hình công trình; vui lòng liên hệ để được xác nhận.</p>' +
       '<p><a class="button primary" href="' + e(LIEN_HE) + '">Nhận tư vấn</a> <a class="button is-outline" href="' + e(TEL) + '">Gọi ' + e(HOTLINE) + '</a></p></div></div></div>';
     var d = document.createElement('div');
     d.innerHTML = h;
@@ -203,7 +203,7 @@
       ds.map(function (r) { return '<th><span class="wd-hc-hang">' + HANG[r.hang] + '</span><br>' + e(r.ma) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       dong6.map(function (d) { return '<tr><th>' + d[0] + '</th>' + ds.map(function (r) { return '<td>' + (e(r[d[1]]) || '—') + '</td>'; }).join('') + '</tr>'; }).join('') +
       '<tr><th>Nhãn</th>' + ds.map(function (r) { return '<td>' + (r.tags.map(function (t) { return TAG[t]; }).join(' · ') || '—') + '</td>'; }).join('') + '</tr></tbody></table></div>' +
-      '<p class="wd-hc-luu-y">Mọi số liệu do hãng công bố, điều kiện thử có thể khác nhau giữa các hệ. Liên hệ để được tư vấn theo công trình.</p>' +
+      '<p class="wd-hc-luu-y">Mọi số liệu do GERTIO công bố, điều kiện thử có thể khác nhau giữa các hệ. Liên hệ để được tư vấn theo công trình.</p>' +
       '<p><a class="button primary" href="' + e(LIEN_HE) + '">Nhận tư vấn</a> <a class="button is-outline" href="' + e(TEL) + '">Gọi ' + e(HOTLINE) + '</a></p></div></div></div>';
     var d = document.createElement('div');
     d.innerHTML = h;

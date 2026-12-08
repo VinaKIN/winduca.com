@@ -10,7 +10,7 @@
 [row h_align="center"]
 [col span="8" span__sm="12"]
 <p>Bản nháp chờ bộ phận pháp chế duyệt. Nội dung có thể thay đổi trước khi website chính thức đi vào hoạt động.</p>
- <p>Chính sách này giải thích chúng tôi thu thập, sử dụng và bảo vệ thông tin cá nhân của anh chị khi sử dụng website winduca.com, theo quy định về bảo vệ dữ liệu cá nhân của Việt Nam (Nghị định 13/2023/NĐ-CP).</p>
+ <p>Chính sách này giải thích chúng tôi thu thập, sử dụng và bảo vệ thông tin cá nhân của anh chị khi sử dụng website gertio.com, theo quy định về bảo vệ dữ liệu cá nhân của Việt Nam (Nghị định 13/2023/NĐ-CP).</p>
 <h2>1. Thông tin chúng tôi thu thập</h2>
 <ul><li>Họ tên, số điện thoại/Zalo, email (không bắt buộc), tỉnh/thành (không bắt buộc).</li>
 <li>Thông tin về công trình: loại công trình, kiểu cửa quan tâm, ghi chú anh chị cung cấp.</li>
@@ -25,13 +25,13 @@
 </ul>
 <p>Chúng tôi không bán thông tin của anh chị cho bên thứ ba.</p>
 <h2>3. Nơi lưu trữ và thời hạn</h2>
-<p>Website không lưu thông tin liên hệ của anh chị trên máy chủ web. Thông tin được chuyển tiếp và lưu trong hệ thống nội bộ của WINDUCA có mã hóa, chỉ nhân sự được phân quyền mới truy cập. Thời hạn lưu: 12 tháng kể từ lần liên hệ cuối. Bản vẽ gửi để tư vấn được lưu 30 ngày rồi xóa; anh chị có thể yêu cầu xóa sớm.</p>
+<p>Website không lưu thông tin liên hệ của anh chị trên máy chủ web. Thông tin được chuyển tiếp và lưu trong hệ thống nội bộ của GERTIO có mã hóa, chỉ nhân sự được phân quyền mới truy cập. Thời hạn lưu: 12 tháng kể từ lần liên hệ cuối. Bản vẽ gửi để tư vấn được lưu 30 ngày rồi xóa; anh chị có thể yêu cầu xóa sớm.</p>
 <h2>4. Quyền của anh chị</h2>
 <p>Anh chị có quyền biết, truy cập, chỉnh sửa, yêu cầu xóa dữ liệu và rút lại sự đồng ý bất cứ lúc nào. Vui lòng gửi yêu cầu tới đầu mối xử lý dữ liệu cá nhân của chúng tôi: [CHỖ TRỐNG] (họ tên, email).</p>
 <h2>5. Cookie</h2>
 <p>Chúng tôi chỉ dùng cookie cần thiết mặc định. Cookie đo lường và bản đồ chỉ hoạt động khi anh chị đồng ý. Xem <a href="/chinh-sach-cookie/">Chính sách cookie</a>.</p>
 <h2>6. Thông tin liên hệ</h2>
-<p>WINDUCA — [CHỖ TRỐNG] tên pháp nhân, mã số thuế. Địa chỉ: Tòa nhà VinaKIN Building, 280A5 Lương Định Của, Bình Trưng, Hồ Chí Minh. Hotline: 0947 686 668. Email: info@winduca.com.</p>
+<p>GERTIO — [CHỖ TRỐNG] tên pháp nhân, mã số thuế. Địa chỉ: Tòa nhà VinaKIN Building, 280A5 Lương Định Của, Bình Trưng, Hồ Chí Minh. Hotline: 0947 686 668. Email: info@gertio.com.</p>
     
 [/col]
 [/row]

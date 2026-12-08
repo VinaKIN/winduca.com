@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/giai-phap/[slug]"
   const { slug } = await params;
   const g = GIAI_PHAP.find((x) => x.slug === slug);
   if (!g) return {};
-  return { title: `${g.tenDai} | WINDUCA`, description: g.tomTat };
+  return { title: `${g.tenDai} | GERTIO`, description: g.tomTat };
 }
 
 /** Bài chi tiết theo phong cách tạp chí (11/11/2026): bìa ảnh, câu dẫn, thân bài có chữ cái đầu, câu trích, ảnh rộng, ba điều cần cân nhắc, hệ cửa, hỏi đáp, quy trình, bài tiếp theo. */
@@ -110,7 +110,7 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
               <Hien className="my-12">
                 <blockquote className="border-l-2 border-accent pl-6 md:pl-10">
                   <p className="text-[clamp(1.9rem,3.6vw,3.1rem)] font-light leading-[1.12] tracking-[-0.01em] [text-wrap:balance]">&ldquo;{g.trich}&rdquo;</p>
-                  <footer className="mt-4 text-[13px] tracking-[0.02em] text-than-chi/70">WINDUCA · Góc nhìn thiết kế</footer>
+                  <footer className="mt-4 text-[13px] tracking-[0.02em] text-than-chi/70">GERTIO · Góc nhìn thiết kế</footer>
                 </blockquote>
               </Hien>
 
@@ -138,7 +138,7 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
           <Image src={asset(g.anh2)} alt="" fill quality={60} sizes="100vw" className="object-cover" style={{ objectPosition: g.pos2 }} aria-hidden="true" />
         </div>
         <Wrap>
-          <p className="py-3 text-[13px] tracking-[0.02em] text-than-chi/70">FIG. {so}-B · Ảnh minh họa, nguồn Pexels. Không phải công trình của WINDUCA.</p>
+          <p className="py-3 text-[13px] tracking-[0.02em] text-than-chi/70">FIG. {so}-B · Ảnh minh họa, nguồn Pexels. Không phải công trình của GERTIO.</p>
         </Wrap>
       </section>
 
@@ -245,7 +245,7 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
               </Hien>
             ))}
           </ol>
-          <p className="mt-5 max-w-2xl text-sm text-than-chi/70">Giải pháp WINDUCA đề xuất mang tính tham khảo; kiến trúc sư chịu trách nhiệm thiết kế cuối cùng của công trình.</p>
+          <p className="mt-5 max-w-2xl text-sm text-than-chi/70">Giải pháp GERTIO đề xuất mang tính tham khảo; kiến trúc sư chịu trách nhiệm thiết kế cuối cùng của công trình.</p>
         </Wrap>
       </section>
 
@@ -285,7 +285,7 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
               ))}
             </ul>
             <h2 className="mt-12 max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)] font-light leading-[1.04] tracking-[-0.02em]">
-              Bàn về công trình của bạn <span className="font-semibold">cùng đội kỹ thuật WINDUCA.</span>
+              Bàn về công trình của bạn <span className="font-semibold">cùng đội kỹ thuật GERTIO.</span>
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <NutHut href="/lien-he" className="nut nut-chinh">

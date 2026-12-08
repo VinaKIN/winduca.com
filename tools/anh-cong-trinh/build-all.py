@@ -2,7 +2,7 @@ import json, os, io
 from PIL import Image
 
 PJ = r"C:\Users\OS\AppData\Local\Temp\claude\02adf92ca638e211\7e41c11d-5e45-4f58-996e-41dd1edfc4db\scratchpad\pj"
-GOC = r"D:\3 Cowork Demo\winduca.com"
+GOC = r"D:\3 Cowork Demo\gertio.com"
 os.chdir(PJ)
 OUT = GOC + r"\public\images\he-cua\cong-trinh"
 os.makedirs(OUT, exist_ok=True)

@@ -1,5 +1,5 @@
 /**
- * WINDUCA Projects: CHỈ công trình thực tế đã thực hiện, có hình ảnh xác thực và sự đồng ý của chủ đầu tư.
+ * GERTIO Projects: CHỈ công trình thực tế đã thực hiện, có hình ảnh xác thực và sự đồng ý của chủ đầu tư.
  * Hiện danh sách RỖNG. Khi có công trình thật, thêm vào đây; trang Case Study và danh sách tự hiện.
  * KHÔNG đưa ảnh minh họa/cảm hứng vào đây.
  */

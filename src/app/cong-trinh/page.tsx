@@ -6,14 +6,14 @@ import { DU_AN } from "@/lib/du-an";
 import { CONG_TRINH_MINH_HOA, LOAI_DU_AN } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Công trình & cảm hứng kiến trúc | WINDUCA",
-  description: "Công trình thực tế của WINDUCA và bộ sưu tập cảm hứng kiến trúc.",
+  title: "Công trình & cảm hứng kiến trúc | GERTIO",
+  description: "Công trình thực tế của GERTIO và bộ sưu tập cảm hứng kiến trúc.",
 };
 
 /**
  * Trang Công trình theo mẫu Winboss (11/11/2026, lần 3): tiêu đề giữa trang, tab lọc theo loại hình, lưới thẻ ảnh ba cột.
  *  - Công trình thực tế (DU_AN): hiện khi có dữ liệu xác thực. Hiện danh sách rỗng nên chỉ có phần cảm hứng.
- *  - Cảm hứng kiến trúc: 12 mục MINH HỌA, KHÔNG nhận là công trình của WINDUCA.
+ *  - Cảm hứng kiến trúc: 12 mục MINH HỌA, KHÔNG nhận là công trình của GERTIO.
  */
 const THE_THAT: TheAnh[] = DU_AN.map((d) => ({ id: d.slug, tab: [d.loai], ten: d.ten, mota: `${d.loai} · ${d.khuVuc}`, anh: d.anhTongThe, href: `/cong-trinh/du-an/${d.slug}` }));
 
@@ -30,12 +30,12 @@ export default function CongTrinh() {
   const coThat = THE_THAT.length > 0;
   return (
     <>
-      <TieuDeTrang tieuDe="Công trình tiêu biểu" moTa="Công trình thực tế của WINDUCA và những không gian có mặt kính lớn làm cảm hứng kiến trúc." />
+      <TieuDeTrang tieuDe="Công trình tiêu biểu" moTa="Công trình thực tế của GERTIO và những không gian có mặt kính lớn làm cảm hứng kiến trúc." />
       <LuoiLoc
         tieuDe="Công trình"
         tabs={[...LOAI_DU_AN]}
         the={[...THE_THAT, ...THE_CAM_HUNG]}
-        ghiChu={coThat ? undefined : "Công trình thực tế của WINDUCA đang được cập nhật. Các ảnh dưới đây là cảm hứng kiến trúc, không phải công trình do WINDUCA thực hiện."}
+        ghiChu={coThat ? undefined : "Công trình thực tế của GERTIO đang được cập nhật. Các ảnh dưới đây là cảm hứng kiến trúc, không phải công trình do GERTIO thực hiện."}
       />
 
       <section className="relative overflow-hidden nen-toi py-14 text-white md:py-20">

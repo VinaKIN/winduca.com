@@ -6,14 +6,14 @@ import { Wrap } from "@/components/ui";
 import { DIA_CHI, EMAIL, HOTLINE, HOTLINE_TEL, MAPS_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Liên hệ | WINDUCA",
-  description: "Liên hệ WINDUCA: hotline, email và biểu mẫu. Chúng tôi không hỏi ngân sách và không đăng giá.",
+  title: "Liên hệ | GERTIO",
+  description: "Liên hệ GERTIO: hotline, email và biểu mẫu. Chúng tôi không hỏi ngân sách và không đăng giá.",
 };
 
 export default function LienHe() {
   return (
     <>
-      <TieuDeTrang tieuDe="Trao đổi với chuyên viên WINDUCA" moTa="Chọn chủ đề để chúng tôi chuyển đến đúng người." />
+      <TieuDeTrang tieuDe="Trao đổi với chuyên viên GERTIO" moTa="Chọn chủ đề để chúng tôi chuyển đến đúng người." />
       <section className="bg-white pb-16 md:pb-24">
         <Wrap>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.4fr]">

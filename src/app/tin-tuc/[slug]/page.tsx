@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/tin-tuc/[slug]">)
   const { slug } = await params;
   const b = BAI_VIET.find((x) => x.slug === slug);
   if (!b) return {};
-  return { title: `${b.tieuDe} | WINDUCA`, description: b.tomTat };
+  return { title: `${b.tieuDe} | GERTIO`, description: b.tomTat };
 }
 
 /** Trang bài viết kiểu tạp chí tối giản (12/11/2026): thanh tiến độ đọc, mục lục nổi, thân bài, bài liên quan. */

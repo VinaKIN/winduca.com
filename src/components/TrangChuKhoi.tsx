@@ -9,7 +9,7 @@ import { BAI_VIET } from "@/lib/bai-viet";
 import { LOAI_DU_AN, SO_LIEU_GIA_DINH } from "@/lib/site";
 
 /**
- * Các khối trang chủ theo bố cục Winboss (11/11/2026). Nội dung là của WINDUCA; số liệu chưa xác nhận để "—".
+ * Các khối trang chủ theo bố cục Winboss (11/11/2026). Nội dung là của GERTIO; số liệu chưa xác nhận để "—".
  * Ảnh là ảnh stock tạm, có nhãn "Minh họa".
  */
 
@@ -61,7 +61,7 @@ export function GioiThieuKhoi() {
               <span className="block font-semibold">Đó là giải pháp kiến trúc đồng bộ.</span>
             </h2>
             <p className="mt-4 hidden max-w-xl text-base text-than-chi/75 sm:block">
-              WINDUCA mang đến giải pháp cửa nhôm kính cao cấp cho biệt thự, penthouse và các công trình cao cấp, từ tư vấn bản vẽ đến thi công hoàn thiện.
+              GERTIO mang đến giải pháp cửa nhôm kính cao cấp cho biệt thự, penthouse và các công trình cao cấp, từ tư vấn bản vẽ đến thi công hoàn thiện.
             </p>
             <ul className="mt-6 space-y-4">
               {giaTri.map((d) => (
@@ -115,7 +115,7 @@ export function DichVuKhoi() {
             <NhanDo>Dịch vụ</NhanDo>
             <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">Danh sách các dịch vụ</h2>
             <p className="mt-5 max-w-xl text-base text-than-chi/75">
-              Cửa đi, cửa sổ, vách kính và phụ kiện đồng bộ, đi cùng dịch vụ tư vấn, thi công và hậu mãi. WINDUCA là đối tác cho chủ nhà, kiến trúc
+              Cửa đi, cửa sổ, vách kính và phụ kiện đồng bộ, đi cùng dịch vụ tư vấn, thi công và hậu mãi. GERTIO là đối tác cho chủ nhà, kiến trúc
               sư, công ty thiết kế và nhà thầu.
             </p>
             <Link href="/he-cua" className="nut nut-chinh mt-7">
@@ -179,7 +179,7 @@ export function DaiChuChay() {
     <div className="bg-than-chi py-8 text-white md:py-12" aria-hidden="true">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <p className="text-[clamp(2rem,4.2vw,3.5rem)] font-light leading-none tracking-[-0.01em]">
-          Premium aluminum window <span className="text-white/40">·</span> WINDUCA
+          Premium aluminum window <span className="text-white/40">·</span> GERTIO
         </p>
       </div>
     </div>
@@ -195,8 +195,8 @@ export function ViSaoKhoi() {
   return (
     <section className="nen-toi pb-7 pt-9 text-white">
       <Wrap>
-        <NhanDo>Vì sao chọn WINDUCA</NhanDo>
-        <h2 className="mt-3 max-w-3xl text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.15]">Sự thật về WINDUCA</h2>
+        <NhanDo>Vì sao chọn GERTIO</NhanDo>
+        <h2 className="mt-3 max-w-3xl text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.15]">Sự thật về GERTIO</h2>
         <ul className="mt-5 grid gap-px overflow-hidden rounded-[20px] bg-white/15 md:grid-cols-3 md:rounded-[24px]">
           {y.map((i) => (
             <li key={i.so} className="bg-than-chi p-5 md:p-7">
@@ -208,7 +208,7 @@ export function ViSaoKhoi() {
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/gioi-thieu" className="nut nut-chinh">
-            Tìm hiểu thêm về WINDUCA
+            Tìm hiểu thêm về GERTIO
           </Link>
           <Link href="/hop-tac" className="nut nut-vien">
             Trở thành đối tác

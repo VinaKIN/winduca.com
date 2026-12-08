@@ -197,7 +197,7 @@ for slug in TRANG:
         continue
     s = open(f, encoding="utf8").read()
     tt = re.search(r"<title>(.*?)</title>", s, re.S)
-    tieu_de = re.sub(r"\s*\|\s*WINDUCA\s*$", "", tt.group(1)).strip() if tt else slug
+    tieu_de = re.sub(r"\s*\|\s*GERTIO\s*$", "", tt.group(1)).strip() if tt else slug
     m = re.search(r"<main[^>]*>(.*)</main>", s, re.S).group(1)
     phan = re.split(r"(?=<section[\s>])", m)
     phan = [x for x in phan if x.strip().startswith("<section")]

@@ -1,6 +1,6 @@
 name: Xuat ban ban xem thu len GitHub Pages
 
-# Bản TĨNH xem thử tại https://vinakin.github.io/winduca.com (đã gỡ CNAME 21/11/2026 vì winduca.com trỏ về WordPress).
+# Bản TĨNH xem thử tại https://vinakin.github.io/winduca.com (đã gỡ CNAME 21/11/2026 vì gertio.com trỏ về WordPress).
 # Không có API biểu mẫu (xuất tĩnh không hỗ trợ route handler). Bản chạy thật dùng Vercel.
 
 on:

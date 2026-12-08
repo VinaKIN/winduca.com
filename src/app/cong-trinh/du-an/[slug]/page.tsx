@@ -7,7 +7,7 @@ import { TruocSau } from "@/components/TruocSau";
 import { asset } from "@/lib/asset";
 import { DU_AN } from "@/lib/du-an";
 
-/** Trang Case Study cho công trình WINDUCA thực hiện. Chưa có dự án thật nên danh sách đang rỗng. */
+/** Trang Case Study cho công trình GERTIO thực hiện. Chưa có dự án thật nên danh sách đang rỗng. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/cong-trinh/du-an/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const d = DU_AN.find((x) => x.slug === slug);
-  return d ? { title: `${d.ten} | Case Study WINDUCA`, description: `${d.loai} · ${d.khuVuc}` } : { robots: { index: false } };
+  return d ? { title: `${d.ten} | Case Study GERTIO`, description: `${d.loai} · ${d.khuVuc}` } : { robots: { index: false } };
 }
 
 export default async function CaseStudy({ params }: PageProps<"/cong-trinh/du-an/[slug]">) {

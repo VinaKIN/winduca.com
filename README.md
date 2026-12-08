@@ -1,6 +1,6 @@
-# winduca.com
+# gertio.com
 
-Website **WINDUCA — Premium Window & Door**: cửa nhôm cầu cách nhiệt cao cấp tiêu chuẩn châu Âu, dành cho kiến trúc sư, nhà thầu và chủ nhà.
+Website **GERTIO — Premium Window & Door**: cửa nhôm cầu cách nhiệt cao cấp tiêu chuẩn châu Âu, dành cho kiến trúc sư, nhà thầu và chủ nhà.
 
 > Trạng thái: **mốc 1 — bản xem thử nội bộ** (khung trang, hero cửa trượt, mặt cắt nhôm 3D tách lớp). Chưa phải bản công khai: `robots` đang chặn công cụ tìm kiếm.
 
@@ -33,7 +33,7 @@ Next.js (App Router) · TypeScript · Tailwind CSS v4 · react-three-fiber + thr
 
 ## Mở bằng Visual Studio Code
 
-1. Giải nén gói mã nguồn, mở thư mục `winduca.com` bằng VS Code (File > Open Folder). VS Code sẽ gợi ý cài ESLint, Tailwind CSS IntelliSense, Prettier và Claude Code.
+1. Giải nén gói mã nguồn, mở thư mục `gertio.com` bằng VS Code (File > Open Folder). VS Code sẽ gợi ý cài ESLint, Tailwind CSS IntelliSense, Prettier và Claude Code.
 2. Chạy `npm install` rồi `npm run dev`, mở http://localhost:3000.
 3. Đọc `CLAUDE.md` trước (bản đồ trang, dữ liệu, giao diện, quyết định, ranh đỏ nội dung), sau đó `docs/DESIGN-SYSTEM.md` và `docs/BAN-GIAO.md`.
 4. Build bản xem thử tĩnh giống GitHub Pages: xem mục "Lệnh" trong `CLAUDE.md` (phải tạm chuyển `src/app/api` ra ngoài).

@@ -1,6 +1,6 @@
 <?php
 /**
- * WINDUCA theme: nạp CSS/JS, hỗ trợ theme, menu chính.
+ * GERTIO theme: nạp CSS/JS, hỗ trợ theme, menu chính.
  */
 if (!defined('ABSPATH')) exit;
 
@@ -39,7 +39,7 @@ function winduca_info() {
     return [
         'hotline' => '0947 686 668',
         'tel' => 'tel:0947686668',
-        'email' => 'info@winduca.com',
+        'email' => 'info@gertio.com',
         'dia_chi' => 'Tòa nhà VinaKIN Building, 280A5 Lương Định Của, Bình Trưng, Hồ Chí Minh',
     ];
 }
@@ -50,7 +50,7 @@ function winduca_menu() {
         ['/gioi-thieu/', 'Giới thiệu', [['/gioi-thieu/', 'Câu chuyện thương hiệu'], ['/nang-luc-xuong/', 'Năng lực & Xưởng'], ['/trai-nghiem/', 'Trải nghiệm']]],
         ['/he-cua/', 'Hệ cửa', [['/he-cua/?h=w', 'Cửa sổ'], ['/he-cua/?h=d', 'Cửa đi'], ['/he-cua/?h=s', 'Cửa trượt'], ['/he-cua/?h=l', 'Nâng trượt'], ['/he-cua/?h=f', 'Xếp gấp'], ['/he-cua/?h=v', 'Vách kính']]],
         ['/giai-phap/', 'Giải pháp', [['/giai-phap/biet-thu/', 'Biệt thự'], ['/giai-phap/penthouse/', 'Penthouse'], ['/giai-phap/nha-pho-cao-cap/', 'Nhà phố cao cấp'], ['/giai-phap/khach-san-resort/', 'Khách sạn & Resort'], ['/giai-phap/cong-trinh-dac-thu/', 'Công trình đặc thù']]],
-        ['/cong-trinh/', 'Công trình', [['/cong-trinh/', 'WINDUCA Projects'], ['/cong-trinh/#cam-hung', 'Cảm hứng kiến trúc']]],
+        ['/cong-trinh/', 'Công trình', [['/cong-trinh/', 'GERTIO Projects'], ['/cong-trinh/#cam-hung', 'Cảm hứng kiến trúc']]],
         ['/hop-tac/', 'Đối tác', [['/hop-tac/#dealer', 'Đại lý'], ['/hop-tac/#contractor', 'Nhà thầu'], ['/hop-tac/#architect', 'Kiến trúc sư'], ['/danh-cho-kts/', 'Thư viện KTS']]],
         ['/tin-tuc/', 'Tin tức', [['/tin-tuc/kien-thuc/', 'Kiến thức'], ['/tin-tuc/hoat-dong/', 'Tin hoạt động'], ['/tin-tuc/cong-trinh/', 'Câu chuyện công trình'], ['/tin-tuc/tai-lieu/', 'Tài liệu & tải về']]],
         ['/chinh-sach/', 'Chính sách', [['/chinh-sach-bao-mat/', 'Bảo mật'], ['/dieu-khoan-su-dung/', 'Điều khoản sử dụng'], ['/chinh-sach-cookie/', 'Cookie'], ['/chinh-sach-bao-hanh/', 'Bảo hành & hậu mãi'], ['/chinh-sach-doi-tac/', 'Đối tác & đại lý']]],

@@ -1,10 +1,10 @@
 [section padding="60px"]
 [row]
 [col span="12"]
-<h2>Ba nhóm đối tác của WINDUCA</h2>
+<h2>Ba nhóm đối tác của GERTIO</h2>
          <img src="{{ANH:doi-tac/dai-ly.webp}}" alt="Đại lý và nhà phân phối"/> <p>Dealer Partnership</p>
 <h3>Đại lý và nhà phân phối</h3>
-   <p>Đồng hành cùng đội ngũ WINDUCA để đưa giải pháp cửa nhôm kính đến công trình trong khu vực của bạn.</p>
+   <p>Đồng hành cùng đội ngũ GERTIO để đưa giải pháp cửa nhôm kính đến công trình trong khu vực của bạn.</p>
   <p>Quyền lợi</p>
 <ul><li> Trao đổi chương trình hợp tác phân phối theo khu vực </li>
 <li> Đào tạo sản phẩm và kỹ năng tư vấn </li>
@@ -26,7 +26,7 @@
 [section padding="60px"]
 [row]
 [col span="12"]
-<h2>Vì sao hợp tác với WINDUCA</h2>
+<h2>Vì sao hợp tác với GERTIO</h2>
   <p>Bốn điều đối tác nhận được khi làm việc cùng chúng tôi.</p>
  [ux_html]<div class="wd-luoi-3"><div class="wd-the"><div class="wd-the-than"><span class="wd-so">01</span><h3>Một đầu mối kỹ thuật</h3><p>Mỗi đối tác có một đầu mối trao đổi, từ chọn hệ cửa, đọc bản vẽ đến xử lý phát sinh tại công trình.</p></div></div><div class="wd-the"><div class="wd-the-than"><span class="wd-so">02</span><h3>Tài liệu và hộp mẫu</h3><p>Hộp mẫu góc nhôm, tài liệu kỹ thuật và hình ảnh để giới thiệu giải pháp với khách hàng của bạn.</p></div></div><div class="wd-the"><div class="wd-the-than"><span class="wd-so">03</span><h3>Đào tạo sản phẩm</h3><p>Buổi giới thiệu về hệ cửa, cách mở và cách tư vấn lựa chọn theo từng loại công trình.</p></div></div><div class="wd-the"><div class="wd-the-than"><span class="wd-so">04</span><h3>Phối hợp trên công trình</h3><p>Cùng khảo sát, bóc tách và triển khai để công trình đúng bản vẽ và đúng tiến độ đã trao đổi.</p></div></div></div>[/ux_html]
   
@@ -57,7 +57,7 @@
  <p>Điều kiện cụ thể tùy nhóm đối tác và khu vực. Chuyên viên sẽ trao đổi trực tiếp; trang này không công bố điều kiện chưa được xác nhận.</p>
    <p>Tôi nhận được hỗ trợ gì khi đã là đối tác?</p>
  <p>Đầu mối kỹ thuật, tài liệu, hộp mẫu và buổi giới thiệu sản phẩm. Phạm vi chi tiết được thống nhất theo từng nhóm.</p>
-   <p>WINDUCA có hỏi ngân sách của tôi không?</p>
+   <p>GERTIO có hỏi ngân sách của tôi không?</p>
  <p>Không. Chúng tôi không hỏi ngân sách và không đăng giá trên website.</p>
       
 [/col]

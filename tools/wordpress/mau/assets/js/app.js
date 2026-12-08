@@ -1,4 +1,4 @@
-/* WINDUCA theme: menu toàn màn hình (Esc đóng, giữ focus, khóa cuộn) và các mục con. */
+/* GERTIO theme: menu toàn màn hình (Esc đóng, giữ focus, khóa cuộn) và các mục con. */
 (function () {
   var menu = document.getElementById('menu-toan-man-hinh');
   var nutMo = document.querySelector('[data-mo-menu]');

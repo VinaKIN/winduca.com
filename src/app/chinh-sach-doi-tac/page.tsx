@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { ChinhSach } from "@/components/ChinhSach";
 
-export const metadata: Metadata = { title: "Chính sách đối tác và đại lý | WINDUCA" };
+export const metadata: Metadata = { title: "Chính sách đối tác và đại lý | GERTIO" };
 
 /** Khung chính sách đối tác: điều kiện hợp tác CHƯA có xác nhận nên để chỗ trống. */
 export default function ChinhSachDoiTac() {
   return (
     <ChinhSach tieuDe="Chính sách đối tác và đại lý" capNhat="10/11/2026 (bản nháp)">
-      <p>WINDUCA hợp tác với đại lý, nhà thầu, kiến trúc sư và công ty thiết kế.</p>
+      <p>GERTIO hợp tác với đại lý, nhà thầu, kiến trúc sư và công ty thiết kế.</p>
 
       <h2>1. Đối tượng hợp tác</h2>
       <ul>
@@ -20,7 +20,7 @@ export default function ChinhSachDoiTac() {
       <p>Điều kiện hợp tác, quyền lợi, hỗ trợ kỹ thuật và tài liệu: [CHỜ XÁC NHẬN].</p>
 
       <h2>3. Đăng ký</h2>
-      <p>Anh chị để lại thông tin tại trang Hợp tác, đội ngũ WINDUCA sẽ liên hệ trao đổi.</p>
+      <p>Anh chị để lại thông tin tại trang Hợp tác, đội ngũ GERTIO sẽ liên hệ trao đổi.</p>
     </ChinhSach>
   );
 }

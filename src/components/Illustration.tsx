@@ -2,7 +2,7 @@ import { NhanMinhHoa } from "./ui";
 
 /**
  * Hình MINH HỌA phẳng (không gradient, không ảnh thật). Luôn kèm huy hiệu "Minh họa".
- * Dùng thay ảnh công trình cho tới khi có ảnh thật của WINDUCA.
+ * Dùng thay ảnh công trình cho tới khi có ảnh thật của GERTIO.
  */
 
 const BANG_MAU = [

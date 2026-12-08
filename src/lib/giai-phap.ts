@@ -68,7 +68,7 @@ export const GIAI_PHAP: GiaiPhap[] = [
     faq: [
       { h: "Mặt kính lớn nên chọn kiểu cửa nào?", d: "Với khẩu độ rộng nhìn ra sân vườn hoặc hồ bơi, cửa trượt nâng thường được cân nhắc đầu tiên vì cánh lớn, đường nét mảnh. Kiểu cuối cùng còn tùy bản vẽ, tải trọng và cách sử dụng." },
       { h: "Làm sao để cửa chính và cửa sổ trông đồng bộ?", d: "Thống nhất màu hoàn thiện, tỉ lệ khung và cách chia ô ngay từ bản vẽ. Chọn các hệ cùng một ngôn ngữ thiết kế giúp mặt tiền liền mạch." },
-      { h: "Cần chuẩn bị gì trước khi nhờ WINDUCA tư vấn?", d: "Bản vẽ kiến trúc hoặc mặt đứng, vị trí các ô cửa và mong muốn về cách mở. Chưa có bản vẽ vẫn có thể trao đổi trước về ý tưởng." },
+      { h: "Cần chuẩn bị gì trước khi nhờ GERTIO tư vấn?", d: "Bản vẽ kiến trúc hoặc mặt đứng, vị trí các ô cửa và mong muốn về cách mở. Chưa có bản vẽ vẫn có thể trao đổi trước về ý tưởng." },
     ],
   },
   {
@@ -206,7 +206,7 @@ export const GIAI_PHAP: GiaiPhap[] = [
     heCua: ["cua-xep-truot", "cua-truot-nang", "cua-so"],
     ghiChuHeCua: "Cửa xếp trượt cho khu mở; cửa trượt nâng cho mặt kính lớn; cửa sổ cho phòng nghỉ.",
     faq: [
-      { h: "Dự án nhiều hạng mục thì làm việc thế nào?", d: "WINDUCA tiếp nhận toàn bộ bản vẽ, bóc tách theo từng hạng mục và đề xuất cấu hình thống nhất. Một đầu mối phụ trách giúp tiến độ và vật tư đồng bộ." },
+      { h: "Dự án nhiều hạng mục thì làm việc thế nào?", d: "GERTIO tiếp nhận toàn bộ bản vẽ, bóc tách theo từng hạng mục và đề xuất cấu hình thống nhất. Một đầu mối phụ trách giúp tiến độ và vật tư đồng bộ." },
       { h: "Cửa cho khu có độ ẩm cao như hồ bơi cần lưu ý gì?", d: "Cần chọn hoàn thiện bề mặt và phụ kiện phù hợp môi trường. Đội kỹ thuật sẽ tư vấn khi nắm điều kiện cụ thể của công trình." },
       { h: "Có hỗ trợ khảo sát tại công trình không?", d: "Có thể trao đổi để sắp xếp khảo sát tùy quy mô và vị trí. Liên hệ để được hướng dẫn cụ thể." },
     ],
@@ -313,7 +313,7 @@ export const GIAI_PHAP: GiaiPhap[] = [
     faq: [
       { h: "Công trình có hình khối đặc biệt có làm được không?", d: "Tùy bản vẽ cụ thể. Đội kỹ thuật sẽ xem xét và trao đổi phương án khả thi trước khi đề xuất hướng triển khai." },
       { h: "Nên liên hệ ở giai đoạn nào của dự án?", d: "Càng sớm càng tốt, lý tưởng là giai đoạn thiết kế cơ sở hoặc kỹ thuật. Khi đó có thể tối ưu chi tiết thay vì xử lý lại sau." },
-      { h: "Kiến trúc sư có làm việc trực tiếp với đội kỹ thuật không?", d: "Có. WINDUCA sắp xếp để kiến trúc sư trao đổi trực tiếp với đội kỹ thuật về chi tiết và phương án triển khai." },
+      { h: "Kiến trúc sư có làm việc trực tiếp với đội kỹ thuật không?", d: "Có. GERTIO sắp xếp để kiến trúc sư trao đổi trực tiếp với đội kỹ thuật về chi tiết và phương án triển khai." },
     ],
   },
 ];

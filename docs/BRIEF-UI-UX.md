@@ -1,11 +1,11 @@
-# WINDUCA.COM — Brief UI/UX (bản 09/11/2026)
+# GERTIO.COM — Brief UI/UX (bản 09/11/2026)
 
-> Tài liệu bàn giao cho designer và lập trình viên front-end. Tổng hợp từ ~1.000 câu hỏi và các quyết định của anh Huy (VinaKIN) ngày 09/11/2026. Bản đầy đủ từng quyết định nằm ở thư mục `02-INPUT/02-hinh-anh/Logo/WINDUCA/` của kho Content Agent (các file `quyet-dinh-*.md`).
+> Tài liệu bàn giao cho designer và lập trình viên front-end. Tổng hợp từ ~1.000 câu hỏi và các quyết định của anh Huy (VinaKIN) ngày 09/11/2026. Bản đầy đủ từng quyết định nằm ở thư mục `02-INPUT/02-hinh-anh/Logo/GERTIO/` của kho Content Agent (các file `quyet-dinh-*.md`).
 > **Trạng thái:** mốc 1 (khung + hero + mặt cắt 3D) đã dựng; các khối còn lại là bản mô tả, chưa code.
 
 ## 1. Định vị
 
-- **Thương hiệu:** WINDUCA — *Premium Window & Door*, thuộc VinaKIN Group. Cửa nhôm cầu cách nhiệt cao cấp tiêu chuẩn châu Âu.
+- **Thương hiệu:** GERTIO — *Premium Window & Door*, thuộc VinaKIN Group. Cửa nhôm cầu cách nhiệt cao cấp tiêu chuẩn châu Âu.
 - **Khách:** kiến trúc sư & nhà thiết kế · nhà thầu · chủ nhà (biệt thự, penthouse). Thứ tự cuộn trên trang chủ: KTS → Chủ nhà → Nhà thầu.
 - **Mục tiêu:** lead 70% · thương hiệu 30%. CTA chính: **Nhận hộp mẫu góc nhôm** (chủ nhà), **Tải thư viện kỹ thuật** (KTS), **Gửi bản vẽ nhận bóc tách** (nhà thầu).
 - **Cảm xúc:** Tinh xảo · Công nghệ · Sang trọng. "Công nghệ" = kỹ thuật chính xác (đường kích thước, lưới, dấu góc khung), **không** neon, không kiểu cyber.
@@ -45,7 +45,7 @@
 9. **404** (cửa hé mở + 3 lối đi). Trang ẩn vào trực tiếp thì hiện 404.
 + `/cam-on` (dùng chung, tham số loại: sample-box / showroom / tai-lieu / ban-ve).
 
-**Không tên hãng** (Romadio, Ponzio, Cmech, Winboss, Civro, Airflow) ở bất cứ đâu: nội dung, metadata, tên tệp, alt, tệp tải về. Kiểu cửa dùng tên WINDUCA (Cửa trượt nâng, Cửa đi mở quay, Cửa xếp trượt, Cửa sổ) + khối "Phụ kiện WINDUCA".
+**Không tên hãng** (Romadio, Ponzio, Cmech, Winboss, Civro, Airflow) ở bất cứ đâu: nội dung, metadata, tên tệp, alt, tệp tải về. Kiểu cửa dùng tên GERTIO (Cửa trượt nâng, Cửa đi mở quay, Cửa xếp trượt, Cửa sổ) + khối "Phụ kiện GERTIO".
 
 ## 4. Trang chủ — 9 khối (bản chờ xác nhận)
 
@@ -66,7 +66,7 @@ Nhãn số "01 / 09" kiểu tạp chí ở đầu mỗi khối. Điểm "wow" du
 - **Không giá, không khoảng giá, không chiết khấu/hoa hồng, không "ưu đãi", không "số lượng có hạn", không đếm ngược.**
 - **Không tên đối thủ.** Không so hơn thua; dùng "phù hợp với…".
 - **Không bịa số liệu.** Chưa có phiếu kiểm định → mọi con số kỹ thuật (độ ồn, U-Value, tải gió, tiết kiệm điện…) hiện **"Đang chờ xác nhận"** (ô bảng) hoặc ẩn; không dùng cách nói tuyệt đối ("triệt tiêu hoàn toàn", "tuyệt đối", "không bong tróc").
-- **Không ngụ ý WINDUCA tự sản xuất hệ nhôm định hình.** Nguồn gốc chỉ nói: tiêu chuẩn châu Âu + gia công tại xưởng.
+- **Không ngụ ý GERTIO tự sản xuất hệ nhôm định hình.** Nguồn gốc chỉ nói: tiêu chuẩn châu Âu + gia công tại xưởng.
 - **Dữ liệu khách (tên, SĐT)**: web **không lưu**; chuyển tiếp vào kho mã hóa/CRM của VinaKIN; thông báo nội bộ chỉ ghi mã (`SB-xxxx`, `SR-xxxx`, …), không SĐT; giữ 12 tháng, bản vẽ KTS 30 ngày; có yêu cầu xóa.
 - **Ảnh minh họa luôn có nhãn** "Hình ảnh mang tính minh họa" (huy hiệu cố định, không ẩn khi phóng to). Ảnh tạm chỉ từ nguồn cho dùng thương mại (Unsplash/Pexels/Pixabay), ghi nguồn vào `public/images/NGUON-ANH.md`, **xem và đồng ý trước khi tải**.
 - **Chỗ chưa có dữ liệu** để `[CHỖ TRỐNG]` / `[CHỜ XÁC NHẬN]` rõ ràng, không điền giả.

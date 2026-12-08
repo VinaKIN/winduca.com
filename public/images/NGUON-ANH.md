@@ -1,8 +1,8 @@
 # Nguồn ảnh tạm (ảnh minh họa)
 
-Ảnh stock dùng tạm cho đến khi WINDUCA có ảnh và video thật. Mọi ảnh trên website đều gắn nhãn "Hình ảnh mang tính minh họa". Các cửa trong ảnh **không phải sản phẩm WINDUCA** và không phải công trình của WINDUCA.
+Ảnh stock dùng tạm cho đến khi GERTIO có ảnh và video thật. Mọi ảnh trên website đều gắn nhãn "Hình ảnh mang tính minh họa". Các cửa trong ảnh **không phải sản phẩm GERTIO** và không phải công trình của GERTIO.
 
-Giấy phép: [Pexels License](https://www.pexels.com/license/) — dùng miễn phí cho mục đích thương mại, không bắt buộc ghi nguồn. Không được ngụ ý tác giả hay thương hiệu trong ảnh bảo trợ cho WINDUCA. Đã kiểm tra bằng mắt: ảnh không có người, không có logo hay tên thương hiệu.
+Giấy phép: [Pexels License](https://www.pexels.com/license/) — dùng miễn phí cho mục đích thương mại, không bắt buộc ghi nguồn. Không được ngụ ý tác giả hay thương hiệu trong ảnh bảo trợ cho GERTIO. Đã kiểm tra bằng mắt: ảnh không có người, không có logo hay tên thương hiệu.
 
 | Tệp trong dự án | Ảnh gốc | Tác giả | Giấy phép | Ngày lấy | Kích thước tải | Dùng ở |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Giấy phép: [Pexels License](https://www.pexels.com/license/) — dùng miễn
 
 - Ảnh mới phải có giấy phép cho dùng thương mại, được chủ dự án duyệt trước khi tải, và ghi vào bảng trên.
 - Không dùng ảnh có logo, tên hãng, người nhận diện được, hoặc ảnh thuộc các hãng khác.
-- Khi có ảnh/video thật của WINDUCA: đổi `HERO_ANH`/`HERO_VIDEO` trong `src/lib/site.ts`, thay ảnh khối Chủ nhà, rồi xóa dòng tương ứng trong bảng.
+- Khi có ảnh/video thật của GERTIO: đổi `HERO_ANH`/`HERO_VIDEO` trong `src/lib/site.ts`, thay ảnh khối Chủ nhà, rồi xóa dòng tương ứng trong bảng.
 
 ## Avatar khối đánh giá (trang chủ)
 `avatar-1.jpg`, `avatar-2.jpg`, `avatar-3.jpg`: ảnh chân dung nhân sự do chủ website cung cấp (10/11/2026), cắt vuông 192px quanh khuôn mặt. Cần văn bản đồng ý của từng người trước go-live.
@@ -33,11 +33,11 @@ Giấy phép Pexels (dùng thương mại, không bắt buộc ghi nguồn). T�
 - do-nhom-xuong.jpg = 9729566 · khoan-rap-chi-tiet.jpg = 9729573
 - ban-ve-kts.jpg = 5584052 · thao-luan-mat-bang.jpg = 9052547
 - bang-mau-vat-lieu-1.jpg = 6583358 · bang-mau-vat-lieu-2.jpg = 6583351 · cua-so-lat.jpg = 2077343
-Lưu ý: đây là ảnh minh họa của bên thứ ba, KHÔNG phải sản phẩm/xưởng/mặt cắt thật của WINDUCA.
+Lưu ý: đây là ảnh minh họa của bên thứ ba, KHÔNG phải sản phẩm/xưởng/mặt cắt thật của GERTIO.
 
 ## Bộ ảnh 127 tệp do anh Huy cung cấp (10/11/2026) — đã xử lý
 Nguồn: thư mục "Hình anh" (winduca (1..127).jpg). Trạng thái bản quyền: **do chủ website cung cấp, chưa xác minh nguồn gốc**.
-Ảnh mặt cắt, bản vẽ, profile (nhóm engineering) trông như của nhà sản xuất khác: dùng làm hình minh họa, KHÔNG phải profile/bản vẽ của WINDUCA; thay bằng bản thật khi có.
+Ảnh mặt cắt, bản vẽ, profile (nhóm engineering) trông như của nhà sản xuất khác: dùng làm hình minh họa, KHÔNG phải profile/bản vẽ của GERTIO; thay bằng bản thật khi có.
 Đã tối ưu WebP ≤200KB, cắt theo tỷ lệ vị trí dùng. Ảnh gốc giữ ở thư mục nguồn, không đưa vào repo.
 
 | Tệp | Ảnh gốc | Kích thước | Dung lượng | Vị trí dùng |
@@ -89,7 +89,7 @@ Nguồn: thư mục "Hình anh" (winduca (1..127).jpg). Trạng thái bản quy�
 
 ## Trang Giải pháp (11/11/2026): ảnh minh họa từ Pexels
 
-Giấy phép Pexels: miễn phí dùng thương mại, không bắt buộc ghi nguồn; vẫn ghi chú "Ảnh minh họa, nguồn Pexels" trên trang. Không phải công trình của WINDUCA. Chọn theo yêu cầu của anh Huy 11/11/2026. Tệp `public/images/giai-phap/<slug>-1|2.webp`, WebP rộng 1800 px. Trang ảnh: `https://www.pexels.com/photo/<id>/`.
+Giấy phép Pexels: miễn phí dùng thương mại, không bắt buộc ghi nguồn; vẫn ghi chú "Ảnh minh họa, nguồn Pexels" trên trang. Không phải công trình của GERTIO. Chọn theo yêu cầu của anh Huy 11/11/2026. Tệp `public/images/giai-phap/<slug>-1|2.webp`, WebP rộng 1800 px. Trang ảnh: `https://www.pexels.com/photo/<id>/`.
 
 | Tệp | ID ảnh Pexels |
 |---|---|
@@ -105,7 +105,7 @@ Giấy phép Pexels: miễn phí dùng thương mại, không bắt buộc ghi n
 
 ## Trang Đối tác (12/11/2026): ảnh minh họa từ Pexels
 
-Tệp `public/images/doi-tac/*.webp` (rộng 1600 px). Không phải ảnh của WINDUCA. Giấy phép Pexels: miễn phí dùng thương mại.
+Tệp `public/images/doi-tac/*.webp` (rộng 1600 px). Không phải ảnh của GERTIO. Giấy phép Pexels: miễn phí dùng thương mại.
 
 | Tệp | ID ảnh Pexels |
 |---|---|

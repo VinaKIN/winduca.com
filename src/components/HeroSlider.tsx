@@ -73,7 +73,7 @@ export function HeroSlider() {
     <section
       id="hero"
       aria-roledescription="băng chuyền"
-      aria-label="Giới thiệu WINDUCA"
+      aria-label="Giới thiệu GERTIO"
       className="relative h-svh min-h-[640px] overflow-hidden nen-toi"
       onMouseEnter={() => setTamDung(true)}
       onMouseLeave={() => setTamDung(false)}

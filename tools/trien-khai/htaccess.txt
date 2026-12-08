@@ -1,5 +1,5 @@
-# WINDUCA: tệp .htaccess cho bản tĩnh trên hosting Apache/LiteSpeed (cPanel). Đặt ở GỐC tên miền.
-# Không đụng tới WordPress của winboss.biz: tệp này chỉ nằm trong thư mục riêng của tên miền winduca.com.
+# GERTIO: tệp .htaccess cho bản tĩnh trên hosting Apache/LiteSpeed (cPanel). Đặt ở GỐC tên miền.
+# Không đụng tới WordPress của winboss.biz: tệp này chỉ nằm trong thư mục riêng của tên miền gertio.com.
 
 Options -Indexes
 DirectoryIndex index.html

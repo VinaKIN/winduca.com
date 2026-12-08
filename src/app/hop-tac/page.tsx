@@ -5,8 +5,8 @@ import { TieuDeTrang } from "@/components/TrangMau";
 import { Wrap } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Hợp tác đối tác | WINDUCA",
-  description: "Trở thành đối tác của WINDUCA: đại lý, nhà thầu, kiến trúc sư và công ty thiết kế.",
+  title: "Hợp tác đối tác | GERTIO",
+  description: "Trở thành đối tác của GERTIO: đại lý, nhà thầu, kiến trúc sư và công ty thiết kế.",
 };
 
 /**
@@ -33,7 +33,7 @@ const HOI_DAP = [
   { h: "Sau khi đăng ký thì chuyện gì xảy ra?", d: "Chuyên viên liên hệ trong giờ làm việc để hiểu nhu cầu và khu vực của bạn, sau đó đề xuất hình thức hợp tác và tài liệu phù hợp." },
   { h: "Có điều kiện hay yêu cầu tối thiểu nào không?", d: "Điều kiện cụ thể tùy nhóm đối tác và khu vực. Chuyên viên sẽ trao đổi trực tiếp; trang này không công bố điều kiện chưa được xác nhận." },
   { h: "Tôi nhận được hỗ trợ gì khi đã là đối tác?", d: "Đầu mối kỹ thuật, tài liệu, hộp mẫu và buổi giới thiệu sản phẩm. Phạm vi chi tiết được thống nhất theo từng nhóm." },
-  { h: "WINDUCA có hỏi ngân sách của tôi không?", d: "Không. Chúng tôi không hỏi ngân sách và không đăng giá trên website." },
+  { h: "GERTIO có hỏi ngân sách của tôi không?", d: "Không. Chúng tôi không hỏi ngân sách và không đăng giá trên website." },
 ];
 
 const KHU_VUC = ["Miền Bắc", "Miền Trung", "Miền Nam"];
@@ -51,11 +51,11 @@ function Dau({ tieuDe, moTa }: { tieuDe: React.ReactNode; moTa?: string }) {
 export default function HopTac() {
   return (
     <>
-      <TieuDeTrang tieuDe="Trở thành đối tác của WINDUCA" moTa="Chúng tôi làm việc cùng đại lý, nhà thầu, kiến trúc sư và công ty thiết kế. Để lại thông tin, đội ngũ sẽ liên hệ trao đổi." />
+      <TieuDeTrang tieuDe="Trở thành đối tác của GERTIO" moTa="Chúng tôi làm việc cùng đại lý, nhà thầu, kiến trúc sư và công ty thiết kế. Để lại thông tin, đội ngũ sẽ liên hệ trao đổi." />
 
       <section className="luoi-ban-ve nen-sang py-14 md:py-20">
         <Wrap>
-          <Dau tieuDe="Ba nhóm đối tác của WINDUCA" />
+          <Dau tieuDe="Ba nhóm đối tác của GERTIO" />
           <Hien tre={100} className="mt-6">
             <ChonNhomDoiTac />
           </Hien>
@@ -64,7 +64,7 @@ export default function HopTac() {
 
       <section className="nen-nga py-14 md:py-20">
         <Wrap>
-          <Dau tieuDe="Vì sao hợp tác với WINDUCA" moTa="Bốn điều đối tác nhận được khi làm việc cùng chúng tôi." />
+          <Dau tieuDe="Vì sao hợp tác với GERTIO" moTa="Bốn điều đối tác nhận được khi làm việc cùng chúng tôi." />
           <ul className="mt-8 grid gap-px overflow-hidden border border-than-chi/15 bg-than-chi/15 sm:grid-cols-2 lg:grid-cols-4">
             {LY_DO.map((x, i) => (
               <Hien key={x.t} as="li" tre={i * 90} className="bg-white p-6">

@@ -1,0 +1,275 @@
+[
+{
+"serie": "N",
+"dir": "ND105SS",
+"slug": "nd105ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND120LS",
+"slug": "nd120ls",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND120SS",
+"slug": "nd120ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND125SS",
+"slug": "nd125ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND139SS",
+"slug": "nd139ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND157SS",
+"slug": "nd157ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND185LS",
+"slug": "nd185ls",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND185SS",
+"slug": "nd185ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND190SS",
+"slug": "nd190ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND70OU",
+"slug": "nd70ou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND90OU",
+"slug": "nd90ou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "ND93SS",
+"slug": "nd93ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "NW50",
+"slug": "nw50",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "NW70OU",
+"slug": "nw70ou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "NW70SOU",
+"slug": "nw70sou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "NW80",
+"slug": "nw80",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "NW90",
+"slug": "nw90",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "N",
+"dir": "NW90SS",
+"slug": "nw90ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "Infnity_XD130-20H",
+"slug": "infnity-xd130-20h",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "Panorama_XD130LS-20S",
+"slug": "panorama-xd130ls-20s",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "Panorama_XD195LS-20H",
+"slug": "panorama-xd195ls-20h",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "Panorama_XD195LS-20S",
+"slug": "panorama-xd195ls-20s",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XCW65",
+"slug": "xcw65",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XD120LS",
+"slug": "xd120ls",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XD120SS",
+"slug": "xd120ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XD185LS",
+"slug": "xd185ls",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XD185SS",
+"slug": "xd185ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XD60OU",
+"slug": "xd60ou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XD70OU",
+"slug": "xd70ou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XD86OU",
+"slug": "xd86ou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XDF120LS",
+"slug": "xdf120ls",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XVE100IN",
+"slug": "xve100in",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XW110OU+Mesh",
+"slug": "xw110ouplusmesh",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XW125OU+Mesh",
+"slug": "xw125ouplusmesh",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XW125SS",
+"slug": "xw125ss",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XW60OU",
+"slug": "xw60ou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XW70OU",
+"slug": "xw70ou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XW86OU",
+"slug": "xw86ou",
+"g1": true,
+"pdf": true
+},
+{
+"serie": "X",
+"dir": "XW93SS",
+"slug": "xw93ss",
+"g1": true,
+"pdf": true
+}
+]

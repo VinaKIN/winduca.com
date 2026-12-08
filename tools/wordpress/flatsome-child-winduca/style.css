@@ -1,84 +1,97 @@
 /*
-Theme Name:   WINDUCA (Flatsome Child)
-Theme URI:    https://winduca.com
-Description:  Theme con Flatsome cho WINDUCA: Roboto, đỏ #e31937, Than đen #231f20, Ngà #f5f3ee. Cấu trúc giống theme con của Winboss.
+Theme Name:   GERTIO (Flatsome Child)
+Theme URI:    https://gertio.com
+Description:  Theme con Flatsome cho GERTIO theo Bộ nhận diện v1.1: Montserrat + Be Vietnam Pro, Ngà anode #F4F1EA, Than chì #2B2B2D, Champagne #BFA678, Đỏ đô #7B1E2B (điểm nhấn nhỏ).
 Author:       VinaKIN Group
 Template:     flatsome
-Version:      0.1.0
+Version:      0.2.0
 Text Domain:  winduca
 */
 
+/* Token theo Bộ nhận diện GERTIO v1.1 (tên biến --wd-* giữ nguyên để không phải sửa nội dung trang) */
 :root {
-  --wd-do: #e31937;
-  --wd-do-dam: #b8122b;
-  --wd-than: #231f20;
-  --wd-nga: #f5f3ee;
-  --wd-vien: #e3e7ec;
+  --wd-nga: #f4f1ea;       /* Ngà anode: nền chính (55%) */
+  --wd-than: #2b2b2d;      /* Than chì: chữ, header, chân trang (20%) */
+  --wd-inox: #c8c9c6;      /* Inox xước: viền, nền phụ (9%) */
+  --wd-vien: #dde3df;      /* Kính sương: viền nhẹ, bảng (7%) */
+  --wd-cham: #bfa678;      /* Champagne: biểu tượng, nét nhấn (6%). Không dùng làm chữ trên nền sáng */
+  --wd-do: #7b1e2b;        /* Đỏ đô: vạch, điểm nhấn phụ (3%) */
+  --wd-do-dam: #5f1721;
 }
 
-/* Chữ: Roboto, tiêu đề nhẹ + chữ đậm 600, không chữ hoa rải rộng */
-body { font-family: "Roboto", Arial, sans-serif; font-size: 16px; line-height: 1.65; color: var(--wd-than); }
-h1, h2, h3, h4, h5, h6, .heading-font { font-family: "Roboto", Arial, sans-serif; color: var(--wd-than); letter-spacing: -0.01em; }
-h1 { font-size: clamp(2rem, 3.8vw, 3.5rem); font-weight: 500 !important; line-height: 1.18; }
-h2 { font-size: clamp(1.625rem, 2.6vw, 2.5rem); font-weight: 300 !important; line-height: 1.15; }
-h2 b, h2 strong { font-weight: 600; }
-h3 { font-size: 1.375rem; font-weight: 600 !important; line-height: 1.3; }
+/* Chữ: Montserrat SemiBold cho tiêu đề, Be Vietnam Pro cho nội dung */
+body { font-family: "Be Vietnam Pro", Arial, sans-serif; font-size: 16px; line-height: 1.65; color: var(--wd-than); background: var(--wd-nga); }
+h1, h2, h3, h4, h5, h6, .heading-font { font-family: "Montserrat", Arial, sans-serif; color: var(--wd-than); letter-spacing: 0; }
+h1 { font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 600 !important; line-height: 1.2; }
+h2 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); font-weight: 600 !important; line-height: 1.25; }
+h3 { font-size: 1.25rem; font-weight: 600 !important; line-height: 1.3; }
 .uppercase, h6, span.widget-title, th { text-transform: none; letter-spacing: 0.02em; }
-.wd-nhan { display: block; margin: 0 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: var(--wd-do); }
-.dark .wd-nhan { color: #ff5a6e; }
+/* Nhãn mục: Be Vietnam Pro SemiBold, chữ hoa, giãn 0,12em */
+.wd-nhan { display: block; margin: 0 0 8px; font-family: "Be Vietnam Pro", Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wd-do); }
+.dark .wd-nhan { color: var(--wd-cham); }
 
-/* Nút viên thuốc */
-.button, button, input[type=submit] { border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; font-size: .8125rem; }
-.button.primary { background: var(--wd-do); border-color: var(--wd-do); }
-.button.primary:hover { background: var(--wd-do-dam); border-color: var(--wd-do-dam); }
+/* Nút: nền Than chì chữ Ngà; chạm vào chuyển Champagne chữ Than chì (tương phản 6,0:1) */
+.button, button, input[type=submit] { border-radius: 2px; text-transform: none; letter-spacing: 0.02em; font-family: "Be Vietnam Pro", Arial, sans-serif; font-weight: 600; font-size: .9375rem; }
+.button.primary { background: var(--wd-than); border-color: var(--wd-than); color: var(--wd-nga); }
+.button.primary:hover { background: var(--wd-cham); border-color: var(--wd-cham); color: var(--wd-than); }
 .button.is-outline { border-width: 1px; }
+.dark .button.primary, .wd-hero .button.primary { background: var(--wd-nga); border-color: var(--wd-nga); color: var(--wd-than); }
+.dark .button.primary:hover, .wd-hero .button.primary:hover { background: var(--wd-cham); border-color: var(--wd-cham); color: var(--wd-than); }
 
-/* Header: nền Than đen, chữ trắng, hai nút tròn bên trái (gọi, thư) */
+/* Header: nền Than chì, logo âm bản, hai nút tròn bên trái (gọi, thư) */
 #header .header-main, #masthead { background: var(--wd-than); }
-#header .nav > li > a { color: #fff; text-transform: uppercase; font-weight: 600; letter-spacing: 0.02em; }
-#header .nav > li > a:hover, #header .nav > li.active > a { color: #ff5a6e; }
-.wd-nut-tron { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; background: #fff; color: var(--wd-do); margin-right: 8px; }
-.wd-nut-tron:hover { background: var(--wd-do); color: #fff; }
+#header .nav > li > a { color: var(--wd-nga); text-transform: none; font-family: "Be Vietnam Pro", Arial, sans-serif; font-weight: 600; letter-spacing: 0.02em; }
+#header .nav > li > a:hover, #header .nav > li.active > a { color: var(--wd-cham); }
+.wd-nut-tron { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; background: var(--wd-cham); color: var(--wd-than); margin-right: 8px; }
+.wd-nut-tron:hover { background: var(--wd-nga); color: var(--wd-than); }
 
 /* Khối nội dung */
 .wd-nen-nga { background: var(--wd-nga); }
-.wd-nen-toi { background: var(--wd-than); color: #fff; }
-.wd-the { background: #fff; border: 1px solid var(--wd-vien); border-radius: 20px; overflow: hidden; transition: border-color .2s, box-shadow .25s, transform .25s; }
-.wd-the:hover { border-color: var(--wd-than); box-shadow: 0 16px 32px -20px rgba(35,31,32,.3); transform: translateY(-3px); }
+.wd-nen-toi { background: var(--wd-than); color: var(--wd-nga); }
+.wd-the { background: #fff; border: 1px solid var(--wd-vien); border-radius: 8px; overflow: hidden; transition: border-color .2s, box-shadow .25s, transform .25s; }
+.wd-the:hover { border-color: var(--wd-than); box-shadow: 0 16px 32px -20px rgba(43,43,45,.3); transform: translateY(-3px); }
 .wd-the .wd-the-than { padding: 20px; }
 .wd-the img { display: block; width: 100%; height: 220px; object-fit: cover; }
 .wd-luoi-3 { display: grid; gap: 24px; grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 849px) { .wd-luoi-3 { grid-template-columns: 1fr; } }
-.wd-so { font-size: 2.5rem; font-weight: 500; color: var(--wd-do); }
-.wd-dai-so { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--wd-vien); padding-top: 24px; }
-.wd-dai-so dt { font-size: .875rem; color: rgba(35,31,32,.7); }
-.wd-dai-so dd { margin: 4px 0 0; font-size: 2.25rem; font-weight: 500; color: rgba(35,31,32,.4); }
+.wd-so { font-family: "Montserrat", Arial, sans-serif; font-size: 2.5rem; font-weight: 600; color: var(--wd-do); }
+.wd-dai-so { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--wd-inox); padding-top: 24px; }
+.wd-dai-so dt { font-size: .875rem; color: rgba(43,43,45,.72); }
+.wd-dai-so dd { margin: 4px 0 0; font-family: "Montserrat", Arial, sans-serif; font-size: 2.25rem; font-weight: 600; color: rgba(43,43,45,.4); }
 
 /* Hero */
 .wd-hero .text-box h1 { color: #fff; max-width: 880px; }
 .wd-hero .text-box p { color: rgba(255,255,255,.92); font-weight: 300; font-size: 1.125rem; max-width: 720px; }
 
 /* Chân trang */
-.footer-wrapper, #footer { background: var(--wd-than); color: rgba(255,255,255,.8); }
-#footer a { color: rgba(255,255,255,.85); }
-#footer a:hover { color: #ff5a6e; }
-.absolute-footer { background: #1a1718; color: rgba(255,255,255,.7); }
+.footer-wrapper, #footer { background: var(--wd-than); color: rgba(244,241,234,.8); }
+#footer a { color: rgba(244,241,234,.88); }
+#footer a:hover { color: var(--wd-cham); }
+.absolute-footer { background: #232325; color: rgba(244,241,234,.7); }
 
-/* Nút tròn ở header: biểu tượng đỏ trên nền trắng (ghi đè màu chữ trắng của header tối) */
-#header .wd-nut-tron, #header .wd-nut-tron i { color: var(--wd-do) !important; font-size: 16px; line-height: 1; }
-#header .wd-nut-tron:hover, #header .wd-nut-tron:hover i { color: #fff !important; }
+/* Nút tròn ở header: biểu tượng Than chì trên nền Champagne */
+#header .wd-nut-tron, #header .wd-nut-tron i { color: var(--wd-than) !important; font-size: 16px; line-height: 1; }
+#header .wd-nut-tron:hover, #header .wd-nut-tron:hover i { color: var(--wd-than) !important; }
 
-/* Trang nội dung (chuyển từ bản web): ảnh vừa khung, chữ dễ đọc */
+/* Trang nội dung: ảnh vừa khung, chữ dễ đọc */
 .page-wrapper .col-inner figure, .section .col-inner figure { margin: 0 0 24px; }
-.section .col-inner figure img { width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px; }
-.section .col-inner figcaption { margin-top: 8px; font-size: 13px; color: #697280; }
+.section .col-inner figure img { width: 100%; max-height: 440px; object-fit: cover; border-radius: 4px; }
+.section .col-inner figcaption { margin-top: 8px; font-size: 13px; color: #5d5f62; }
 .section .col-inner ul { margin: 0 0 24px 1.2em; }
 .section .col-inner li { margin-bottom: 8px; }
-.section .col-inner dl dt { font-size: 13px; color: #697280; margin-top: 12px; }
+.section .col-inner dl dt { font-size: 13px; color: #5d5f62; margin-top: 12px; }
 .section .col-inner dl dd { margin: 0 0 8px; }
 .section .col-inner table { margin-bottom: 24px; }
 .wd-hero .text-box a { color: #fff; text-decoration: underline; }
 
 /* Trang chi tiết Giải pháp */
-.wd-chu-thich { font-size: 13px; color: #697280; margin-top: 8px; }
-blockquote { border-left: 3px solid var(--wd-do, #e31937); margin: 24px 0; padding: 4px 0 4px 20px; font-size: 1.25em; font-weight: 300; color: var(--wd-than, #231f20); }
+.wd-chu-thich { font-size: 13px; color: #5d5f62; margin-top: 8px; }
+blockquote { border-left: 3px solid var(--wd-cham); margin: 24px 0; padding: 4px 0 4px 20px; font-size: 1.2em; font-weight: 300; color: var(--wd-than); }
+
+/* Theo hệ thiết kế trang chủ bản WINDUCA (bố cục, bo góc, bóng, chuyển động); màu và phông giữ theo GERTIO v1.1 */
+:root { --wd-bo-nut: 999px; --wd-bo-the: 24px; --wd-bong: 0 8px 24px rgba(35,31,32,.25); --wd-chuyen: .3s ease; }
+.button, button, input[type=submit] { border-radius: var(--wd-bo-nut); transition: background var(--wd-chuyen), color var(--wd-chuyen), border-color var(--wd-chuyen); }
+.wd-the { border-radius: var(--wd-bo-the); transition: border-color var(--wd-chuyen), box-shadow var(--wd-chuyen), transform var(--wd-chuyen); }
+.wd-the:hover { box-shadow: var(--wd-bong); }
+.section .col-inner figure img { border-radius: var(--wd-bo-the); }
+.button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--wd-cham); outline-offset: 3px; }

@@ -1,18 +1,18 @@
-# Bàn giao: trang Hệ cửa WINDUCA (cập nhật 11/11/2026)
+# Bàn giao: trang Hệ cửa GERTIO (cập nhật 11/11/2026)
 
 Dành cho Claude (hoặc người) tiếp tục công việc. Đọc hết file này trước khi sửa. Người dùng nói tiếng Việt, luôn thích **được hỏi các câu hỏi chính trước khi làm** và **publish sau mỗi mốc để họ kiểm tra**.
 
 ## 1. Bối cảnh
-- Dự án: website **winduca.com** (thuộc VinaKIN Group), Next.js 16.4 App Router + React 19 + Tailwind v4, xuất tĩnh lên GitHub Pages.
+- Dự án: website **gertio.com** (thuộc VinaKIN Group), Next.js 16.4 App Router + React 19 + Tailwind v4, xuất tĩnh lên GitHub Pages.
 - Repo: `VinaKIN/winduca.com` (nhánh làm việc local `ghep-san-pham` đang trỏ `origin/main`). Bản xem thử: https://vinakin.github.io/winduca.com/he-cua/
-- Thư mục máy: `D:\3 Cowork Demo\winduca.com` (Windows, shell Git Bash/PowerShell). File ở repo dùng CRLF, Git sẽ cảnh báo LF→CRLF, bỏ qua.
+- Thư mục máy: `D:\3 Cowork Demo\gertio.com` (Windows, shell Git Bash/PowerShell). File ở repo dùng CRLF, Git sẽ cảnh báo LF→CRLF, bỏ qua.
 - Tài liệu thiết kế: `docs/DESIGN-SYSTEM.md` (mục **3.11.8** mô tả trang Hệ cửa hiện tại), `docs/BRIEF-UI-UX.md`.
 
 ## 2. Yêu cầu gần nhất của người dùng và quyết định đã chốt
 Yêu cầu: "trình bày lại như trang https://winboss.biz/he-cua/ từ hiệu ứng, bố cục, giao diện và tính năng", kèm thư mục ảnh `D:\3 Cowork Demo\media-social-content-agent\02-INPUT\02-hinh-anh\` (Civro, Cmech, ROMADIO, Logo, masco vinakin).
 
 Câu trả lời của người dùng:
-- **Tab hãng như Winboss** (hiện tên Romadio / Civro / Ponzio và mã hệ như XW98, WS 75 THI). Đây là ngoại lệ **chỉ cho trang `/he-cua`**; trước đó người dùng đã chốt WINDUCA **không dùng tên hãng** ở các trang khác, giữ nguyên.
+- **Tab hãng như Winboss** (hiện tên Romadio / Civro / Ponzio và mã hệ như XW98, WS 75 THI). Đây là ngoại lệ **chỉ cho trang `/he-cua`**; trước đó người dùng đã chốt GERTIO **không dùng tên hãng** ở các trang khác, giữ nguyên.
 - **Ảnh: chỉ dùng ảnh không có logo hãng.**
 - Cái còn thiếu: tính năng của Winboss, hệ còn thiếu, ảnh 3D/thực tế, hiệu ứng và bố cục. "Bỏ hết nội dung trong trang cũ thay bằng trang mới."
 - Phạm vi: **dựng lại cả trang `/he-cua`** (chỉ còn một khung danh sách như Winboss).
@@ -63,7 +63,7 @@ File chính:
 - `Civro/`: 41 PDF tài liệu hệ (XW, XD, MW, ND, NW, PW80, ORAMA, ACW120, AWG140NWG110, USL, USW, AMAZA, retail booklet 2026, Selected Products, Surface finishes, catalog phụ kiện Cmech 92 MB…). PDF viết liền chữ, bảng thông số **lệch cột**; công cụ có sẵn: `pdftotext -layout` (poppler) và PyMuPDF (`fitz`).
 - `Cmech/`: **trống** (chưa có hệ nào để thêm).
 - `ROMADIO/`: 605 file: `1. R SERIES` (cầu nhiệt), `2. M SERIES` (không cầu nhiệt), `3. L SERIES` (cửa slim nội thất), `4. F SERIES` (lan can, mái kính), `5. B SERIES` (vách tắm), `6. D SERIES` (phễu thoát sàn), `7. Entrance door`, `FineLine`, `RANORAMA 19S`, `250314 B&D`, `250314 R&M`, `260314 FineLine`. Các thư mục **"Chưa có Logo / Đã có Logo"** chỉ có ở B, D, Entrance door (không phải hệ cửa chính).
-- `masco vinakin/`, `Logo/`: mascot và logo VinaKIN/WINDUCA, không liên quan trang này.
+- `masco vinakin/`, `Logo/`: mascot và logo VinaKIN/GERTIO, không liên quan trang này.
 
 ## 7. Cách sinh lại dữ liệu và ảnh
 Thư mục `tools/` (Node, chạy từ **gốc repo**, vì dùng `node_modules/sharp`). Các script nhận tham số `S` = thư mục làm việc có cấu trúc:
@@ -77,7 +77,7 @@ S/local-list.json            (danh sách đường dẫn ảnh ROMADIO trên má
 ```
 Lệnh:
 ```bash
-cd "D:/3 Cowork Demo/winduca.com"
+cd "D:/3 Cowork Demo/gertio.com"
 S="<đường dẫn thư mục làm việc>"
 node tools/parse-all.cjs "$S"        # parse trang Winboss -> all.json
 node tools/dl-wb.mjs "$S/wb-he-cua/other.json" "$S/wb-img-other"   # tải ảnh (chỉ khi cần)
@@ -92,7 +92,7 @@ node tools/chuan-hoa-anh.cjs          # CUỐI CÙNG: cắt sát rồi phóng/th
 
 ## 8. Việc còn lại / đề xuất (theo thứ tự ưu tiên)
 1. **Xin hãng ảnh 3D bản không logo** (hoặc bộ "Chưa có Logo" cho R/M series). Đã tận dụng hết ảnh sạch hiện có (11 hệ Romadio) và, theo quyết định mới, cả ảnh có logo (thêm 27 hệ; xem mục 5). Civro và Ponzio đã lấy ảnh từ trang chính thức của hãng (xem mục 5); còn 17 hệ chưa có ảnh. Đây vẫn là chỗ khác biệt lớn nhất so với Winboss.
-2. **Xác nhận quyền dùng** số liệu, bản vẽ và tên hãng trên WINDUCA trước khi công bố chính thức (người dùng đã được nhắc nhiều lần, chưa trả lời dứt khoát).
+2. **Xác nhận quyền dùng** số liệu, bản vẽ và tên hãng trên GERTIO trước khi công bố chính thức (người dùng đã được nhắc nhiều lần, chưa trả lời dứt khoát).
 3. ~~Kiểm tra số ACW120 và AWG140~~ **Đã kiểm 11/11/2026 bằng cách xem trang PDF thật** (không dùng chữ trích): ACW120 U 2.2, cách âm 35 dB, kín khí 0.21, kín nước 700 Pa, chịu gió **≤ 4.0 kPa** (đã sửa từ "4.0 kPa"); AWG140 U 2.2 và cách âm 35 dB, NWG110 ghi "/" (không công bố), PDF không có kín khí, kín nước, chịu gió cho cụm này. 7 hệ bổ sung còn lại chưa có bảng thông số ("Hãng chưa công bố thông số").
 4. **Cmech**: thư mục trống; khi có tài liệu thì thêm hệ như `them(...)`.
 5. Cân nhắc hệ Romadio khác chưa vào danh sách: MCL20, MCW-120H/S, SEMI (chưa rõ loại cửa nên **chưa thêm**, đừng đoán).
@@ -102,11 +102,11 @@ node tools/chuan-hoa-anh.cjs          # CUỐI CÙNG: cắt sát rồi phóng/th
 9. Mảng khác còn dang dở từ trước: thay ảnh stock Pexels bằng ảnh/video thật, số liệu chính thức cho thẻ, đưa lên Vercel, và **điều tra Winboss.biz (WordPress) mất sản phẩm** (danh mục Winboss/Civro rỗng, sản phẩm là bài viết, 10 trong "Sản phẩm": Ponzio 6, Romadio 4; 7 bản nháp, 1 thùng rác; chưa rõ nguyên nhân; đã tạm dừng theo ý người dùng).
 
 ## 9. Quy tắc và bẫy kỹ thuật
-Quy tắc nội dung WINDUCA: **không giá**, **không bịa số liệu**, số chưa xác nhận để "chờ xác nhận"/"Hãng chưa công bố"; trang khác không nêu tên hãng (trừ ngoại lệ `/he-cua`).
+Quy tắc nội dung GERTIO: **không giá**, **không bịa số liệu**, số chưa xác nhận để "chờ xác nhận"/"Hãng chưa công bố"; trang khác không nêu tên hãng (trừ ngoại lệ `/he-cua`).
 
 Bẫy đã gặp:
 - **Fetch trước khi sửa và trước khi push**: từng bị push từ chối vì nhánh `origin/main` có 65 commit mới từ luồng khác. Đẩy bằng `git push origin HEAD:main` (nhánh local `ghep-san-pham`). Không force.
-- Xây bản tĩnh: `GITHUB_PAGES=true npm run build` (basePath `/winduca.com`, ảnh `unoptimized`, `quality` chỉ 60 hoặc 75, dùng `asset()` cho mọi đường dẫn ảnh). Xóa `.next` rồi chạy `tsc` sẽ báo lỗi `PageProps` giả: chạy `npm run build` (hoặc `next typegen`) trước.
+- Xây bản tĩnh: `GITHUB_PAGES=true npm run build` (basePath `/gertio.com`, ảnh `unoptimized`, `quality` chỉ 60 hoặc 75, dùng `asset()` cho mọi đường dẫn ảnh). Xóa `.next` rồi chạy `tsc` sẽ báo lỗi `PageProps` giả: chạy `npm run build` (hoặc `next typegen`) trước.
 - **Đừng bọc khối quá cao bằng `<Hien>`** (hiệu ứng hiện dần dùng IntersectionObserver ngưỡng, khối cao ~8000px không bao giờ hiện).
 - ESLint bật `react-hooks/set-state-in-effect`: không `setState` trực tiếp trong `useEffect`. Bộ lọc nạp từ URL bằng `useSyncExternalStore`.
 - Edit file CRLF: chuỗi nhiều dòng hay không khớp, dùng thay thế từng dòng hoặc regex `\r?\n`. Tool Edit báo "file modified since read" thì đọc lại.

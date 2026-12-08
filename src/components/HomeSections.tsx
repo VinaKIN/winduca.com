@@ -115,7 +115,7 @@ export function KhoiChuNha() {
       tone="nga"
       nhan="05 / 09 · Chủ nhà"
       tieuDe="Chạm vào chất liệu, trước khi quyết định."
-      moTa="Nhận hộp mẫu góc nhôm tại nhà, hoặc đặt lịch trải nghiệm tại showroom WINDUCA."
+      moTa="Nhận hộp mẫu góc nhôm tại nhà, hoặc đặt lịch trải nghiệm tại showroom GERTIO."
     >
       <div className="grid gap-px border border-than-chi/15 bg-than-chi/15 md:grid-cols-3">
         {noiDau.map((n, i) => (
@@ -166,7 +166,7 @@ export function KhoiNhaThau() {
       tone="sang"
       nhan="06 / 09 · Nhà thầu"
       tieuDe="Gửi bản vẽ, nhận bóc tách."
-      moTa="Đội kỹ thuật WINDUCA đề xuất giải pháp và bóc tách theo bản vẽ của công trình. Chúng tôi không hỏi ngân sách."
+      moTa="Đội kỹ thuật GERTIO đề xuất giải pháp và bóc tách theo bản vẽ của công trình. Chúng tôi không hỏi ngân sách."
     >
       <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <aside className="lg:sticky lg:top-32 lg:self-start">
@@ -201,9 +201,9 @@ export function QuyTrinh() {
   const buoc = [
     { t: "Tư vấn & khảo sát", m: "Trao đổi nhu cầu và đo đạc thực tế tại công trình." },
     { t: "Hộp mẫu tận nơi", m: "Mang góc nhôm và màu hoàn thiện đến để anh chị chạm, so." },
-    { t: "Gia công chính xác", m: "Gia công theo bản vẽ tại xưởng WINDUCA." },
+    { t: "Gia công chính xác", m: "Gia công theo bản vẽ tại xưởng GERTIO." },
     { t: "Lắp đặt hoàn thiện", m: "Đội kỹ thuật lắp đặt tại công trình." },
-    { t: "Bảo hành & bảo trì", m: "Theo chính sách công bố của WINDUCA." },
+    { t: "Bảo hành & bảo trì", m: "Theo chính sách công bố của GERTIO." },
   ];
   return (
     <Section id="quy-trinh" tone="nga" nhan="07 / 09 · Quy trình" tieuDe="Từ buổi tư vấn đến ngày bàn giao.">
@@ -263,7 +263,7 @@ export function FaqVaForm() {
         tone="sang"
         nhan="Đăng ký"
         tieuDe="Bắt đầu cho ngôi nhà của bạn"
-        moTa="Nhận hộp mẫu góc nhôm, hoặc đăng ký lịch tư vấn trực tiếp từ chuyên viên WINDUCA."
+        moTa="Nhận hộp mẫu góc nhôm, hoặc đăng ký lịch tư vấn trực tiếp từ chuyên viên GERTIO."
       >
         <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           <aside className="lg:sticky lg:top-32 lg:self-start">
