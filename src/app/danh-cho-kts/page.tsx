@@ -63,7 +63,7 @@ export default function DanhChoKts() {
   return (
     <>
       <PageHero
-        anhPhai="/images/xuong/ban-ve-chuyen-gia.webp"
+        anhPhai="/images/xuong/ban-ve-chuyen-gia-v2.webp"
         viTriAnh="center 40%"
         chuThichAnh="Giải thích mặt cắt kỹ thuật"
         nhan="Kiến trúc sư & nhà thiết kế"

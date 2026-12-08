@@ -121,7 +121,7 @@ export const BAI_VIET: BaiViet[] = [
     chuyenMuc: "Window Technology",
     tieuDe: "Bảo trì cửa nhôm kính: những việc nhỏ giữ cửa bền lâu",
     tomTat: "Vệ sinh ray, kiểm tra gioăng và tra phụ kiện đúng lúc giúp cửa vận hành êm lâu hơn.",
-    anh: "/images/xuong/tay-nghe-phu-kien.webp",
+    anh: "/images/xuong/tay-nghe-phu-kien-v2.webp",
     ngay: "2026-11-12",
     noiDung: [
       {

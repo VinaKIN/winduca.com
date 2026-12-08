@@ -13,7 +13,7 @@ export default function TraiNghiem() {
   return (
     <>
       <PageHero
-        anhPhai="/images/xuong/thanh-nhom-tay-nam.webp"
+        anhPhai="/images/xuong/thanh-nhom-tay-nam-v2.webp"
         viTriAnh="center 58%"
         chuThichAnh="Mẫu góc nhôm và tay nắm"
         nhan="Trải nghiệm"

@@ -31,7 +31,7 @@ export default function NangLucXuong() {
   return (
     <>
       <PageHero
-        anhPhai="/images/xuong/xuong-chan-dung.webp"
+        anhPhai="/images/xuong/xuong-chan-dung-v2.webp"
         viTriAnh="center 22%"
         chuThichAnh="Xưởng gia công GERTIO"
         soAnh="FIG. 00"
@@ -62,8 +62,8 @@ export default function NangLucXuong() {
           <Hien>
             <KhungAnhChong
               vienToi
-              chinh={{ src: "/images/xuong/may-khoan-nhom.webp", alt: "Máy khoan gia công thanh nhôm", chuThich: "Khoan, phay thanh nhôm", viTri: "55% 50%", so: "FIG. 01", diem: { x: "46%", y: "34%", nhan: "Đầu khoan, phay" } }}
-              phu={{ src: "/images/xuong/kiem-tra-gia-cong.webp", alt: "Thợ kiểm tra trong lúc gia công", viTri: "30% 40%" }}
+              chinh={{ src: "/images/xuong/may-khoan-nhom-v2.webp", alt: "Máy khoan gia công thanh nhôm", chuThich: "Khoan, phay thanh nhôm", viTri: "55% 50%", so: "FIG. 01", diem: { x: "46%", y: "34%", nhan: "Đầu khoan, phay" } }}
+              phu={{ src: "/images/xuong/kiem-tra-gia-cong-v2.webp", alt: "Thợ kiểm tra trong lúc gia công", viTri: "30% 40%" }}
             />
           </Hien>
           <ul className="space-y-3">
@@ -131,7 +131,7 @@ export default function NangLucXuong() {
             </div>
           </div>
 <Hien>
-            <KhungAnh src="/images/xuong/tay-nghe-phu-kien.webp" alt="Kiểm tra tay nắm tại xưởng GERTIO" chuThich="Kiểm tra bề mặt tay nắm" tyLe="aspect-[16/10]" viTri="center 35%" so="FIG. 02" diem={{ x: "44%", y: "48%", nhan: "Bề mặt tay nắm" }} />
+            <KhungAnh src="/images/xuong/tay-nghe-phu-kien-v2.webp" alt="Kiểm tra tay nắm tại xưởng GERTIO" chuThich="Kiểm tra bề mặt tay nắm" tyLe="aspect-[16/10]" viTri="center 35%" so="FIG. 02" diem={{ x: "44%", y: "48%", nhan: "Bề mặt tay nắm" }} />
           </Hien>
         </div>
       </Section>

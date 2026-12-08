@@ -20,7 +20,7 @@ const BUOC: Buoc[] = [
     t: "Kiểm tra bản vẽ",
     m: "Rà soát bản vẽ và yêu cầu kiến trúc trước khi bóc tách.",
     diem: ["Đối chiếu kích thước từng ô cửa", "Xác nhận kiểu mở và hướng mở", "Ghi chú yêu cầu màu và hoàn thiện"],
-    chinh: { src: "/images/xuong/ban-ve-chuyen-gia.webp", alt: "Chuyên viên giải thích mặt cắt trên bản vẽ", chuThich: "Rà soát bản vẽ", so: "FIG. 01", viTri: "center 40%", diem: { x: "40%", y: "36%", nhan: "Mặt cắt, kích thước" } },
+    chinh: { src: "/images/xuong/ban-ve-chuyen-gia-v2.webp", alt: "Chuyên viên giải thích mặt cắt trên bản vẽ", chuThich: "Rà soát bản vẽ", so: "FIG. 01", viTri: "center 40%", diem: { x: "40%", y: "36%", nhan: "Mặt cắt, kích thước" } },
     phu: { src: "/images/engineering/section-drawing-1.webp", alt: "Bản vẽ mặt cắt khung cửa", viTri: "center" },
   },
   {
@@ -34,8 +34,8 @@ const BUOC: Buoc[] = [
     t: "Kiểm soát gia công",
     m: "Gia công theo bản vẽ và kiểm tra trước khi xuất xưởng.",
     diem: ["Cắt, phay, khoan theo bản vẽ", "Kiểm tra góc ép và lắp cánh", "Kiểm tra trước khi xuất xưởng"],
-    chinh: { src: "/images/xuong/may-khoan-nhom.webp", alt: "Gia công thanh nhôm tại xưởng", chuThich: "Gia công tại xưởng", so: "FIG. 03", viTri: "55% 50%", diem: { x: "46%", y: "34%", nhan: "Đầu khoan, phay" } },
-    phu: { src: "/images/xuong/kiem-tra-gia-cong.webp", alt: "Kiểm tra chi tiết sau gia công", viTri: "center" },
+    chinh: { src: "/images/xuong/may-khoan-nhom-v2.webp", alt: "Gia công thanh nhôm tại xưởng", chuThich: "Gia công tại xưởng", so: "FIG. 03", viTri: "55% 50%", diem: { x: "46%", y: "34%", nhan: "Đầu khoan, phay" } },
+    phu: { src: "/images/xuong/kiem-tra-gia-cong-v2.webp", alt: "Kiểm tra chi tiết sau gia công", viTri: "center" },
   },
   {
     t: "Nghiệm thu",
