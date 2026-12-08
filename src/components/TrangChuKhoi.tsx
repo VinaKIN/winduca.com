@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { DichVuTruot } from "./DichVuTruot";
 import { SanPhamBangChuyen } from "./SanPhamBangChuyen";
-import { SoLieuChay } from "./SoLieuChay";
 import { NhanMinhHoa, Wrap } from "./ui";
 import { asset } from "@/lib/asset";
 import { BAI_VIET } from "@/lib/bai-viet";
@@ -32,6 +31,35 @@ function NhanDo({ children }: { children: string }) {
   );
 }
 
+/** Dòng quy trình 3 bước vẽ như đường kích thước; nội dung lấy từ quy trình ở trang Năng lực & Xưởng. */
+function QuyTrinhDongHanh() {
+  const buoc = [
+    { so: "01", t: "Tư vấn bản vẽ", m: "Nhận bản vẽ kiến trúc và yêu cầu của công trình." },
+    { so: "02", t: "Bóc tách & gia công", m: "Bóc tách, cắt và gia công theo từng bộ cửa." },
+    { so: "03", t: "Lắp đặt & giao", m: "Lắp ráp, kiểm tra và giao đến công trình." },
+  ];
+  return (
+    <div className="mt-8 max-w-xl md:mt-10">
+      <p className="text-[12px] font-medium tracking-[0.02em] text-than-chi/55">Quy trình đồng hành</p>
+      <ol className="relative mt-4 grid gap-6 sm:grid-cols-3 sm:gap-5">
+        {/* đường kích thước: vạch đầu mút và đường nối các bước */}
+        <i className="pointer-events-none absolute left-0 right-0 top-[7px] hidden h-px bg-than-chi/20 sm:block" aria-hidden="true" />
+        <i className="pointer-events-none absolute right-0 top-[2px] hidden h-[11px] w-px bg-than-chi/30 sm:block" aria-hidden="true" />
+        {buoc.map((b) => (
+          <li key={b.so} className="relative">
+            <span className="relative z-10 block h-[15px] w-[15px] rounded-full border border-accent bg-[#ffffff]">
+              <i className="absolute inset-[3px] rounded-full bg-accent" aria-hidden="true" />
+            </span>
+            <p className="mt-3 text-[12px] font-medium tabular-nums text-than-chi/45">{b.so}</p>
+            <p className="mt-1 font-semibold leading-snug">{b.t}</p>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-than-chi/70">{b.m}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function MuiTenDo() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -48,16 +76,36 @@ export function GioiThieuKhoi() {
     { so: "03", t: "Chính xác theo bản vẽ", m: "Cửa khổ lớn, đường nét mảnh, hoàn thiện theo bản vẽ kiến trúc sư." },
   ];
   return (
-    <section className="nen-sang khoi-doc">
+    <section
+      className="mat-nga luoi-ban-ve khoi-doc overflow-hidden"
+      style={{ background: "radial-gradient(60% 70% at 18% 50%, #fffdf9 0%, rgba(255,253,249,0) 70%), linear-gradient(135deg, #f8f4ed 0%, #ece3d4 100%)" }}
+    >
       <Wrap>
         <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
-          <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]">
-            <div className="relative h-[26svh] min-h-[192px] md:h-[clamp(340px,64svh,560px)]">
-              <Image src={asset("/images/intro-chi-tiet.jpg")} alt="Cửa trượt kính khổ lớn mở ra khu vườn trong biệt thự hiện đại" fill quality={75} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: "50% 45%" }} />
-            </div>
-            <div className="absolute inset-x-4 bottom-4 rounded-[28px] bg-than-chi/85 p-5 text-white md:inset-x-6 md:bottom-6 md:max-w-md md:p-6">
-              <p className="text-lg font-light leading-snug md:text-xl">Cửa khổ lớn, đường nét mảnh, mở ra khu vườn</p>
-            </div>
+          <div className="relative pb-4 pr-4 md:pb-5 md:pr-5">
+            {/* bệ lệch phía sau ảnh: tấm champagne và viền mảnh */}
+            <div className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 rounded-[28px] border border-[#b9a27a]/50 bg-[#d9c9ab]/25 md:translate-x-5 md:translate-y-5" aria-hidden="true" />
+            <figure className="relative h-[clamp(380px,60svh,520px)] overflow-hidden rounded-[28px] shadow-[0_40px_70px_-36px_rgba(35,31,32,0.55)] md:h-[clamp(420px,68svh,600px)]">
+            <Image src={asset("/images/intro-chi-tiet.jpg")} alt="Cửa trượt kính khổ lớn mở ra khu vườn trong biệt thự hiện đại" fill quality={75} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: "50% 40%" }} />
+            {/* thẻ kính mờ ở đáy ảnh */}
+            <figcaption className="absolute inset-x-3 bottom-3 rounded-[20px] border border-white/15 bg-than-chi/60 p-5 text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl md:inset-x-4 md:bottom-4 md:p-6">
+              <p className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em]">
+                <i className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                Cửa nhôm kiến trúc
+              </p>
+              <p className="mt-3 text-[17px] font-light leading-snug md:text-lg">Cửa khổ lớn, đường nét mảnh, mở ra khu vườn và nâng cấp không gian sống.</p>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/20 pt-4">
+                <p className="text-[14px] text-white/75">
+                  <span className="font-semibold text-white">{HE_CUA_DS.length} hệ cửa</span>
+                  <span className="mx-2 text-white/40">|</span>
+                  Dòng N · Dòng X
+                </p>
+                <Link href="/he-cua" className="inline-flex items-center gap-1.5 rounded-full border border-white/40 px-4 py-2 text-[14px] font-medium transition-colors hover:bg-white hover:text-than-chi">
+                  Xem {HE_CUA_DS.length} hệ <MuiTenDo />
+                </Link>
+              </div>
+            </figcaption>
+          </figure>
           </div>
 
           <div>
@@ -127,7 +175,7 @@ export function DichVuKhoi() {
             <Link href="/he-cua" className="nut nut-chinh mt-7">
               Khám phá ngay
             </Link>
-            <SoLieuChay muc={[{ nhan: "hệ cửa", so: HE_CUA_DS.length }, { nhan: "dòng hệ N và X", so: 2 }, { nhan: "ảnh mẫu góc 3D", so: HE_CUA_DS.reduce((t, r) => t + r.anh.c.length, 0) }]} />
+            <QuyTrinhDongHanh />
           </div>
 
           <DichVuTruot muc={dv} />
