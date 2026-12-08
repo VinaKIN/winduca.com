@@ -6,7 +6,8 @@ import { SoLieuChay } from "./SoLieuChay";
 import { NhanMinhHoa, Wrap } from "./ui";
 import { asset } from "@/lib/asset";
 import { BAI_VIET } from "@/lib/bai-viet";
-import { LOAI_DU_AN, SO_LIEU_GIA_DINH } from "@/lib/site";
+import { HE_CUA_DS } from "@/lib/he-cua-du-lieu";
+import { LOAI_DU_AN } from "@/lib/site";
 
 /**
  * Các khối trang chủ theo bố cục Winboss (11/11/2026). Nội dung là của GERTIO; số liệu chưa xác nhận để "—".
@@ -23,7 +24,12 @@ const NHAO = "/images/nha-o-kinh.jpg";
 const VILLA = "/images/villa-ban-cong.jpg";
 
 function NhanDo({ children }: { children: string }) {
-  return <p className="nhan-muc text-accent">{children}</p>;
+  return (
+    <p className="nhan-muc inline-flex items-center gap-2 text-accent-text">
+      <i className="kt-nhan" aria-hidden="true" />
+      {children}
+    </p>
+  );
 }
 
 function MuiTenDo() {
@@ -37,9 +43,9 @@ function MuiTenDo() {
 /* ---------- Giới thiệu ---------- */
 export function GioiThieuKhoi() {
   const giaTri = [
-    { so: "01", t: "European-inspired Engineering", m: "Kỹ thuật lấy cảm hứng từ tiêu chuẩn châu Âu, ưu tiên độ chính xác và độ bền." },
-    { so: "02", t: "Integrated Window Solutions", m: "Từ hệ nhôm, kính, phụ kiện đến thi công: một đầu mối đồng bộ." },
-    { so: "03", t: "Architectural Precision", m: "Cửa khổ lớn, đường nét mảnh, hoàn thiện theo bản vẽ kiến trúc sư." },
+    { so: "01", t: "Kỹ thuật chuẩn châu Âu", m: "Lấy cảm hứng từ tiêu chuẩn châu Âu, ưu tiên độ chính xác và độ bền." },
+    { so: "02", t: "Giải pháp đồng bộ", m: "Từ hệ nhôm, kính, phụ kiện đến thi công: một đầu mối đồng bộ." },
+    { so: "03", t: "Chính xác theo bản vẽ", m: "Cửa khổ lớn, đường nét mảnh, hoàn thiện theo bản vẽ kiến trúc sư." },
   ];
   return (
     <section className="nen-sang khoi-doc">
@@ -50,7 +56,7 @@ export function GioiThieuKhoi() {
               <Image src={asset("/images/intro-chi-tiet.jpg")} alt="Cửa trượt kính khổ lớn mở ra khu vườn trong biệt thự hiện đại" fill quality={75} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: "50% 45%" }} />
             </div>
             <div className="absolute inset-x-4 bottom-4 rounded-[28px] bg-than-chi/85 p-5 text-white md:inset-x-6 md:bottom-6 md:max-w-md md:p-6">
-              <p className="text-lg font-light leading-snug md:text-xl">Đối tác đáng tin cậy của bạn trong việc tìm kiếm sản phẩm</p>
+              <p className="text-lg font-light leading-snug md:text-xl">Cửa khổ lớn, đường nét mảnh, mở ra khu vườn</p>
             </div>
           </div>
 
@@ -66,7 +72,7 @@ export function GioiThieuKhoi() {
             <ul className="mt-6 space-y-4">
               {giaTri.map((d) => (
                 <li key={d.so} className="flex gap-5 border-t border-inox pt-4">
-                  <span className="text-sm font-semibold text-accent">{d.so}</span>
+                  <span className="w-6 pt-0.5 text-[13px] font-medium tabular-nums text-than-chi/45">{d.so}</span>
                   <div>
                     <p className="font-semibold">{d.t}</p>
                     <p className="mt-1 hidden text-[15px] leading-relaxed text-than-chi/70 sm:block">{d.m}</p>
@@ -102,7 +108,7 @@ export function SanPhamKhoi() {
 /* ---------- Dịch vụ + số liệu ---------- */
 export function DichVuKhoi() {
   const dv = [
-    { so: "01", t: "Tư vấn giải pháp kiến trúc, thiết kế", m: "Đội kỹ thuật cùng kiến trúc sư chọn kiểu cửa phù hợp từng công trình.", anh: HERO, pos: "30% 50%" },
+    { so: "01", t: "Tư vấn giải pháp kiến trúc, thiết kế", m: "Đội kỹ thuật cùng kiến trúc sư chọn kiểu cửa phù hợp từng công trình.", anh: "/images/giai-phap/biet-thu-2.webp", pos: "50% 50%" },
     { so: "02", t: "Cung cấp và lắp đặt", m: "Cung cấp hệ nhôm, phụ kiện và thi công, kiểm soát chất lượng đến khi nghiệm thu.", anh: NHA, pos: "70% 50%" },
     { so: "03", t: "Dịch vụ hậu mãi", m: "Bảo trì, hiệu chỉnh và hỗ trợ sau bàn giao.", anh: RESORT2, pos: "50% 50%" },
     { so: "04", t: "Hỗ trợ đối tác", m: "Đào tạo kỹ thuật và bán hàng cho đại lý, nhà thầu.", anh: NHAO, pos: "50% 78%" },
@@ -121,7 +127,7 @@ export function DichVuKhoi() {
             <Link href="/he-cua" className="nut nut-chinh mt-7">
               Khám phá ngay
             </Link>
-            <SoLieuChay muc={SO_LIEU_GIA_DINH} />
+            <SoLieuChay muc={[{ nhan: "hệ cửa", so: HE_CUA_DS.length }, { nhan: "dòng hệ N và X", so: 2 }, { nhan: "ảnh mẫu góc 3D", so: HE_CUA_DS.reduce((t, r) => t + r.anh.c.length, 0) }]} />
           </div>
 
           <DichVuTruot muc={dv} />
@@ -179,8 +185,9 @@ export function DaiChuChay() {
     <div className="bg-than-chi py-8 text-white md:py-12" aria-hidden="true">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <p className="text-[clamp(2rem,4.2vw,3.5rem)] font-light leading-none tracking-[-0.01em]">
-          Premium aluminum window <span className="text-white/40">·</span> GERTIO
+          Cửa nhôm kiến trúc cao cấp <span className="text-white/40">·</span> GERTIO
         </p>
+        <i className="kt-dai mt-5 block" />
       </div>
     </div>
   );
@@ -200,8 +207,8 @@ export function ViSaoKhoi() {
         <ul className="mt-5 grid gap-px overflow-hidden rounded-[20px] bg-white/15 md:grid-cols-3 md:rounded-[24px]">
           {y.map((i) => (
             <li key={i.so} className="bg-than-chi p-5 md:p-7">
-              <span className="text-3xl font-semibold leading-none text-accent md:text-5xl">{i.so}</span>
-              <h3 className="mt-3 text-xl font-semibold md:mt-4">{i.t}</h3>
+              <span className="kt-so block text-[13px] font-medium tabular-nums text-white/55">{i.so}</span>
+              <h3 className="mt-5 text-xl font-semibold md:mt-6">{i.t}</h3>
               <p className="mt-2 text-[15px] font-light leading-relaxed text-white/75">{i.m}</p>
             </li>
           ))}
@@ -264,8 +271,8 @@ export function DoiTacKhoi() {
 /* ---------- Tin tức ---------- */
 export const BAI_SAP_CO = [
   { loai: "Kiến thức", t: "Cửa trượt nâng khác gì cửa trượt thường?", anh: VILLA, pos: "50% 72%" },
-  { loai: "Kỹ thuật", t: "Cách đọc chỉ số Uw của cửa cách nhiệt", anh: RESORT2, pos: "50% 50%" },
-  { loai: "Hoàn thiện", t: "Anode hóa hay sơn tĩnh điện: chọn thế nào?", anh: NHAO, pos: "50% 80%" },
+  { loai: "Kỹ thuật", t: "Cách đọc chỉ số Uw của cửa cách nhiệt", anh: "/images/architecture/cong-trinh-08.webp", pos: "50% 50%" },
+  { loai: "Hoàn thiện", t: "Anode hóa hay sơn tĩnh điện: chọn thế nào?", anh: "/images/bang-mau-vat-lieu-1.jpg", pos: "50% 50%" },
   { loai: "Cấu tạo", t: "Thanh cầu cách nhiệt trong khung nhôm hoạt động thế nào?", anh: "/images/mat-cat-khung-cua.jpg", pos: "50% 45%" },
 ];
 
