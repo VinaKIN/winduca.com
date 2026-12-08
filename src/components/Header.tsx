@@ -66,8 +66,8 @@ function Logo({ lop, tren }: { lop: string; tren: boolean }) {
       <Image
         src={asset(tren ? "/brand/GERTIO-ngang-trang.svg" : "/brand/GERTIO-ngang-mau.svg")}
         alt="GERTIO"
-        width={677}
-        height={102}
+        width={381}
+        height={116}
         priority
         className={lop}
       />
@@ -140,7 +140,7 @@ export function Header() {
           </div>
 
           <div className="absolute left-1/2 -translate-x-1/2">
-            <Logo lop="h-5 w-auto md:h-9" tren />
+            <Logo lop="h-12 w-auto md:h-[68px]" tren />
           </div>
 
           <button
@@ -172,7 +172,7 @@ export function Header() {
           <div className="mx-auto flex min-h-full max-w-[1440px] flex-col rounded-[28px] bg-nga p-2 md:rounded-[40px] md:p-2.5">
             {/* Thanh trên: logo · nút Đóng */}
             <div className="flex h-16 items-center justify-between pl-5 pr-1 md:h-[72px] md:pl-8 md:pr-2">
-              <Logo lop="h-6 w-auto md:h-7" tren={false} />
+              <Logo lop="h-10 w-auto md:h-14" tren={false} />
               <button
                 type="button"
                 aria-label="Đóng menu"

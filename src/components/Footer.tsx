@@ -74,8 +74,8 @@ export function Footer() {
                 <Image
                   src={asset("/brand/GERTIO-ngang-trang.svg")}
                   alt="GERTIO"
-                  width={677}
-                  height={102}
+                  width={381}
+                  height={116}
                   className="h-auto w-[280px] md:w-[360px]"
                 />
                 <p className="mt-3 text-center text-[13px] font-medium tracking-[0.02em] text-white/70 md:text-sm">Premium Window &amp; Door</p>
