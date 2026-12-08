@@ -21,14 +21,11 @@ const LOC_RONG: Loc = { b: "", k: [], f: [], h: [], q: "", p: 1 };
 
 const TAB_HANG: { id: Hang | ""; ten: string }[] = [
   { id: "", ten: "Tất cả" },
-  { id: "romadio", ten: "Romadio" },
-  { id: "civro", ten: "Civro" },
-  { id: "ponzio", ten: "Ponzio" },
+  { id: "n", ten: "Dòng N" },
+  { id: "x", ten: "Dòng X" },
 ];
 const NHOM_LOC = [
   { k: "h", ten: "Hệ thống", o: [["w", "Cửa sổ"], ["d", "Cửa đi"], ["s", "Trượt"], ["l", "Nâng trượt"], ["f", "Xếp gấp"], ["v", "Vách kính"]] },
-  { k: "k", ten: "Kết cấu", o: [["t", "Có cầu nhiệt"], ["n", "Không cầu nhiệt"]] },
-  { k: "f", ten: "Chức năng", o: [["cn", "Cách nhiệt cao"], ["an", "An ninh cao"], ["de", "Dễ tiếp cận"], ["sm", "Thông minh / Động cơ"]] },
 ] as const;
 
 /* ---------- Lọc và định dạng số liệu (theo logic của trang gốc) ---------- */
@@ -223,10 +220,10 @@ function AnhThe({ r, lopMau = "" }: { r: HeCua; lopMau?: string }) {
   const sizes = "(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw";
   if (c[0]) {
     const chup = laAnhChup(c[0]);
-    const lop = chup ? "object-cover" : "object-contain p-0 md:p-1";
+    const lop = chup ? "object-cover" : "object-contain px-[10%] pb-[10%] pt-[13%]";
     return (
       <>
-        {!chup && <span className="pointer-events-none absolute bottom-[9%] left-1/2 h-4 w-[46%] -translate-x-1/2 rounded-full bg-[#0f1115]/15 blur-md transition-all duration-500 group-hover:w-[52%] group-hover:bg-[#0f1115]/20" aria-hidden="true" />}
+        {!chup && <span className="pointer-events-none absolute bottom-[11%] left-1/2 h-4 w-[40%] -translate-x-1/2 rounded-full bg-[#0f1115]/15 blur-md transition-all duration-500 group-hover:w-[46%] group-hover:bg-[#0f1115]/20" aria-hidden="true" />}
         <Image src={asset(c[0])} alt={`Mẫu góc ${ten}`} fill quality={75} sizes={sizes} className={`${lop} transition-all duration-500 ${c[1] ? "group-hover:opacity-0" : ""} ${lopMau}`} />
         {c[1] && <Image src={asset(c[1])} alt="" fill quality={75} sizes={sizes} className={`${lop} opacity-0 transition-all duration-500 group-hover:opacity-100 ${lopMau}`} aria-hidden="true" />}
       </>
@@ -766,7 +763,7 @@ export function HeCuaDanhSach() {
 
   // Số hệ ở từng lựa chọn, tính theo các bộ lọc còn lại
   const dem = {
-    hang: { "": demHang(""), romadio: demHang("romadio"), civro: demHang("civro"), ponzio: demHang("ponzio") } as Record<string, number>,
+    hang: { "": demHang(""), n: demHang("n"), x: demHang("x") } as Record<string, number>,
     loai: Object.fromEntries(["w", "d", "s", "l", "f", "v"].map((m) => [m, HE_CUA_DS.filter((r) => khop(r, { ...loc, h: [] }) && r.he.includes(m)).length])) as Record<string, number>,
     ketCau: Object.fromEntries(["t", "n"].map((m) => [m, HE_CUA_DS.filter((r) => khop(r, { ...loc, k: [] }) && (r.ketCau === m || r.ketCau === "tn")).length])) as Record<string, number>,
     chucNang: Object.fromEntries(["cn", "an", "de", "sm"].map((m) => [m, HE_CUA_DS.filter((r) => khop(r, { ...loc, f: [] }) && r.tags.includes(m)).length])) as Record<string, number>,
@@ -844,7 +841,7 @@ export function HeCuaDanhSach() {
               type="search"
               value={loc.q}
               onChange={(e) => doi({ q: e.target.value })}
-              placeholder="Tìm hệ: XW98, WS 75 THI…"
+              placeholder="Tìm hệ: XW70, ND120…"
               className="w-full rounded-[12px] border border-[#e3e7ec] bg-white py-3 pl-10 pr-3.5 text-[15px] outline-none focus:border-than-chi md:w-[280px]"
             />
           </div>

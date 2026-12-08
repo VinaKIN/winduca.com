@@ -58,12 +58,12 @@ export const MENU_CHINH: MucMenu[] = [
     label: "Hệ cửa",
     // 6 loại hệ của trang /he-cua, bấm vào là lọc sẵn. `so` = số hệ (tính 11/11/2026 từ he-cua-du-lieu.ts; cập nhật khi thêm hệ).
     con: [
-      { href: "/he-cua?h=w", label: "Cửa sổ", so: 13, anh: "/images/he-cua-gertio/gertio-nw90-3d.webp" },
-      { href: "/he-cua?h=d", label: "Cửa đi", so: 23, anh: "/images/he-cua-gertio/gertio-xd70ou-3d.webp" },
-      { href: "/he-cua?h=s", label: "Cửa trượt", so: 14, anh: "/images/he-cua-gertio/gertio-nd185ss-3d.webp" },
-      { href: "/he-cua?h=l", label: "Nâng trượt", so: 7, anh: "/images/he-cua-gertio/gertio-nd185ls-3d.webp" },
-      { href: "/he-cua?h=f", label: "Xếp gấp", so: 1, anh: "/images/he-cua-gertio/gertio-xdf120ls-3d.webp" },
-      { href: "/he-cua?h=v", label: "Vách kính", so: 2, anh: "/images/he-cua-gertio/gertio-xcw65-3d.webp" },
+      { href: "/he-cua?h=w", label: "Cửa sổ", so: 13, anh: "/images/he-cua-gertio/gertio-nw90-mg.webp" },
+      { href: "/he-cua?h=d", label: "Cửa đi", so: 23, anh: "/images/he-cua-gertio/gertio-xd70ou-mg.webp" },
+      { href: "/he-cua?h=s", label: "Cửa trượt", so: 14, anh: "/images/he-cua-gertio/gertio-nd185ss-mg.webp" },
+      { href: "/he-cua?h=l", label: "Nâng trượt", so: 7, anh: "/images/he-cua-gertio/gertio-nd185ls-mg.webp" },
+      { href: "/he-cua?h=f", label: "Xếp gấp", so: 1, anh: "/images/he-cua-gertio/gertio-xdf120ls-mg.webp" },
+      { href: "/he-cua?h=v", label: "Vách kính", so: 2, anh: "/images/he-cua-gertio/gertio-xcw65-mg.webp" },
     ],
   },
   {

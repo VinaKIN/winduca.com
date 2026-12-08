@@ -41,6 +41,11 @@ add_action('plugins_loaded', function () {
             $tep = $goc . ltrim($path, '/');
             if (is_file($tep)) { gertio_front_gui_tep($tep, true); }
         }
+        // Ảnh hệ cửa GERTIO nằm trong thư viện Media (uploads/2026/12)
+        if (strpos($path, '/images/he-cua-gertio/') === 0) {
+            $tep = WP_CONTENT_DIR . '/uploads/2026/12/' . basename($path);
+            if (is_file($tep)) { gertio_front_gui_tep($tep, true); }
+        }
         return;
     }
     // Trang HTML: /, /gioi-thieu/, ...  (chỉ GET/HEAD, trang có trong gói)
@@ -87,39 +92,4 @@ add_action('rest_api_init', function () {
             return $ok ? new WP_REST_Response(array('ok' => true, 'ma' => $ma), 200, array('Cache-Control' => 'no-store')) : $tra(false, 'kho-tu-choi', 502);
         },
     ));
-});
-
-/**
- * Trang Hệ cửa (/he-cua/): dùng khung (header, hero, footer) của bản Next.js, rồi sau khi trang đã khởi động xong
- * thay phần thân bằng danh sách 39 hệ do theme con WordPress dựng (dữ liệu sửa được trong mục "Hệ cửa" của wp-admin).
- */
-add_action('template_redirect', function () {
-    if (!is_page('he-cua') || !function_exists('winduca_he_cua_du_lieu')) { return; }
-    $khung = GERTIO_FRONT_DIR . 'gioi-thieu/index.html';
-    if (!is_file($khung)) { return; }
-    $html = file_get_contents($khung);
-    $html = preg_replace('#<title>[^<]*</title>#u', '<title>Hệ cửa | GERTIO</title>', $html, 1);
-    $d = get_stylesheet_directory_uri();
-    $du = wp_json_encode(winduca_he_cua_du_lieu(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
-    $cfg = wp_json_encode(array(
-        'assets' => $d . '/assets', 'lienHe' => home_url('/lien-he/'), 'hotline' => '0947 686 668', 'tel' => 'tel:0947686668',
-        'css' => $d . '/assets/css/he-cua.css?v=' . (defined('WD_VER') ? WD_VER : '1'), 'js' => $d . '/assets/js/he-cua.js?v=' . (defined('WD_VER') ? WD_VER : '1'),
-    ), JSON_UNESCAPED_SLASHES);
-    $nhung = '<script type="application/json" id="wd-hc-du-lieu">' . $du . '</script><script>(function(){var C=' . $cfg . ';'
-        . 'function lam(){var m=document.getElementById("noi-dung");if(!m||!m.firstElementChild){return setTimeout(lam,200);}'
-        . 'var h=m.firstElementChild;var n=h.querySelector(".nhan-muc");if(n){n.lastChild.textContent="Hệ cửa";}'
-        . 'var t=h.querySelector("h1");if(t){t.textContent="Hệ cửa nhôm kiến trúc GERTIO";}'
-        . 'var p=t&&t.nextElementSibling;if(p){p.textContent="Lọc theo dòng hệ, loại cửa và đặc điểm. Mỗi hệ có ảnh 3D và bản vẽ kỹ thuật 2D; thông số hiển thị khi GERTIO công bố.";}'
-        . 'while(h.nextSibling){h.nextSibling.remove();}'
-        . 'var s=document.createElement("section");s.className="mx-auto max-w-[1440px] px-5 md:px-10";s.style.padding="48px 0 80px";'
-        . 's.innerHTML=\'<div id="wd-hc" data-assets="\'+C.assets+\'" data-lien-he="\'+C.lienHe+\'" data-hotline="\'+C.hotline+\'" data-tel="\'+C.tel+\'"></div>\';m.appendChild(s);'
-        . 'var l=document.createElement("link");l.rel="stylesheet";l.href=C.css;document.head.appendChild(l);'
-        . 'var j=document.createElement("script");j.src=C.js;document.body.appendChild(j);document.title="Hệ cửa | GERTIO";}'
-        . 'function bat(){setTimeout(lam,900);}if(document.readyState==="complete"){bat();}else{window.addEventListener("load",bat);}})();</script>';
-    $html = str_replace('</body>', $nhung . '</body>', $html);
-    nocache_headers();
-    status_header(200);
-    header('Content-Type: text/html; charset=UTF-8');
-    echo $html;
-    exit;
 });

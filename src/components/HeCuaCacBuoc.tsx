@@ -21,19 +21,18 @@ export const BUOC = [
 ] as const;
 
 const ANH_HANG: Record<string, string> = {
-  "": "/images/he-cua/mau-goc/civro-xw65-g1.webp",
-  romadio: "/images/he-cua/mau-goc/romadio-rd80fd-g1.webp",
-  civro: "/images/he-cua/mau-goc/civro-xd65-g1.webp",
-  ponzio: "/images/he-cua/mau-goc/ponzio-ws-65-thi-g1.webp",
+  "": "/images/he-cua-gertio/gertio-xw70ou-mg.webp",
+  n: "/images/he-cua-gertio/gertio-nd120ls-mg.webp",
+  x: "/images/he-cua-gertio/gertio-xd120ls-mg.webp",
 };
 
 const LOAI_HE: { ma: string; ten: string; anh: string }[] = [
-  { ma: "w", ten: "Cửa sổ", anh: "/images/he-cua/mau-goc/civro-xw65-g1.webp" },
-  { ma: "d", ten: "Cửa đi", anh: "/images/he-cua/mau-goc/civro-xd65-g1.webp" },
-  { ma: "s", ten: "Cửa trượt", anh: "/images/he-cua/mau-goc/civro-pd65-enfini-pro-g1.webp" },
-  { ma: "l", ten: "Nâng trượt", anh: "/images/he-cua/mau-goc/romadio-rd120ls-ss-g1.webp" },
-  { ma: "f", ten: "Xếp gấp", anh: "/images/he-cua/mau-goc/romadio-rd80fd-g1.webp" },
-  { ma: "v", ten: "Vách kính", anh: "/images/he-cua/mau-goc/romadio-rct65-g1.webp" },
+  { ma: "w", ten: "Cửa sổ", anh: "/images/he-cua-gertio/gertio-xw70ou-mg.webp" },
+  { ma: "d", ten: "Cửa đi", anh: "/images/he-cua-gertio/gertio-xd70ou-mg.webp" },
+  { ma: "s", ten: "Cửa trượt", anh: "/images/he-cua-gertio/gertio-xd120ss-mg.webp" },
+  { ma: "l", ten: "Nâng trượt", anh: "/images/he-cua-gertio/gertio-xd120ls-mg.webp" },
+  { ma: "f", ten: "Xếp gấp", anh: "/images/he-cua-gertio/gertio-xdf120ls-mg.webp" },
+  { ma: "v", ten: "Vách kính", anh: "/images/he-cua-gertio/gertio-xcw65-mg.webp" },
 ];
 
 const KET_CAU = [
@@ -120,7 +119,7 @@ export function KhungBuoc({ buoc, children }: { buoc: number; children: ReactNod
 
 /* ---------- Bước 1: hãng ---------- */
 export function BuocHang({ chon, dat, dem }: { chon: string; dat: (h: string) => void; dem: DemTheo }) {
-  const ds = [{ ma: "", ten: "Tất cả hãng" }, ...(["romadio", "civro", "ponzio"] as const).map((h) => ({ ma: h as string, ten: TEN_HANG[h] }))];
+  const ds = [{ ma: "", ten: "Tất cả dòng" }, ...(["n", "x"] as const).map((h) => ({ ma: h as string, ten: TEN_HANG[h] }))];
   return (
     <div role="radiogroup" aria-label="Hãng" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {ds.map((h) => {
@@ -236,7 +235,7 @@ export function BuocDacDiem({ k, f, bat, dem, q, doiQ }: { k: string[]; f: strin
           type="search"
           value={q}
           onChange={(e) => doiQ(e.target.value)}
-          placeholder="Ví dụ: XW98, WS 75 THI, RD80FD"
+          placeholder="Ví dụ: XW70OU, ND120LS"
           className="min-h-11 w-full max-w-md rounded-[12px] border border-[#e3e7ec] bg-white px-4 text-[15px] outline-none focus:border-than-chi"
         />
       </div>

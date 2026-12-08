@@ -5,20 +5,17 @@ import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 
 /**
- * Băng chuyền vòng cung cho hero /he-cua: năm mẫu góc quay quanh một quỹ đạo elip (mẫu trước to, mẫu sau nhỏ mờ).
- * Tự quay chậm; rê chuột vào mẫu bên cạnh thì mẫu đó lướt ra trước, các mẫu còn lại dịch vòng theo.
- * Tôn trọng "giảm chuyển động": không tự quay, chỉ đổi khi chạm hoặc bấm.
+ * Sân khấu một mẫu cho hero /he-cua: mỗi lúc một mẫu góc đứng trên bệ tối có phản chiếu mờ, hào quang nhạt phía sau,
+ * một vệt sáng champagne quét qua cạnh nhôm khi mẫu vào. Mẫu trước và sau chỉ còn là bóng mờ ở hai mép (bấm hoặc rê để chuyển).
+ * Chuyển cảnh chậm (khoảng 1,2 giây). Tôn trọng "giảm chuyển động": không tự chạy, không quét sáng.
  */
 export type MauNoiBat = { src: string; hang: string; ma: string };
 
-/** Vị trí theo "khe": 0 giữa-trước, 1 phải-gần, 2 phải-xa (sau), 3 trái-xa (sau), 4 trái-gần. */
-const KHE = [
-  { x: 0, y: 0, s: 1, o: 1, z: 30 },
-  { x: 54, y: -4, s: 0.62, o: 0.85, z: 20 },
-  { x: 24, y: -16, s: 0.4, o: 0.32, z: 10 },
-  { x: -24, y: -16, s: 0.4, o: 0.32, z: 10 },
-  { x: -54, y: -4, s: 0.62, o: 0.85, z: 20 },
-];
+/** Vị trí theo "khe": 0 chính giữa, 1 bóng mờ bên phải, n-1 bóng mờ bên trái, còn lại ẩn phía sau. */
+const GIUA = { x: 0, y: 0, s: 1, o: 1, r: 0, b: 0, z: 30 };
+const PHAI = { x: 64, y: -2, s: 0.52, o: 0.75, r: -6, b: 0, z: 10 };
+const TRAI = { x: -64, y: -2, s: 0.52, o: 0.75, r: 6, b: 0, z: 10 };
+const AN = { x: 0, y: -4, s: 0.7, o: 0, r: 0, b: 4, z: 0 };
 
 export function HeroBangChuyen({ mau }: { mau: MauNoiBat[] }) {
   const n = mau.length;
@@ -29,7 +26,7 @@ export function HeroBangChuyen({ mau }: { mau: MauNoiBat[] }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => {
       if (!dungTuQuay.current && !document.hidden) setDang((d) => (d + 1) % n);
-    }, 4200);
+    }, 5600);
     return () => clearInterval(t);
   }, [n]);
 
@@ -44,29 +41,48 @@ export function HeroBangChuyen({ mau }: { mau: MauNoiBat[] }) {
       aria-roledescription="băng chuyền"
       aria-label="Mẫu góc nổi bật"
     >
-      {/* vòng elip dưới chân, gợi quỹ đạo */}
-      <div className="absolute inset-x-[2%] bottom-[14%] h-[26%] rounded-[50%] border border-white/10" aria-hidden="true" />
+      {/* hào quang nhạt phía sau mẫu */}
+      <div className="hc-hao-quang pointer-events-none absolute left-1/2 top-[8%] h-[72%] w-[86%] -translate-x-1/2" aria-hidden="true" />
+      {/* bệ: đĩa sáng nhạt và hai vòng mảnh dưới chân mẫu */}
+      <div className="hc-be pointer-events-none absolute inset-x-[10%] bottom-[22%] h-[17%] rounded-[50%]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-[10%] bottom-[22%] h-[17%] rounded-[50%] border border-white/15" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-[3%] bottom-[19%] h-[23%] rounded-[50%] border border-white/[0.07]" aria-hidden="true" />
       {mau.map((m, i) => {
         const k = khe(i);
-        const v = KHE[k];
+        const v = k === 0 ? GIUA : k === 1 ? PHAI : k === n - 1 ? TRAI : AN;
+        const chinh = k === 0;
+        const nhin = k === 0 || k === 1 || k === n - 1;
         return (
           <button
             key={m.src}
             type="button"
-            tabIndex={k === 0 ? -1 : 0}
-            aria-label={`${m.hang} ${m.ma}${k === 0 ? " (đang hiển thị)" : ""}`}
-            onMouseEnter={() => k !== 0 && k !== 2 && k !== 3 && setDang(i)}
+            tabIndex={chinh ? -1 : 0}
+            aria-label={`${m.hang} ${m.ma}${chinh ? " (đang hiển thị)" : ""}`}
             onFocus={() => setDang(i)}
             onClick={() => setDang(i)}
-            className="absolute left-1/2 top-[44%] w-[54%] cursor-pointer outline-none transition-[transform,opacity,filter] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            onMouseEnter={() => nhin && !chinh && setDang(i)}
+            className={`absolute left-1/2 top-[40%] w-[50%] outline-none transition-[transform,opacity,filter] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${chinh ? "cursor-default" : "cursor-pointer"}`}
             style={{
-              transform: `translate(calc(-50% + ${v.x}%), calc(-50% + ${v.y}%)) scale(${v.s})`,
+              transform: `translate(calc(-50% + ${v.x}%), calc(-50% + ${v.y}%)) scale(${v.s}) rotate(${v.r}deg)`,
               opacity: v.o,
               zIndex: v.z,
-              filter: k === 0 ? "drop-shadow(0 34px 44px rgba(0,0,0,0.6))" : "drop-shadow(0 18px 24px rgba(0,0,0,0.5)) brightness(0.78)",
+              filter: `blur(${v.b}px)${chinh ? " drop-shadow(0 30px 40px rgba(0,0,0,0.55))" : " brightness(0.88) drop-shadow(0 16px 22px rgba(0,0,0,0.45))"}`,
+              pointerEvents: nhin ? "auto" : "none",
             }}
           >
-            <Image src={asset(m.src)} alt="" width={640} height={576} quality={75} sizes="30vw" priority={i < 2} className="h-auto w-full" aria-hidden="true" />
+            <Image src={asset(m.src)} alt="" width={720} height={720} quality={75} sizes="30vw" priority={i < 2} className="relative h-auto w-full" aria-hidden="true" />
+            {chinh && (
+              <>
+                {/* phản chiếu mờ trên mặt bệ */}
+                <Image src={asset(m.src)} alt="" width={720} height={720} quality={40} sizes="20vw" className="hc-phan-chieu absolute left-0 top-[92%] h-auto w-full" aria-hidden="true" />
+                {/* vệt sáng champagne quét qua cạnh nhôm (chỉ vẽ trong hình mẫu) */}
+                <span
+                  className="hc-vet-sang pointer-events-none absolute inset-0"
+                  style={{ WebkitMaskImage: `url(${asset(m.src)})`, maskImage: `url(${asset(m.src)})` }}
+                  aria-hidden="true"
+                />
+              </>
+            )}
           </button>
         );
       })}

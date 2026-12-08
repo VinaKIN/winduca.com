@@ -60,7 +60,7 @@ export const BAI_VIET: BaiViet[] = [
     chuyenMuc: "Architecture & Design",
     tieuDe: "Cách đọc bản vẽ cửa trước khi đặt hàng",
     tomTat: "Vài điểm cần nhìn kỹ trên bản vẽ để tránh sửa đổi tốn kém khi cửa đã sản xuất.",
-    anh: "/images/he-cua-gertio/gertio-xd120ss-3d.webp",
+    anh: "/images/he-cua-gertio/gertio-xd120ss-mg.webp",
     kieu: "ky-thuat",
     ngay: "2026-11-12",
     noiDung: [
@@ -180,7 +180,7 @@ export const BAI_VIET: BaiViet[] = [
     chuyenMuc: "Window Technology",
     tieuDe: "Cửa trượt nâng khác gì cửa trượt thường?",
     tomTat: "Hai kiểu cửa cùng trượt ngang nhưng khác nhau ở cách cánh tựa vào ray và cách đóng kín.",
-    anh: "/images/he-cua-gertio/gertio-nd120ls-3d.webp",
+    anh: "/images/he-cua-gertio/gertio-nd120ls-mg.webp",
     kieu: "ky-thuat",
     ngay: "2026-11-10",
     noiDung: [
@@ -213,7 +213,7 @@ export const BAI_VIET: BaiViet[] = [
     chuyenMuc: "Material & Engineering",
     tieuDe: "Cách đọc chỉ số Uw của cửa cách nhiệt",
     tomTat: "Uw cho biết khả năng cản nhiệt của cả bộ cửa, và cách so sánh các con số này cho đúng.",
-    anh: "/images/he-cua-gertio/gertio-xw70ou-3d.webp",
+    anh: "/images/he-cua-gertio/gertio-xw70ou-mg.webp",
     kieu: "ky-thuat",
     ngay: "2026-11-10",
     noiDung: [
