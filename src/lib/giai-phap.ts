@@ -146,7 +146,7 @@ export const GIAI_PHAP: GiaiPhap[] = [
   {
     slug: "nha-pho-cao-cap",
     ten: L("Nhà phố cao cấp", "Premium townhouse"),
-    tenDai: L("Giải pháp cho nhà phố cao cấp", "Solutions for premium townhouses"),
+    tenDai: L("Giải pháp cửa cho nhà phố cao cấp", "Door solutions for premium townhouses"),
     tomTat: L("Mặt tiền hẹp cần lấy sáng, thông gió và đồng bộ từ cửa chính đến cửa sổ.", "A narrow frontage needs daylight, ventilation and consistency from the main door to the windows."),
     dan: L("Nhà phố có chiều ngang hẹp, nên mỗi ô cửa phải làm việc nhiều hơn một nhiệm vụ.", "A townhouse is narrow, so every opening has to do more than one job."),
     baiViet: [
@@ -181,7 +181,7 @@ export const GIAI_PHAP: GiaiPhap[] = [
   {
     slug: "khach-san-resort",
     ten: L("Khách sạn và resort", "Hotels and resorts"),
-    tenDai: L("Giải pháp cho khách sạn và resort", "Solutions for hotels and resorts"),
+    tenDai: L("Giải pháp cửa cho khách sạn và resort", "Door solutions for hotels and resorts"),
     tomTat: L("Sảnh, nhà hàng và khu hồ bơi mở ra thiên nhiên; cần bền và dễ bảo trì.", "Lobbies, restaurants and pool areas that open to nature; they need to be durable and easy to maintain."),
     dan: L("Với khách sạn, cánh cửa đầu tiên khách chạm vào cũng là lời chào đầu tiên của thương hiệu.", "In a hotel, the first door a guest touches is the brand's first greeting."),
     baiViet: [
@@ -216,7 +216,7 @@ export const GIAI_PHAP: GiaiPhap[] = [
   {
     slug: "van-phong-hang-a",
     ten: L("Văn phòng hạng A", "Grade A offices"),
-    tenDai: L("Giải pháp cho văn phòng hạng A", "Solutions for Grade A offices"),
+    tenDai: L("Giải pháp cửa cho văn phòng hạng A", "Door solutions for Grade A offices"),
     tomTat: L("Vách kính và cửa lớn tạo không gian làm việc sáng, thoáng và chuyên nghiệp.", "Glass walls and large doors create a bright, open, professional workspace."),
     dan: L("Một văn phòng tốt nhận ra mình qua ánh sáng: đủ sáng để làm việc, đủ kín để tập trung.", "A good office is known by its light: bright enough to work, enclosed enough to focus."),
     baiViet: [
@@ -251,7 +251,7 @@ export const GIAI_PHAP: GiaiPhap[] = [
   {
     slug: "nha-hang-quan-ca-phe",
     ten: L("Nhà hàng và quán cà phê", "Restaurants and cafes"),
-    tenDai: L("Giải pháp cho nhà hàng và quán cà phê", "Solutions for restaurants and cafes"),
+    tenDai: L("Giải pháp cửa cho nhà hàng và quán cà phê", "Door solutions for restaurants and cafes"),
     tomTat: L("Mặt kính lớn mời khách từ ngoài phố, mở ra khi cần để không gian liền mạch.", "Large glass fronts invite guests in from the street and open up when needed so the space flows."),
     dan: L("Một quán ăn đẹp bắt đầu từ ô kính mặt tiền, nơi người qua đường quyết định có bước vào hay không.", "A great restaurant starts with the glass at the front, where passersby decide whether to step in."),
     baiViet: [
@@ -286,7 +286,7 @@ export const GIAI_PHAP: GiaiPhap[] = [
   {
     slug: "cong-trinh-dac-thu",
     ten: L("Công trình đặc thù", "Special-purpose projects"),
-    tenDai: L("Giải pháp cho công trình kiến trúc đặc thù", "Solutions for special-purpose architecture"),
+    tenDai: L("Giải pháp cửa cho công trình kiến trúc đặc thù", "Door solutions for special-purpose architecture"),
     tomTat: L("Hình khối, góc cắt hoặc kích thước ngoài tiêu chuẩn, cần chi tiết riêng theo bản vẽ.", "Unusual forms, angled cuts or non-standard sizes that need custom details drawn to the plan."),
     dan: L("Khi hình khối đã khác thường, cánh cửa cũng phải được vẽ riêng cho nó.", "When the form is unusual, the door has to be drawn for it too."),
     baiViet: [
