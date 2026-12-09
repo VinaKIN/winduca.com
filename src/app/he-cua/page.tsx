@@ -46,18 +46,21 @@ export default function HeCua() {
                   "Filter by series and door type. Each system has a 3D corner sample image and a 2D cross-section drawing; specifications appear once GERTIO publishes them.",
                 )}
               </p>
-              <dl className="mt-7 flex flex-wrap gap-x-9 gap-y-4 border-t border-white/15 pt-6">
+              <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/15 pt-6">
                 {[
                   [String(HE_CUA_DS.length), L("hệ cửa", "door systems")],
                   ["2", L("dòng hệ", "series")],
-                  [String(coMauGoc), L("hệ có mẫu góc 3D", "systems with 3D corner samples")],
+                  ...(coMauGoc === HE_CUA_DS.length ? [] : [[String(coMauGoc), L("hệ có mẫu góc 3D", "systems with 3D corner samples")]]),
                 ].map(([so, nhan]) => (
                   <div key={nhan}>
                     <dd className="text-3xl font-light tabular-nums md:text-4xl">{so}</dd>
-                    <dt className="mt-1 text-[12px] font-medium uppercase tracking-[0.16em] text-white/60">{nhan}</dt>
+                    <dt className="mt-1 text-[13px] font-medium text-white/60">{nhan}</dt>
                   </div>
                 ))}
               </dl>
+              {coMauGoc === HE_CUA_DS.length && (
+                <p className="mt-4 text-[13px] text-white/60">{L("Mọi hệ đều có ảnh mẫu góc 3D", "Every system has a 3D corner sample")}</p>
+              )}
             </div>
             <HeroBangChuyen mau={NOI_BAT} />
           </div>

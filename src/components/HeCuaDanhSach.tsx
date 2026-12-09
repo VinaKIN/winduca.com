@@ -308,7 +308,7 @@ function HopThoai({ dong, tieuDe, rong = true, duoi = false, children }: { dong:
   );
 }
 
-const NHAN_NHO = "text-[12px] font-bold uppercase tracking-[0.14em] text-[#697280]";
+const NHAN_NHO = "text-[13px] font-medium text-[#697280]";
 
 const KHONG_CONG_BO = L("Hãng chưa công bố", "Not published by the manufacturer");
 const KHONG_AP_DUNG = L("Không áp dụng", "Not applicable");
@@ -843,7 +843,7 @@ export function HeCuaDanhSach() {
           })}
         </div>
         <div className="flex w-full flex-wrap items-center gap-x-5 gap-y-3 md:w-auto">
-          <button type="button" onClick={() => setMoChon(true)} aria-haspopup="dialog" className="nut nut-chinh !min-h-11 gap-2.5 !px-5">
+          <button type="button" onClick={() => setMoChon(true)} aria-haspopup="dialog" className="nut nut-vien-sang !min-h-11 gap-2.5 !px-5">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 6h16M7 12h10M10 18h4" />
             </svg>
@@ -880,8 +880,7 @@ export function HeCuaDanhSach() {
 
       {/* Lọc thả xuống, chọn nhiều */}
       <div className="hidden flex-wrap items-center gap-2.5 py-4 md:flex" data-loc>
-        <span className="mr-1 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">
-          <i className="h-px w-4 bg-accent" aria-hidden="true" />
+        <span className="mr-1 text-[13px] font-medium text-[#4b5563]">
           {L("Lọc theo", "Filter by")}
         </span>
         {NHOM_LOC.map((g) => {
@@ -937,8 +936,7 @@ export function HeCuaDanhSach() {
           return (
             <li key={r.id} style={{ animationDelay: `${i * 35}ms` }} className="the-hien group relative mb-5 grid grid-rows-subgrid row-span-3 gap-y-0 overflow-hidden rounded-[22px] lg:mb-7 border border-[#e3e7ec] bg-white shadow-[0_4px_18px_rgba(15,17,21,0.04)] transition-[border-color,box-shadow,transform] duration-300 focus-within:border-than-chi hover:-translate-y-1 hover:border-than-chi hover:shadow-[0_24px_50px_rgba(15,17,21,0.14)]">
               <div className={`${SAN_KHAU} relative flex aspect-[1/0.9] items-center justify-center border-b border-[#e3e7ec]`}>
-                <span className="absolute left-[18px] top-4 z-[1] flex items-center gap-[7px] text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">
-                  <i className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
+                <span className="absolute left-[18px] top-4 z-[1] font-mono text-[12px] font-medium text-[#4b5563]">
                   {TEN_HANG[r.hang]}
                 </span>
                 <span className="goc-do pointer-events-none absolute inset-0" aria-hidden="true">
@@ -956,7 +954,7 @@ export function HeCuaDanhSach() {
                 </label>
               </div>
               <div className="px-4 pt-4 md:px-5 md:pt-[18px]">
-                <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#697280]">{r.loai}</p>
+                <p className="text-[13px] font-medium text-[#697280]">{r.loai}</p>
                 <h3 className="mt-1.5 text-[clamp(1.0625rem,1.5vw,1.25rem)] font-bold leading-tight tracking-[-0.01em]">
                   <button type="button" onClick={() => setChiTiet(r)} aria-haspopup="dialog" className="text-left after:absolute after:inset-0 after:z-[1] after:content-[''] focus-visible:outline-none">
                     <span className="sr-only">{TEN_HANG[r.hang]} </span>
