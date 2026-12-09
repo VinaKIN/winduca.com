@@ -142,7 +142,7 @@ export function Header() {
           </div>
 
           <div className="absolute left-1/2 -translate-x-1/2">
-            <Logo lop="h-9 w-auto sm:h-12 md:h-[68px]" tren />
+            <Logo lop="h-7 w-auto min-[400px]:h-9 sm:h-12 md:h-[68px]" tren />
           </div>
 
           <div className="flex items-center gap-1 md:gap-3">
