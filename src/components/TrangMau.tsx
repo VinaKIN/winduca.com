@@ -23,6 +23,30 @@ export function TieuDeTrang({ tieuDe, moTa }: { tieuDe: string; moTa?: string })
   );
 }
 
+/** Hero toàn màn hình cho trang con: ảnh phủ kín, lớp tối nhẹ ở phía chữ, tiêu đề, mô tả, một nút chính và một nút phụ. */
+export function HeroTrang({ tieuDe, moTa, anh, pos = "50% 50%", nutChinh, nutPhu }: { tieuDe: string; moTa: string; anh: string; pos?: string; nutChinh: { href: string; nhan: string }; nutPhu?: { href: string; nhan: string } }) {
+  return (
+    <section className="relative isolate flex min-h-[560px] items-end overflow-hidden bg-than-chi text-white md:min-h-[min(86vh,820px)]">
+      <Image src={asset(anh)} alt="" fill priority quality={70} sizes="100vw" className="-z-20 animate-[hero-zoom_18s_ease-out_both] object-cover motion-reduce:animate-none" style={{ objectPosition: pos }} aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/35 to-black/20 md:bg-gradient-to-r md:from-black/70 md:via-black/30 md:to-transparent" aria-hidden="true" />
+      <div className="mx-auto w-full max-w-[1440px] px-5 pb-12 pt-36 md:px-10 md:pb-20">
+        <h1 className="max-w-3xl text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.1] [text-wrap:balance]">{tieuDe}</h1>
+        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/85 md:text-[17px]">{moTa}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href={nutChinh.href} className="nut nut-chinh">
+            {nutChinh.nhan}
+          </Link>
+          {nutPhu && (
+            <Link href={nutPhu.href} className="nut nut-vien">
+              {nutPhu.nhan}
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export type TheAnh = {
   id: string;
   /** Các tab mà thẻ thuộc về (ngoài "Tất cả"). */

@@ -319,6 +319,10 @@ section.nen-nga {
 .hero-duong-sang {
   display: none;
 }
+@keyframes hero-zoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
 @keyframes hero-tho {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }

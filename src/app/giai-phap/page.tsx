@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hien, NutHut } from "@/components/HieuUng";
-import { LuoiLoc, TieuDeTrang, type TheAnh } from "@/components/TrangMau";
+import { HeroTrang, LuoiLoc, type TheAnh } from "@/components/TrangMau";
 import { Wrap } from "@/components/ui";
 import { GIAI_PHAP, QUY_TRINH_5_BUOC } from "@/lib/giai-phap";
 import { L } from "@/lib/lang";
@@ -32,17 +32,23 @@ const NHOM: Record<string, string> = {
   "cong-trinh-dac-thu": NHOM_DT,
 };
 
+const BIET_THU = GIAI_PHAP.find((g) => g.slug === "biet-thu") ?? GIAI_PHAP[0];
+
 const THE: TheAnh[] = GIAI_PHAP.map((g) => ({ id: g.slug, tab: [NHOM[g.slug]], ten: g.tenDai, mota: g.tomTat, anh: g.anh, pos: g.pos, href: `/giai-phap/${g.slug}` }));
 
 export default function GiaiPhap() {
   return (
     <>
-      <TieuDeTrang
+      <HeroTrang
         tieuDe={L("Giải pháp theo loại công trình", "Solutions by project type")}
         moTa={L(
           "Mỗi không gian có nhu cầu riêng. Chọn loại công trình để xem điều cần cân nhắc, hệ cửa gợi ý và cách GERTIO tư vấn, triển khai.",
           "Every space has its own needs. Pick a project type to see what to consider, the suggested door systems and how GERTIO advises and delivers.",
         )}
+        anh={BIET_THU.anh2 ?? BIET_THU.anh}
+        pos={BIET_THU.pos}
+        nutChinh={{ href: "/danh-cho-kts#tu-van", nhan: L("Gửi bản vẽ để tư vấn", "Send drawings for advice") }}
+        nutPhu={{ href: "/lien-he", nhan: L("Liên hệ tư vấn", "Request a consultation") }}
       />
       <LuoiLoc
         tieuDe={L("Loại công trình", "Project types")}
