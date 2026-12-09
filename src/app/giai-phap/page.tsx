@@ -46,7 +46,7 @@ export default function GiaiPhap() {
       />
       <LuoiLoc
         tieuDe={L("Loại công trình", "Project types")}
-        bonCot
+        tapChi
         tabs={[NHOM_O, NHOM_TM, NHOM_DT]}
         the={THE}
         ghiChu={L("Ảnh minh họa, nguồn Pexels. Không phải công trình của GERTIO.", "Illustrative photos, source Pexels. Not GERTIO projects.")}
