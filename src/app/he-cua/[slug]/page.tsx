@@ -8,6 +8,7 @@ import { Wrap } from "@/components/ui";
 import { asset } from "@/lib/asset";
 import { GIAI_PHAP } from "@/lib/giai-phap";
 import { ANH_THEO_KIEU, MA_LOC_THEO_KIEU, SO_HE_THEO_KIEU } from "@/lib/san-pham";
+import { L } from "@/lib/lang";
 import { KIEU_CUA, TEN_EN_HE_CUA } from "@/lib/site";
 
 /**
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/he-cua/[slug]">):
   const { slug } = await params;
   const k = KIEU_CUA.find((x) => x.slug === slug);
   if (!k) return {};
-  return { title: `${k.ten} | GERTIO`, description: `${k.ten} GERTIO: ${k.tagline}` };
+  return { title: `${k.ten} | GERTIO`, description: L(`${k.ten} GERTIO: ${k.tagline}`, `GERTIO ${k.ten}: ${k.tagline}`) };
 }
 
 export default async function KieuCuaPage({ params }: PageProps<"/he-cua/[slug]">) {
@@ -44,20 +45,20 @@ export default async function KieuCuaPage({ params }: PageProps<"/he-cua/[slug]"
           <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <Hien>
               <div className="dau-goc relative aspect-[4/3] overflow-hidden rounded-[12px] bg-than-chi">
-                <Image src={asset(ANH_THEO_KIEU[k.slug].src)} alt={`${k.ten} trong không gian kiến trúc`} fill priority quality={70} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                <Image src={asset(ANH_THEO_KIEU[k.slug].src)} alt={L(`${k.ten} trong không gian kiến trúc`, `${k.ten} in an architectural space`)} fill priority quality={70} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
               </div>
               <p className="mt-2 text-[12px] uppercase tracking-[0.16em] text-than-chi/70">{TEN_EN_HE_CUA[k.slug]}</p>
             </Hien>
             <Hien tre={100}>
-              <h2 className="text-[1.6rem] font-bold leading-tight md:text-[1.9rem]">Tổng quan</h2>
+              <h2 className="text-[1.6rem] font-bold leading-tight md:text-[1.9rem]">{L("Tổng quan", "Overview")}</h2>
               <p className="mt-3 text-[16px] leading-relaxed text-than-chi/80">{k.tongQuan}</p>
               <dl className="mt-6 grid gap-px overflow-hidden border border-than-chi/15 bg-than-chi/15 sm:grid-cols-2">
                 <div className="bg-white p-4">
-                  <dt className="text-[12px] font-medium uppercase tracking-[0.14em] text-than-chi/70">Cách mở</dt>
+                  <dt className="text-[12px] font-medium uppercase tracking-[0.14em] text-than-chi/70">{L("Cách mở", "Opening")}</dt>
                   <dd className="mt-1 text-[15px] font-bold">{k.cachMo}</dd>
                 </div>
                 <div className="bg-white p-4">
-                  <dt className="text-[12px] font-medium uppercase tracking-[0.14em] text-than-chi/70">Khẩu độ</dt>
+                  <dt className="text-[12px] font-medium uppercase tracking-[0.14em] text-than-chi/70">{L("Khẩu độ", "Span")}</dt>
                   <dd className="mt-1 text-[15px] font-bold">{k.khauDo}</dd>
                 </div>
               </dl>
@@ -71,10 +72,10 @@ export default async function KieuCuaPage({ params }: PageProps<"/he-cua/[slug]"
               </ul>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href={`/he-cua?h=${ma}`} className="nut nut-chinh">
-                  Xem {so} hệ {k.ten.toLowerCase()}
+                  {L(`Xem ${so} hệ ${k.ten.toLowerCase()}`, `View ${so} ${k.ten.toLowerCase()} systems`)}
                 </Link>
                 <NutHut href="/lien-he" className="nut nut-dac">
-                  Tư vấn chọn hệ
+                  {L("Tư vấn chọn hệ", "Get help choosing a system")}
                 </NutHut>
               </div>
             </Hien>
@@ -85,7 +86,7 @@ export default async function KieuCuaPage({ params }: PageProps<"/he-cua/[slug]"
       <section className="nen-nga py-12 md:py-16">
         <Wrap>
           <Hien>
-            <h2 className="text-[1.4rem] font-bold leading-tight md:text-[1.6rem]">Không gian phù hợp</h2>
+            <h2 className="text-[1.4rem] font-bold leading-tight md:text-[1.6rem]">{L("Không gian phù hợp", "Suitable spaces")}</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {k.khongGian.map((x) => (
                 <li key={x} className="rounded-full border border-than-chi/25 bg-white px-4 py-2 text-[14px]">
@@ -95,7 +96,7 @@ export default async function KieuCuaPage({ params }: PageProps<"/he-cua/[slug]"
             </ul>
             {gp.length > 0 && (
               <>
-                <h3 className="mt-8 text-[1.1rem] font-bold">Giải pháp theo loại công trình</h3>
+                <h3 className="mt-8 text-[1.1rem] font-bold">{L("Giải pháp theo loại công trình", "Solutions by project type")}</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {gp.map((g) => (
                     <li key={g.slug}>
@@ -113,7 +114,7 @@ export default async function KieuCuaPage({ params }: PageProps<"/he-cua/[slug]"
 
       <section className="bg-white py-12 md:py-16">
         <Wrap>
-          <h2 className="text-[1.4rem] font-bold leading-tight md:text-[1.6rem]">Các kiểu cửa khác</h2>
+          <h2 className="text-[1.4rem] font-bold leading-tight md:text-[1.6rem]">{L("Các kiểu cửa khác", "Other door types")}</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {khac.map((x) => (
               <li key={x.slug}>
@@ -124,7 +125,7 @@ export default async function KieuCuaPage({ params }: PageProps<"/he-cua/[slug]"
             ))}
             <li>
               <Link href="/he-cua" className="inline-flex min-h-11 items-center rounded-full bg-than-chi px-5 text-[14px] font-bold text-white transition-colors hover:bg-accent">
-                Toàn bộ hệ cửa
+                {L("Toàn bộ hệ cửa", "All door systems")}
               </Link>
             </li>
           </ul>

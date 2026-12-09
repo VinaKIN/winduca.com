@@ -9,6 +9,7 @@ import { BUOC, BuocDacDiem, BuocHang, BuocLoai, BuocSoSanh, KhungBuoc, ThanhBuoc
 import { anhCongTrinh } from "@/lib/he-cua-cong-trinh";
 import { HE_CUA_DS, TEN_HANG, TEN_HE, TEN_KET_CAU, TEN_TAG, type HeCua, type Hang } from "@/lib/he-cua-du-lieu";
 import { phimNhomChon } from "@/lib/phim";
+import { L } from "@/lib/lang";
 import { HOTLINE, HOTLINE_TEL } from "@/lib/site";
 
 /**
@@ -19,13 +20,23 @@ import { HOTLINE, HOTLINE_TEL } from "@/lib/site";
 type Loc = { b: Hang | ""; k: string[]; f: string[]; h: string[]; q: string; p: number };
 const LOC_RONG: Loc = { b: "", k: [], f: [], h: [], q: "", p: 1 };
 
+/** Tên ngắn của loại hệ trong bộ lọc và bản tóm tắt (khóa: w d s l f v, khớp tham số URL ?h=). */
+const TEN_LOAI: Record<string, string> = {
+  w: L("Cửa sổ", "Window"),
+  d: L("Cửa đi", "Hinged door"),
+  s: L("Trượt", "Sliding"),
+  l: L("Nâng trượt", "Lift & slide"),
+  f: L("Xếp gấp", "Folding"),
+  v: L("Vách kính", "Glass wall"),
+};
+
 const TAB_HANG: { id: Hang | ""; ten: string }[] = [
-  { id: "", ten: "Tất cả" },
-  { id: "n", ten: "Dòng N" },
-  { id: "x", ten: "Dòng X" },
+  { id: "", ten: L("Tất cả", "All") },
+  { id: "n", ten: TEN_HANG.n },
+  { id: "x", ten: TEN_HANG.x },
 ];
 const NHOM_LOC = [
-  { k: "h", ten: "Hệ thống", o: [["w", "Cửa sổ"], ["d", "Cửa đi"], ["s", "Trượt"], ["l", "Nâng trượt"], ["f", "Xếp gấp"], ["v", "Vách kính"]] },
+  { k: "h", ten: L("Hệ thống", "System"), o: [["w", TEN_LOAI.w], ["d", TEN_LOAI.d], ["s", TEN_LOAI.s], ["l", TEN_LOAI.l], ["f", TEN_LOAI.f], ["v", TEN_LOAI.v]] },
 ] as const;
 
 /* ---------- Lọc và định dạng số liệu (theo logic của trang gốc) ---------- */
@@ -124,20 +135,23 @@ type LoaiCT = "nhiet" | "an-ninh" | "kinh" | "tien-ich" | "thong-minh";
 type ChuThich = { loai: LoaiCT; nhan: string; day: string };
 const SO_CHU_THICH = 3;
 const NHAN_KET_CAU: Record<string, { nhan: string; day: string }> = {
-  t: { nhan: "Cầu cách nhiệt", day: "Có cầu cách nhiệt" },
-  n: { nhan: "Không cầu nhiệt", day: "Không có cầu cách nhiệt" },
-  tn: { nhan: "Cầu nhiệt tùy chọn", day: "Có cả hai phiên bản: có và không có cầu cách nhiệt" },
+  t: { nhan: L("Cầu cách nhiệt", "Thermal break"), day: L("Có cầu cách nhiệt", "With thermal break") },
+  n: { nhan: L("Không cầu nhiệt", "No thermal break"), day: L("Không có cầu cách nhiệt", "Without thermal break") },
+  tn: {
+    nhan: L("Cầu nhiệt tùy chọn", "Optional thermal break"),
+    day: L("Có cả hai phiên bản: có và không có cầu cách nhiệt", "Both versions: with and without thermal break"),
+  },
 };
 const LOAI_TAG: Record<string, LoaiCT> = { cn: "nhiet", an: "an-ninh", de: "tien-ich", sm: "thong-minh" };
-const NHAN_TAG: Record<string, string> = { cn: "Cách nhiệt cao", an: "An ninh cao", de: "Dễ tiếp cận", sm: "Thông minh" };
+const NHAN_TAG: Record<string, string> = { cn: L("Cách nhiệt cao", "High insulation"), an: L("An ninh cao", "High security"), de: L("Dễ tiếp cận", "Accessible"), sm: L("Thông minh", "Smart") };
 
 function chuThichThe(r: HeCua): ChuThich[] {
   const ds: ChuThich[] = [];
   if (r.ketCau && NHAN_KET_CAU[r.ketCau]) ds.push({ loai: "nhiet", ...NHAN_KET_CAU[r.ketCau] });
   const rc = /RC\d(?:\/RC\d)?/.exec(r.chongTrom)?.[0];
-  if (rc) ds.push({ loai: "an-ninh", nhan: rc, day: `Chống đột nhập ${r.chongTrom}` });
+  if (rc) ds.push({ loai: "an-ninh", nhan: rc, day: L(`Chống đột nhập ${r.chongTrom}`, `Burglar resistance ${r.chongTrom}`) });
   const kinh = /^Kính áp dụng:\s*(.+)$/.exec(r.ghiChu.trim());
-  if (kinh) ds.push({ loai: "kinh", nhan: `Kính ${kinh[1].replace(/\s*mm$/, "")}`, day: `Độ dày kính áp dụng: ${kinh[1]}` });
+  if (kinh) ds.push({ loai: "kinh", nhan: L(`Kính ${kinh[1].replace(/\s*mm$/, "")}`, `Glass ${kinh[1].replace(/\s*mm$/, "")}`), day: L(`Độ dày kính áp dụng: ${kinh[1]}`, `Applicable glass thickness: ${kinh[1]}`) });
   for (const t of r.tags) {
     if (t === "an" && rc) continue; // đã có huy hiệu RC
     ds.push({ loai: LOAI_TAG[t], nhan: NHAN_TAG[t], day: TEN_TAG[t] });
@@ -194,7 +208,7 @@ function HangChuThich({ r }: { r: HeCua }) {
   const hien = ds.slice(0, SO_CHU_THICH);
   const du = ds.slice(SO_CHU_THICH);
   return (
-    <ul className="mt-3 flex flex-wrap content-start gap-1.5" aria-label="Chú thích đặc điểm">
+    <ul className="mt-3 flex flex-wrap content-start gap-1.5" aria-label={L("Chú thích đặc điểm", "Feature labels")}>
       {hien.map((c) => (
         <li key={c.nhan} title={c.day} className={`inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium leading-none ${MAU_CT[c.loai]}`}>
           <BieuTuongCT loai={c.loai} />
@@ -224,12 +238,12 @@ function AnhThe({ r, lopMau = "" }: { r: HeCua; lopMau?: string }) {
     return (
       <>
         {!chup && <span className="pointer-events-none absolute bottom-[11%] left-1/2 h-4 w-[40%] -translate-x-1/2 rounded-full bg-[#0f1115]/15 blur-md transition-all duration-500 group-hover:w-[46%] group-hover:bg-[#0f1115]/20" aria-hidden="true" />}
-        <Image src={asset(c[0])} alt={`Mẫu góc ${ten}`} fill quality={75} sizes={sizes} className={`${lop} transition-all duration-500 ${c[1] ? "group-hover:opacity-0" : ""} ${lopMau}`} />
+        <Image src={asset(c[0])} alt={L(`Mẫu góc ${ten}`, `Corner sample ${ten}`)} fill quality={75} sizes={sizes} className={`${lop} transition-all duration-500 ${c[1] ? "group-hover:opacity-0" : ""} ${lopMau}`} />
         {c[1] && <Image src={asset(c[1])} alt="" fill quality={75} sizes={sizes} className={`${lop} opacity-0 transition-all duration-500 group-hover:opacity-100 ${lopMau}`} aria-hidden="true" />}
       </>
     );
   }
-  if (r.anh.d[0]) return <Image src={asset(r.anh.d[0])} alt={`Bản vẽ mặt cắt ${ten}`} fill quality={75} sizes={sizes} className={`object-contain p-4 opacity-80 invert ${lopMau}`} />;
+  if (r.anh.d[0]) return <Image src={asset(r.anh.d[0])} alt={L(`Bản vẽ mặt cắt ${ten}`, `Cross-section drawing ${ten}`)} fill quality={75} sizes={sizes} className={`object-contain p-4 opacity-80 invert ${lopMau}`} />;
   return <HinhMinhHoa he={r.he} lop="h-[78%] w-[56%]" />;
 }
 
@@ -285,7 +299,7 @@ function HopThoai({ dong, tieuDe, rong = true, duoi = false, children }: { dong:
         onClick={(e) => e.stopPropagation()}
         className={`relative w-full overflow-auto bg-white ${duoi ? "max-h-[85svh] rounded-b-none rounded-t-[22px]" : "max-h-[90svh] rounded-[22px]"} ${rong ? "max-w-[1120px] md:grid md:h-[min(620px,90svh)] md:grid-cols-[6fr_5fr] md:overflow-hidden" : "max-w-[860px]"}`}
       >
-        <button ref={nutDong} type="button" onClick={dong} aria-label="Đóng" className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-3xl leading-none text-[#697280] hover:text-than-chi">
+        <button ref={nutDong} type="button" onClick={dong} aria-label={L("Đóng", "Close")} className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-3xl leading-none text-[#697280] hover:text-than-chi">
           <span aria-hidden="true">×</span>
         </button>
         {children}
@@ -296,13 +310,14 @@ function HopThoai({ dong, tieuDe, rong = true, duoi = false, children }: { dong:
 
 const NHAN_NHO = "text-[12px] font-bold uppercase tracking-[0.14em] text-[#697280]";
 
-const KHONG_CONG_BO = "Hãng chưa công bố";
+const KHONG_CONG_BO = L("Hãng chưa công bố", "Not published by the manufacturer");
+const KHONG_AP_DUNG = L("Không áp dụng", "Not applicable");
 
 /** Giá trị hiển thị cho một chỉ số: rỗng thì null, "N/A" thì "Không áp dụng". */
 function giaTri(v: string): string | null {
   const t = v.trim();
   if (!t) return null;
-  if (/^n\/?a$/i.test(t)) return "Không áp dụng";
+  if (/^n\/?a$/i.test(t)) return KHONG_AP_DUNG;
   return t;
 }
 
@@ -312,16 +327,16 @@ function giaTri(v: string): string | null {
  */
 function chiSoKyThuat(r: HeCua) {
   const chinh = [
-    { nhan: "U-value", mota: "Độ truyền nhiệt", gt: giaTri(uVal(r)), dv: "W/m²K" },
-    { nhan: "Cách âm", mota: "Giảm tiếng ồn", gt: giaTri(dbVal(r)), dv: "dB" },
-    { nhan: "Kín nước", mota: "Chịu áp lực nước", gt: giaTri(r.kinNuoc), dv: "" },
+    { nhan: "U-value", mota: L("Độ truyền nhiệt", "Heat transmittance"), gt: giaTri(uVal(r)), dv: "W/m²K" },
+    { nhan: L("Cách âm", "Sound insulation"), mota: L("Giảm tiếng ồn", "Noise reduction"), gt: giaTri(dbVal(r)), dv: "dB" },
+    { nhan: L("Kín nước", "Watertightness"), mota: L("Chịu áp lực nước", "Water-pressure resistance"), gt: giaTri(r.kinNuoc), dv: "" },
   ];
   const them = [
-    { nhan: "Kín khí", gt: giaTri(r.kinKhi) },
-    { nhan: "Chịu gió", gt: giaTri(r.chiuGio) },
-    { nhan: "Chống đột nhập", gt: giaTri(r.chongTrom) },
+    { nhan: L("Kín khí", "Air permeability"), gt: giaTri(r.kinKhi) },
+    { nhan: L("Chịu gió", "Wind resistance"), gt: giaTri(r.chiuGio) },
+    { nhan: L("Chống đột nhập", "Burglar resistance"), gt: giaTri(r.chongTrom) },
   ];
-  const co = [...chinh, ...them].filter((x) => x.gt && x.gt !== "Không áp dụng").length;
+  const co = [...chinh, ...them].filter((x) => x.gt && x.gt !== KHONG_AP_DUNG).length;
   return { chinh, them, co };
 }
 
@@ -333,19 +348,24 @@ function DiemDuLieu({ co }: { co: number }) {
           <i key={i} className={`h-1.5 w-5 rounded-full ${i < co ? "bg-accent" : "bg-[#dfe3e9]"}`} />
         ))}
       </span>
-      <span className="whitespace-nowrap">{co}/6 do hãng công bố</span>
+      <span className="whitespace-nowrap">{co}/6 {L("do hãng công bố", "published by the manufacturer")}</span>
     </p>
   );
 }
+
+/** Tên ba tab ảnh của hộp chi tiết; cũng là khóa so sánh (tenTab === ...), nên chỉ định nghĩa một lần. */
+const TAB_MAU_GOC = L("Mẫu góc", "Corner sample");
+const TAB_BAN_VE = L("Bản vẽ 2D", "2D drawing");
+const TAB_CONG_TRINH = L("Công trình", "Projects");
 
 type TheoDoi = { truoc: (() => void) | null; sau: (() => void) | null; viTri: string };
 
 function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua; dong: () => void; dieuHuong: TheoDoi; dangSoSanh: boolean; doiSoSanh: () => void }) {
   const ctr = anhCongTrinh(r);
   const loai: [string, string[]][] = [
-    ["Mẫu góc", r.anh.c],
-    ["Bản vẽ 2D", r.anh.d],
-    ["Công trình", ctr.map((x) => x.src)],
+    [TAB_MAU_GOC, r.anh.c],
+    [TAB_BAN_VE, r.anh.d],
+    [TAB_CONG_TRINH, ctr.map((x) => x.src)],
   ];
   const co = loai.filter(([, l]) => l.length > 0);
   const [tab, setTab] = useState(0);
@@ -354,8 +374,8 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
   const khung = useRef<HTMLDivElement>(null);
   const ten = `${TEN_HANG[r.hang]} ${r.ma}`;
   const tenTab = co[tab]?.[0];
-  const laBanVe = tenTab === "Bản vẽ 2D";
-  const laCongTrinh = tenTab === "Công trình";
+  const laBanVe = tenTab === TAB_BAN_VE;
+  const laCongTrinh = tenTab === TAB_CONG_TRINH;
   const anhDang = co[tab]?.[1][k];
   const thongTin = laCongTrinh ? ctr[k] : null;
   const cs = chiSoKyThuat(r);
@@ -426,8 +446,8 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
               {dieuHuong.viTri}
             </span>
             {[
-              { ten: "Hệ trước", ham: truoc, d: "m15 6-6 6 6 6" },
-              { ten: "Hệ sau", ham: sau, d: "m9 6 6 6-6 6" },
+              { ten: L("Hệ trước", "Previous system"), ham: truoc, d: "m15 6-6 6 6 6" },
+              { ten: L("Hệ sau", "Next system"), ham: sau, d: "m9 6 6 6-6 6" },
             ].map((n) => (
               <button
                 key={n.ten}
@@ -447,10 +467,10 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
 
         {anhDang ? (
           <>
-            <button type="button" onClick={() => setPhong(true)} aria-label="Phóng to ảnh" className="relative z-10 mx-5 mt-2 block h-[clamp(240px,46svh,470px)] shrink-0 cursor-zoom-in md:h-auto md:min-h-0 md:flex-1 md:shrink [perspective:900px]">
+            <button type="button" onClick={() => setPhong(true)} aria-label={L("Phóng to ảnh", "Zoom in")} className="relative z-10 mx-5 mt-2 block h-[clamp(240px,46svh,470px)] shrink-0 cursor-zoom-in md:h-auto md:min-h-0 md:flex-1 md:shrink [perspective:900px]">
               <span className="relative block h-full w-full transition-transform duration-300 ease-out [transform:rotateY(var(--rx))_rotateX(var(--ry))]">
                 {laCongTrinh ? (
-                  <Image key={anhDang} src={anhDang.startsWith("http") ? anhDang : asset(anhDang)} alt={`Công trình dùng hệ cửa ${TEN_HANG[r.hang]}`} fill quality={75} sizes="(min-width: 768px) 50vw, 92vw" unoptimized className="anh-doi rounded-[10px] object-cover" />
+                  <Image key={anhDang} src={anhDang.startsWith("http") ? anhDang : asset(anhDang)} alt={L(`Công trình dùng hệ cửa ${TEN_HANG[r.hang]}`, `Project using the ${TEN_HANG[r.hang]} door system`)} fill quality={75} sizes="(min-width: 768px) 50vw, 92vw" unoptimized className="anh-doi rounded-[10px] object-cover" />
                 ) : (
                   <Image key={anhDang} src={asset(anhDang)} alt={`${tenTab} ${ten}`} fill quality={75} sizes="(min-width: 768px) 50vw, 92vw" className={`anh-doi object-contain ${laBanVe ? "p-3 drop-shadow-[0_0_14px_rgba(230,235,244,0.18)]" : "drop-shadow-[0_26px_30px_rgba(0,0,0,0.55)]"}`} />
                 )}
@@ -458,7 +478,7 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
             </button>
             {thongTin && (
               <p className="relative z-10 mx-5 mt-2 text-[12px] leading-snug text-white/70">
-                {thongTin.chuThich} · {thongTin.dungMa ? "Dự án có dùng hệ này theo hãng" : "Công trình tiêu biểu của hãng"} · Nguồn:{" "}
+                {thongTin.chuThich} · {thongTin.dungMa ? L("Dự án có dùng hệ này theo hãng", "Project that uses this system, per the manufacturer") : L("Công trình tiêu biểu của hãng", "Featured project of the manufacturer")} · {L("Nguồn", "Source")}:{" "}
                 <a href={thongTin.nguon} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
                   {thongTin.tenNguon}
                 </a>
@@ -466,7 +486,7 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
             )}
             <div className="relative z-10 mt-auto flex flex-col items-center gap-2 px-5 pb-4 pt-2 md:flex-row md:justify-between md:gap-4">
               {co.length > 1 && (
-                <div role="tablist" aria-label="Loại hình" className="flex flex-wrap justify-center gap-2">
+                <div role="tablist" aria-label={L("Loại hình", "Image type")} className="flex flex-wrap justify-center gap-2">
                   {co.map(([t, l], i) => (
                     <button
                       key={t}
@@ -486,10 +506,10 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
                 </div>
               )}
               {co[tab][1].length > 1 && (
-                <ul className="flex flex-wrap justify-center gap-1.5" aria-label="Chọn hình">
+                <ul className="flex flex-wrap justify-center gap-1.5" aria-label={L("Chọn hình", "Choose an image")}>
                   {co[tab][1].map((u, i) => (
                     <li key={u}>
-                      <button type="button" onClick={() => setK(i)} aria-label={`Hình ${i + 1}`} aria-current={i === k} className={`relative h-11 w-14 overflow-hidden rounded-[8px] border bg-white/[0.06] transition-colors ${i === k ? "border-accent" : "border-white/20 hover:border-white/50"}`}>
+                      <button type="button" onClick={() => setK(i)} aria-label={L(`Hình ${i + 1}`, `Image ${i + 1}`)} aria-current={i === k} className={`relative h-11 w-14 overflow-hidden rounded-[8px] border bg-white/[0.06] transition-colors ${i === k ? "border-accent" : "border-white/20 hover:border-white/50"}`}>
                         <Image src={u.startsWith("http") ? u : asset(u)} alt="" fill quality={60} sizes="56px" unoptimized={u.startsWith("http")} className={laCongTrinh ? "object-cover" : "object-contain p-1"} />
                       </button>
                     </li>
@@ -504,10 +524,10 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
           </div>
         )}
         {phong && anhDang && (
-          <div id="zoom-he-cua" role="dialog" aria-modal="true" aria-label="Ảnh phóng to" className={`fixed inset-0 z-[80] flex cursor-zoom-out items-center justify-center p-4 ${laBanVe ? "bg-[#0c0d10]" : "bg-white"}`} onClick={() => setPhong(false)}>
+          <div id="zoom-he-cua" role="dialog" aria-modal="true" aria-label={L("Ảnh phóng to", "Enlarged image")} className={`fixed inset-0 z-[80] flex cursor-zoom-out items-center justify-center p-4 ${laBanVe ? "bg-[#0c0d10]" : "bg-white"}`} onClick={() => setPhong(false)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={anhDang.startsWith("http") ? anhDang : asset(anhDang)} alt={`${tenTab} ${ten}`} className="max-h-full max-w-full object-contain" />
-            <button type="button" autoFocus aria-label="Đóng ảnh phóng to" className={`absolute right-4 top-3 flex h-11 w-11 items-center justify-center text-4xl ${laBanVe ? "text-white" : "text-than-chi"}`}>
+            <button type="button" autoFocus aria-label={L("Đóng ảnh phóng to", "Close enlarged image")} className={`absolute right-4 top-3 flex h-11 w-11 items-center justify-center text-4xl ${laBanVe ? "text-white" : "text-than-chi"}`}>
               <span aria-hidden="true">×</span>
             </button>
           </div>
@@ -523,7 +543,7 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
           {r.ketCau && ` · ${TEN_KET_CAU[r.ketCau]}`}
         </p>
         {chuThich.length > 0 && (
-          <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Chú thích đặc điểm">
+          <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label={L("Chú thích đặc điểm", "Feature labels")}>
             {chuThich.slice(0, 3).map((c) => (
               <li key={c.nhan} title={c.day} className={`inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium leading-none ${MAU_CT[c.loai]}`}>
                 <BieuTuongCT loai={c.loai} />
@@ -541,7 +561,7 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
 
         {/* sáu chỉ số trong một bảng: hàng trên là ba chỉ số chính, hàng dưới là ba chỉ số bổ sung */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <h4 className={`${NHAN_NHO} whitespace-nowrap`}>Thông số kỹ thuật</h4>
+          <h4 className={`${NHAN_NHO} whitespace-nowrap`}>{L("Thông số kỹ thuật", "Technical specifications")}</h4>
           <DiemDuLieu co={cs.co} />
         </div>
         <dl className="mt-2 grid grid-cols-3 overflow-hidden rounded-[14px] border border-[#e3e7ec] bg-[linear-gradient(180deg,#fff,#f7f8fa)]">
@@ -552,7 +572,7 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
                 {c.gt ? (
                   <span className="block whitespace-nowrap text-[clamp(1.05rem,5vw,1.25rem)] font-light leading-tight tracking-[-0.02em] md:text-[1.9rem]">
                     {c.gt}
-                    {c.dv && c.gt !== "Không áp dụng" && <small className="ml-1 text-[12px] text-[#697280]">{c.dv}</small>}
+                    {c.dv && c.gt !== KHONG_AP_DUNG && <small className="ml-1 text-[12px] text-[#697280]">{c.dv}</small>}
                   </span>
                 ) : (
                   <span className="block text-[12.5px] leading-snug text-[#8a93a0]">{KHONG_CONG_BO}</span>
@@ -570,17 +590,18 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
         {r.ghiChu && <p className="mt-2 line-clamp-2 text-[13px] leading-snug text-[#4b5563]">{r.ghiChu}</p>}
 
         <p className="mt-2.5 text-[12px] leading-snug text-[#697280]">
-          {r.them ? "Tài liệu hãng cung cấp" : "Số liệu do hãng công bố"}, mang tính tham khảo; liên hệ để được xác nhận theo cấu hình công trình.
+          {r.them ? L("Tài liệu hãng cung cấp", "Manufacturer-supplied documentation") : L("Số liệu do hãng công bố", "Figures published by the manufacturer")}
+          {L(", mang tính tham khảo; liên hệ để được xác nhận theo cấu hình công trình.", ", for reference only; contact us to confirm for your project configuration.")}
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-4">
           <Link href="/lien-he" className="nut nut-chinh">
-            Nhận tư vấn
+            {L("Nhận tư vấn", "Get a consultation")}
           </Link>
           <button type="button" onClick={doiSoSanh} aria-pressed={dangSoSanh} className={`nut ${dangSoSanh ? "nut-dac" : "nut-vien-sang"}`}>
-            {dangSoSanh ? "Đã thêm so sánh" : "So sánh"}
+            {dangSoSanh ? L("Đã thêm so sánh", "Added to comparison") : L("So sánh", "Compare")}
           </button>
-          <a href={HOTLINE_TEL} aria-label={`Gọi ${HOTLINE}`} className="nut nut-vien-sang !px-4">
-            Gọi
+          <a href={HOTLINE_TEL} aria-label={L(`Gọi ${HOTLINE}`, `Call ${HOTLINE}`)} className="nut nut-vien-sang !px-4">
+            {L("Gọi", "Call")}
           </a>
         </div>
       </div>
@@ -591,23 +612,23 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
 function CuaSoSoSanh({ ds, dong }: { ds: HeCua[]; dong: () => void }) {
   const dong6: [string, (r: HeCua) => string][] = [
     ["U-value (W/m²K)", (r) => r.u],
-    ["Kín khí", (r) => r.kinKhi],
-    ["Cách âm", (r) => r.cachAm],
-    ["Kín nước", (r) => r.kinNuoc],
-    ["Chịu gió", (r) => r.chiuGio],
-    ["Chống đột nhập", (r) => r.chongTrom],
+    [L("Kín khí", "Air permeability"), (r) => r.kinKhi],
+    [L("Cách âm", "Sound insulation"), (r) => r.cachAm],
+    [L("Kín nước", "Watertightness"), (r) => r.kinNuoc],
+    [L("Chịu gió", "Wind resistance"), (r) => r.chiuGio],
+    [L("Chống đột nhập", "Burglar resistance"), (r) => r.chongTrom],
   ];
   return (
-    <HopThoai dong={dong} tieuDe="So sánh các hệ đã chọn" rong={false}>
+    <HopThoai dong={dong} tieuDe={L("So sánh các hệ đã chọn", "Compare selected systems")} rong={false}>
       <div className="p-6 md:p-9">
-        <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent-text">So sánh</p>
-        <h3 className="mt-2.5 text-[clamp(1.75rem,3vw,2.125rem)] font-light leading-[1.15] tracking-[-0.02em]">Các hệ đã chọn</h3>
+        <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent-text">{L("So sánh", "Compare")}</p>
+        <h3 className="mt-2.5 text-[clamp(1.75rem,3vw,2.125rem)] font-light leading-[1.15] tracking-[-0.02em]">{L("Các hệ đã chọn", "Selected systems")}</h3>
         <div className="mt-5 overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
                 <th scope="col" className="p-3 text-left font-light text-[#697280]">
-                  <span className="sr-only">Thông số</span>
+                  <span className="sr-only">{L("Thông số", "Specification")}</span>
                 </th>
                 {ds.map((r) => (
                   <th key={r.id} scope="col" className="border-b border-[#e3e7ec] p-3 text-left font-bold">
@@ -634,7 +655,7 @@ function CuaSoSoSanh({ ds, dong }: { ds: HeCua[]; dong: () => void }) {
                 ))}
               <tr>
                 <th scope="row" className="border-b border-[#e3e7ec] p-3 text-left font-light text-[#697280]">
-                  Nhãn
+                  {L("Nhãn", "Labels")}
                 </th>
                 {ds.map((r) => (
                   <td key={r.id} className="border-b border-[#e3e7ec] p-3 align-top font-light">
@@ -645,13 +666,18 @@ function CuaSoSoSanh({ ds, dong }: { ds: HeCua[]; dong: () => void }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-[13px] leading-[1.75] text-[#697280]">Mọi số liệu do hãng công bố, điều kiện thử có thể khác nhau giữa các hệ. Liên hệ để được tư vấn theo công trình.</p>
+        <p className="mt-4 text-[13px] leading-[1.75] text-[#697280]">
+          {L(
+            "Mọi số liệu do hãng công bố, điều kiện thử có thể khác nhau giữa các hệ. Liên hệ để được tư vấn theo công trình.",
+            "All figures are published by the manufacturer, and test conditions may differ between systems. Contact us for advice on your project.",
+          )}
+        </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/lien-he" className="nut nut-chinh">
-            Nhận tư vấn
+            {L("Nhận tư vấn", "Get a consultation")}
           </Link>
           <a href={HOTLINE_TEL} className="nut nut-vien">
-            Gọi {HOTLINE}
+            {L("Gọi", "Call")} {HOTLINE}
           </a>
         </div>
       </div>
@@ -751,7 +777,7 @@ export function HeCuaDanhSach() {
     setCmp((c) => {
       if (co) {
         if (c.length >= 3) {
-          setThongBao("Chỉ so sánh tối đa 3 hệ.");
+          setThongBao(L("Chỉ so sánh tối đa 3 hệ.", "You can compare up to 3 systems."));
           return c;
         }
         return c.includes(r.id) ? c : [...c, r.id];
@@ -759,7 +785,7 @@ export function HeCuaDanhSach() {
       return c.filter((x) => x !== r.id);
     });
   }, []);
-  const dsCmp = cmp.map((i) => HE_CUA_DS[i]);
+  const dsCmp = cmp.map((i) => HE_CUA_DS.find((r) => r.id === i)).filter((r): r is (typeof HE_CUA_DS)[number] => !!r);
 
   // Số hệ ở từng lựa chọn, tính theo các bộ lọc còn lại
   const dem = {
@@ -768,13 +794,12 @@ export function HeCuaDanhSach() {
     ketCau: Object.fromEntries(["t", "n"].map((m) => [m, HE_CUA_DS.filter((r) => khop(r, { ...loc, k: [] }) && (r.ketCau === m || r.ketCau === "tn")).length])) as Record<string, number>,
     chucNang: Object.fromEntries(["cn", "an", "de", "sm"].map((m) => [m, HE_CUA_DS.filter((r) => khop(r, { ...loc, f: [] }) && r.tags.includes(m)).length])) as Record<string, number>,
   };
-  const TEN_LOAI: Record<string, string> = { w: "Cửa sổ", d: "Cửa đi", s: "Trượt", l: "Nâng trượt", f: "Xếp gấp", v: "Vách kính" };
   const tomTat = [
-    loc.b ? TEN_HANG[loc.b] : "Tất cả",
-    loc.h.length ? loc.h.map((m) => TEN_LOAI[m]).join(", ") : "Tất cả",
-    loc.k.length + loc.f.length + (loc.q ? 1 : 0) > 0 ? `${loc.k.length + loc.f.length + (loc.q ? 1 : 0)} đã chọn` : "Tất cả",
-    `${ketQua.length} hệ`,
-    `${cmp.length}/3 hệ`,
+    loc.b ? TEN_HANG[loc.b] : L("Tất cả", "All"),
+    loc.h.length ? loc.h.map((m) => TEN_LOAI[m]).join(", ") : L("Tất cả", "All"),
+    loc.k.length + loc.f.length + (loc.q ? 1 : 0) > 0 ? L(`${loc.k.length + loc.f.length + (loc.q ? 1 : 0)} đã chọn`, `${loc.k.length + loc.f.length + (loc.q ? 1 : 0)} selected`) : L("Tất cả", "All"),
+    L(`${ketQua.length} hệ`, `${ketQua.length} systems`),
+    L(`${cmp.length}/3 hệ`, `${cmp.length}/3 systems`),
   ];
 
   /** Điều hướng trong hộp chi tiết: sang hệ trước/sau trong danh sách đang lọc (không giới hạn trang hiện tại). */
@@ -798,7 +823,7 @@ export function HeCuaDanhSach() {
       {/* Khung công cụ: tab hãng, ô tìm kiếm, lọc */}
       <div className="rounded-[18px] border border-[#e3e7ec] bg-white/95 px-4 shadow-[0_10px_34px_rgba(15,17,21,0.06)] md:px-6">
       <div ref={dau} className="flex scroll-mt-24 flex-wrap items-center justify-between gap-5 border-b border-[#eef0f4] py-3.5">
-        <div role="radiogroup" aria-label="Lọc theo hãng" onKeyDown={phimNhomChon} className="inline-flex w-full flex-wrap gap-0.5 rounded-[12px] bg-[#f3f5f8] p-1 md:w-auto">
+        <div role="radiogroup" aria-label={L("Lọc theo hãng", "Filter by series")} onKeyDown={phimNhomChon} className="inline-flex w-full flex-wrap gap-0.5 rounded-[12px] bg-[#f3f5f8] p-1 md:w-auto">
           {TAB_HANG.map((t) => {
             const on = loc.b === t.id;
             return (
@@ -822,15 +847,15 @@ export function HeCuaDanhSach() {
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 6h16M7 12h10M10 18h4" />
             </svg>
-            Chọn hệ
+            {L("Chọn hệ", "Choose a system")}
             {dangLoc && <em className="rounded-full bg-white/90 px-1.5 text-[12px] not-italic text-accent-dam">{soLoc + (loc.b ? 1 : 0)}</em>}
           </button>
           <span role="status" aria-live="polite" className="text-[13px] font-bold tracking-[0.04em] text-[#4b5563]">
-            {ketQua.length} / {HE_CUA_DS.length} hệ
+            {ketQua.length} / {HE_CUA_DS.length} {L("hệ", "systems")}
           </span>
           <div className="relative min-w-0 flex-1 md:flex-none">
             <label htmlFor={`${idLoc}-q`} className="sr-only">
-              Tìm hệ cửa
+              {L("Tìm hệ cửa", "Search door systems")}
             </label>
             <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697280]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="6.5" />
@@ -841,13 +866,13 @@ export function HeCuaDanhSach() {
               type="search"
               value={loc.q}
               onChange={(e) => doi({ q: e.target.value })}
-              placeholder="Tìm hệ: XW70, ND120…"
+              placeholder={L("Tìm hệ: XW70, ND120…", "Search: XW70, ND120…")}
               className="w-full rounded-[12px] border border-[#e3e7ec] bg-white py-3 pl-10 pr-3.5 text-[15px] outline-none focus:border-than-chi md:w-[280px]"
             />
           </div>
           {dangLoc && (
             <button type="button" onClick={() => setLoc(LOC_RONG)} className="min-h-11 text-[13px] text-[#697280] underline underline-offset-4 hover:text-than-chi">
-              × Xóa tất cả
+              {L("× Xóa tất cả", "× Clear all")}
             </button>
           )}
         </div>
@@ -857,7 +882,7 @@ export function HeCuaDanhSach() {
       <div className="hidden flex-wrap items-center gap-2.5 py-4 md:flex" data-loc>
         <span className="mr-1 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">
           <i className="h-px w-4 bg-accent" aria-hidden="true" />
-          Lọc theo
+          {L("Lọc theo", "Filter by")}
         </span>
         {NHOM_LOC.map((g) => {
           const n = loc[g.k].length;
@@ -895,7 +920,7 @@ export function HeCuaDanhSach() {
         })}
         {soLoc > 0 && (
           <button type="button" onClick={() => doi({ k: [], f: [], h: [] })} className="min-h-11 px-2 text-[13px] text-[#697280] underline underline-offset-4 hover:text-than-chi">
-            Xóa lọc
+            {L("Xóa lọc", "Clear filters")}
           </button>
         )}
       </div>
@@ -905,7 +930,7 @@ export function HeCuaDanhSach() {
       <div className="h-3 md:hidden" aria-hidden="true" />
 
       {/* Lưới thẻ */}
-      <h2 className="sr-only">Danh sách hệ cửa</h2>
+      <h2 className="sr-only">{L("Danh sách hệ cửa", "Door system list")}</h2>
       <ul key={`${loc.b}-${loc.k}-${loc.f}-${loc.h}-${loc.q}-${trang}`} className="mt-6 grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7">
         {hien.map((r, i) => {
           const chon = cmp.includes(r.id);
@@ -923,8 +948,8 @@ export function HeCuaDanhSach() {
                   <i />
                 </span>
                 <AnhThe r={r} lopMau="group-hover:scale-[1.04]" />
-                <label className="absolute right-2 top-1.5 z-10 flex h-11 w-11 cursor-pointer items-center justify-center" title="So sánh">
-                  <input type="checkbox" checked={chon} onChange={(e) => chonSoSanh(r, e.target.checked)} aria-label={`So sánh ${TEN_HANG[r.hang]} ${r.ma}`} className="peer sr-only" />
+                <label className="absolute right-2 top-1.5 z-10 flex h-11 w-11 cursor-pointer items-center justify-center" title={L("So sánh", "Compare")}>
+                  <input type="checkbox" checked={chon} onChange={(e) => chonSoSanh(r, e.target.checked)} aria-label={L(`So sánh ${TEN_HANG[r.hang]} ${r.ma}`, `Compare ${TEN_HANG[r.hang]} ${r.ma}`)} className="peer sr-only" />
                   <span className="relative block h-7 w-7 rounded-[8px] border border-[#b6bec9] bg-white peer-checked:border-accent peer-checked:bg-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-than-chi">
                     <span className={`absolute left-[9px] top-[4px] h-3 w-1.5 rotate-45 border-b-2 border-r-2 border-white ${chon ? "" : "hidden"}`} aria-hidden="true" />
                   </span>
@@ -942,7 +967,7 @@ export function HeCuaDanhSach() {
               </div>
               <div className="flex items-end px-4 pb-4 pt-4 md:px-5 md:pb-5">
                 <span className="inline-flex items-center gap-2 text-[13px] font-bold text-than-chi transition-colors group-hover:text-accent">
-                  Xem thông số
+                  {L("Xem thông số", "View specifications")}
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
@@ -953,9 +978,9 @@ export function HeCuaDanhSach() {
         })}
         {hien.length === 0 && (
           <li className="py-16 text-center text-[#697280] sm:col-span-2 lg:col-span-3">
-            <p>Chưa có hệ phù hợp với bộ lọc này.</p>
+            <p>{L("Chưa có hệ phù hợp với bộ lọc này.", "No systems match this filter.")}</p>
             <Link href="/lien-he" className="nut nut-chinh mt-5">
-              Liên hệ để được tư vấn
+              {L("Liên hệ để được tư vấn", "Contact us for advice")}
             </Link>
           </li>
         )}
@@ -963,26 +988,26 @@ export function HeCuaDanhSach() {
 
       {/* Phân trang */}
       {ketQua.length > 0 && (
-        <nav aria-label="Phân trang hệ cửa" className="mt-14 text-center">
+        <nav aria-label={L("Phân trang hệ cửa", "Door system pagination")} className="mt-14 text-center">
           <p className="mb-4 text-[13px] tracking-[0.04em] text-[#697280]">
-            Hiển thị {batDau + 1}–{Math.min(batDau + mot, ketQua.length)} / {ketQua.length} hệ
+            {L("Hiển thị", "Showing")} {batDau + 1}–{Math.min(batDau + mot, ketQua.length)} / {ketQua.length} {L("hệ", "systems")}
           </p>
           {soTrang > 1 && (
             <ul className="inline-flex flex-wrap items-center justify-center gap-2">
               <li>
-                <button type="button" onClick={() => sangTrang(trang - 1)} disabled={trang < 2} aria-label="Trang trước" className="h-11 w-11 rounded-[10px] border border-[#e3e7ec] bg-white text-[15px] hover:border-than-chi disabled:opacity-35 disabled:hover:border-[#e3e7ec]">
+                <button type="button" onClick={() => sangTrang(trang - 1)} disabled={trang < 2} aria-label={L("Trang trước", "Previous page")} className="h-11 w-11 rounded-[10px] border border-[#e3e7ec] bg-white text-[15px] hover:border-than-chi disabled:opacity-35 disabled:hover:border-[#e3e7ec]">
                   ‹
                 </button>
               </li>
               {Array.from({ length: soTrang }, (_, i) => i + 1).map((p) => (
                 <li key={p}>
-                  <button type="button" onClick={() => sangTrang(p)} aria-label={`Trang ${p}`} aria-current={p === trang ? "page" : undefined} className={`h-11 w-11 rounded-[10px] border text-[15px] ${p === trang ? "border-than-chi bg-than-chi text-white" : "border-[#e3e7ec] bg-white hover:border-than-chi"}`}>
+                  <button type="button" onClick={() => sangTrang(p)} aria-label={L(`Trang ${p}`, `Page ${p}`)} aria-current={p === trang ? "page" : undefined} className={`h-11 w-11 rounded-[10px] border text-[15px] ${p === trang ? "border-than-chi bg-than-chi text-white" : "border-[#e3e7ec] bg-white hover:border-than-chi"}`}>
                     {p}
                   </button>
                 </li>
               ))}
               <li>
-                <button type="button" onClick={() => sangTrang(trang + 1)} disabled={trang >= soTrang} aria-label="Trang sau" className="h-11 w-11 rounded-[10px] border border-[#e3e7ec] bg-white text-[15px] hover:border-than-chi disabled:opacity-35 disabled:hover:border-[#e3e7ec]">
+                <button type="button" onClick={() => sangTrang(trang + 1)} disabled={trang >= soTrang} aria-label={L("Trang sau", "Next page")} className="h-11 w-11 rounded-[10px] border border-[#e3e7ec] bg-white text-[15px] hover:border-than-chi disabled:opacity-35 disabled:hover:border-[#e3e7ec]">
                   ›
                 </button>
               </li>
@@ -998,9 +1023,9 @@ export function HeCuaDanhSach() {
       {cmp.length > 0 && (
         <Cong>
         <div className="fixed bottom-[88px] left-1/2 z-40 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-[14px] bg-than-chi py-2 pl-5 pr-2.5 text-sm text-white shadow-[0_14px_36px_rgba(0,0,0,0.3)] md:bottom-[100px]">
-          <span>Đã chọn {cmp.length}/3 hệ</span>
+          <span>{L(`Đã chọn ${cmp.length}/3 hệ`, `${cmp.length}/3 systems selected`)}</span>
           <button type="button" onClick={() => setSoSanh(true)} disabled={cmp.length < 2} className="nut nut-chinh !min-h-0 !px-5 !py-2.5 disabled:opacity-50">
-            So sánh
+            {L("So sánh", "Compare")}
           </button>
           <button
             type="button"
@@ -1010,7 +1035,7 @@ export function HeCuaDanhSach() {
             }}
             className="min-h-11 pr-2 text-[#cfd5de] underline underline-offset-4"
           >
-            Bỏ chọn
+            {L("Bỏ chọn", "Clear selection")}
           </button>
         </div>
         </Cong>
@@ -1027,13 +1052,13 @@ export function HeCuaDanhSach() {
         <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <path d="M4 6h16M7 12h10M10 18h4" />
         </svg>
-        Bộ lọc
+        {L("Bộ lọc", "Filters")}
         {soLoc > 0 && <em className="rounded-full bg-accent px-2 py-0.5 text-[12px] not-italic">{soLoc}</em>}
       </button>
       {tamLoc && (
-        <HopThoai dong={() => setTamLoc(false)} tieuDe="Bộ lọc hệ cửa" rong={false} duoi>
+        <HopThoai dong={() => setTamLoc(false)} tieuDe={L("Bộ lọc hệ cửa", "Door system filters")} rong={false} duoi>
           <div className="px-5 pb-28 pt-5">
-            <p className="text-[18px] font-bold">Bộ lọc</p>
+            <p className="text-[18px] font-bold">{L("Bộ lọc", "Filters")}</p>
             {NHOM_LOC.map((g) => (
               <fieldset key={g.k} className="mt-5">
                 <legend className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">{g.ten}</legend>
@@ -1059,11 +1084,11 @@ export function HeCuaDanhSach() {
           <div className="sticky bottom-0 flex items-center gap-3 border-t border-[#e3e7ec] bg-white px-5 py-3">
             {soLoc > 0 && (
               <button type="button" onClick={() => doi({ k: [], f: [], h: [] })} className="min-h-11 text-[14px] text-[#4b5563] underline underline-offset-4">
-                Xóa lọc
+                {L("Xóa lọc", "Clear filters")}
               </button>
             )}
             <button type="button" onClick={() => setTamLoc(false)} className="nut nut-chinh ml-auto flex-1 md:flex-none">
-              Xem {ketQua.length} hệ
+              {L(`Xem ${ketQua.length} hệ`, `View ${ketQua.length} systems`)}
             </button>
           </div>
         </HopThoai>
@@ -1072,7 +1097,7 @@ export function HeCuaDanhSach() {
 
       <Cong>
         {moChon && (
-          <HopThoai dong={() => setMoChon(false)} tieuDe="Chọn hệ cửa theo 5 bước" rong={false}>
+          <HopThoai dong={() => setMoChon(false)} tieuDe={L("Chọn hệ cửa theo 5 bước", "Choose a door system in 5 steps")} rong={false}>
             <div className="p-5 pb-6 pt-14 md:p-7 md:pt-14">
               <ThanhBuoc buoc={buoc} dat={datBuoc} tomTat={tomTat} />
               {buoc === 1 && (
@@ -1093,7 +1118,7 @@ export function HeCuaDanhSach() {
               {buoc === 4 && (
                 <KhungBuoc buoc={4}>
                   {ketQua.length === 0 ? (
-                    <p className="rounded-[16px] border border-dashed border-[#c3cad4] p-8 text-center text-[#697280]">Chưa có hệ phù hợp. Quay lại để bỏ bớt lựa chọn.</p>
+                    <p className="rounded-[16px] border border-dashed border-[#c3cad4] p-8 text-center text-[#697280]">{L("Chưa có hệ phù hợp. Quay lại để bỏ bớt lựa chọn.", "No matching systems. Go back and remove some choices.")}</p>
                   ) : (
                     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                       {ketQua.slice(0, 6).map((r) => (
@@ -1126,7 +1151,7 @@ export function HeCuaDanhSach() {
                     }}
                     className="nut nut-dac mt-5"
                   >
-                    Xem cả {ketQua.length} hệ trên trang
+                    {L(`Xem cả ${ketQua.length} hệ trên trang`, `See all ${ketQua.length} systems on the page`)}
                   </button>
                 </KhungBuoc>
               )}
@@ -1146,22 +1171,22 @@ export function HeCuaDanhSach() {
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#e3e7ec] pt-5">
                 <button type="button" onClick={() => datBuoc(buoc - 1)} disabled={buoc === 1} className="nut nut-vien-sang disabled:opacity-40">
-                  ← Quay lại
+                  {L("← Quay lại", "← Back")}
                 </button>
                 <div className="flex flex-wrap items-center gap-3">
                   {dangLoc && (
                     <button type="button" onClick={() => setLoc(LOC_RONG)} className="min-h-11 text-[14px] text-[#4b5563] underline underline-offset-4 hover:text-than-chi">
-                      Xóa lựa chọn
+                      {L("Xóa lựa chọn", "Clear choices")}
                     </button>
                   )}
                   {buoc < 5 ? (
                     <button type="button" onClick={() => datBuoc(buoc + 1)} className="nut nut-chinh">
-                      Tiếp theo: {BUOC[buoc].ten}
-                      {buoc === 3 ? ` · ${ketQua.length} hệ` : ""} →
+                      {L("Tiếp theo", "Next")}: {BUOC[buoc].ten}
+                      {buoc === 3 ? ` · ${ketQua.length} ${L("hệ", "systems")}` : ""} →
                     </button>
                   ) : (
                     <button type="button" onClick={() => setMoChon(false)} className="nut nut-dac">
-                      Đóng
+                      {L("Đóng", "Close")}
                     </button>
                   )}
                 </div>

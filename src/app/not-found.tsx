@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { L } from "@/lib/lang";
 
 export default function NotFound() {
   return (
@@ -10,22 +11,24 @@ export default function NotFound() {
       </div>
       <div className="relative mx-auto w-full max-w-[1440px]">
         <p className="nhan-muc text-accent">404</p>
-        <h1 className="tieu-de mt-4 max-w-2xl text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.1]">Cánh cửa này chưa mở.</h1>
-        <p className="mt-5 max-w-xl text-lg text-nga/85">Trang anh chị tìm không tồn tại hoặc đã được chuyển đi.</p>
+        <h1 className="tieu-de mt-4 max-w-2xl text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.1]">{L("Cánh cửa này chưa mở.", "This door is not open yet.")}</h1>
+        <p className="mt-5 max-w-xl text-lg text-nga/85">
+          {L("Trang anh chị tìm không tồn tại hoặc đã được chuyển đi.", "The page you are looking for does not exist or has been moved.")}
+        </p>
         <ul className="mt-10 flex flex-col gap-3 sm:flex-row">
           <li>
             <Link href="/" className="nut nut-chinh">
-              Về trang chủ
+              {L("Về trang chủ", "Back to home")}
             </Link>
           </li>
           <li>
             <Link href="/he-cua" className="nut nut-vien">
-              Xem hệ cửa
+              {L("Xem hệ cửa", "View door systems")}
             </Link>
           </li>
           <li>
             <Link href="/lien-he" className="nut nut-vien">
-              Liên hệ
+              {L("Liên hệ", "Contact")}
             </Link>
           </li>
         </ul>

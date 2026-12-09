@@ -7,7 +7,8 @@
 export type DuAn = {
   slug: string;
   ten: string;
-  loai: "Biệt thự" | "Nhà phố cao cấp" | "Khách sạn & Resort" | "Penthouse" | "Khác";
+  /** Giá trị lấy từ LOAI_CONG_TRINH trong lib/site.ts */
+  loai: string;
   khuVuc: string;
   heCua: string[]; // tên kiểu cửa đã dùng
   anhTongThe: string; // đường dẫn trong /images/du-an/

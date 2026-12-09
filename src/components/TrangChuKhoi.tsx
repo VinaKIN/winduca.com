@@ -6,6 +6,7 @@ import { NhanMinhHoa, Wrap } from "./ui";
 import { asset } from "@/lib/asset";
 import { BAI_VIET } from "@/lib/bai-viet";
 import { HE_CUA_DS } from "@/lib/he-cua-du-lieu";
+import { L } from "@/lib/lang";
 import { LOAI_DU_AN } from "@/lib/site";
 
 /**
@@ -34,13 +35,13 @@ function NhanDo({ children }: { children: string }) {
 /** Dòng quy trình 3 bước vẽ như đường kích thước; nội dung lấy từ quy trình ở trang Năng lực & Xưởng. */
 function QuyTrinhDongHanh() {
   const buoc = [
-    { so: "01", t: "Tư vấn bản vẽ", m: "Nhận bản vẽ kiến trúc và yêu cầu của công trình." },
-    { so: "02", t: "Bóc tách & gia công", m: "Bóc tách, cắt và gia công theo từng bộ cửa." },
-    { so: "03", t: "Lắp đặt & giao", m: "Lắp ráp, kiểm tra và giao đến công trình." },
+    { so: "01", t: L("Tư vấn bản vẽ", "Drawing consultation"), m: L("Nhận bản vẽ kiến trúc và yêu cầu của công trình.", "We receive your architectural drawings and project requirements.") },
+    { so: "02", t: L("Bóc tách & gia công", "Take-off & fabrication"), m: L("Bóc tách, cắt và gia công theo từng bộ cửa.", "Quantity take-off, cutting and fabrication for each door set.") },
+    { so: "03", t: L("Lắp đặt & giao", "Installation & delivery"), m: L("Lắp ráp, kiểm tra và giao đến công trình.", "Assembly, inspection and delivery to site.") },
   ];
   return (
     <div className="mt-8 max-w-xl md:mt-10">
-      <p className="text-[12px] font-medium tracking-[0.02em] text-than-chi/55">Quy trình đồng hành</p>
+      <p className="text-[12px] font-medium tracking-[0.02em] text-than-chi/55">{L("Quy trình đồng hành", "How we work with you")}</p>
       <ol className="relative mt-4 grid gap-6 sm:grid-cols-3 sm:gap-5">
         {/* đường kích thước: vạch đầu mút và đường nối các bước */}
         <i className="pointer-events-none absolute left-0 right-0 top-[7px] hidden h-px bg-than-chi/20 sm:block" aria-hidden="true" />
@@ -71,9 +72,9 @@ function MuiTenDo() {
 /* ---------- Giới thiệu ---------- */
 export function GioiThieuKhoi() {
   const giaTri = [
-    { so: "01", t: "Kỹ thuật chuẩn châu Âu", m: "Lấy cảm hứng từ tiêu chuẩn châu Âu, ưu tiên độ chính xác và độ bền." },
-    { so: "02", t: "Giải pháp đồng bộ", m: "Từ hệ nhôm, kính, phụ kiện đến thi công: một đầu mối đồng bộ." },
-    { so: "03", t: "Chính xác theo bản vẽ", m: "Cửa khổ lớn, đường nét mảnh, hoàn thiện theo bản vẽ kiến trúc sư." },
+    { so: "01", t: L("Kỹ thuật chuẩn châu Âu", "European-standard engineering"), m: L("Lấy cảm hứng từ tiêu chuẩn châu Âu, ưu tiên độ chính xác và độ bền.", "Inspired by European standards, with precision and durability first.") },
+    { so: "02", t: L("Giải pháp đồng bộ", "Integrated solutions"), m: L("Từ hệ nhôm, kính, phụ kiện đến thi công: một đầu mối đồng bộ.", "From aluminum system, glass and hardware to installation: one coordinated point of contact.") },
+    { so: "03", t: L("Chính xác theo bản vẽ", "Built to your drawings"), m: L("Cửa khổ lớn, đường nét mảnh, hoàn thiện theo bản vẽ kiến trúc sư.", "Large-format doors with slim lines, finished to the architect drawings.") },
   ];
   return (
     <section
@@ -86,22 +87,22 @@ export function GioiThieuKhoi() {
             {/* bệ lệch phía sau ảnh: tấm champagne và viền mảnh */}
             <div className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 rounded-[28px] border border-[#b9a27a]/50 bg-[#d9c9ab]/25 md:translate-x-5 md:translate-y-5" aria-hidden="true" />
             <figure className="relative h-[clamp(380px,60svh,520px)] overflow-hidden rounded-[28px] shadow-[0_40px_70px_-36px_rgba(35,31,32,0.55)] md:h-[clamp(420px,68svh,600px)]">
-            <Image src={asset("/images/intro-chi-tiet.jpg")} alt="Cửa trượt kính khổ lớn mở ra khu vườn trong biệt thự hiện đại" fill quality={75} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: "50% 40%" }} />
+            <Image src={asset("/images/intro-chi-tiet.jpg")} alt={L("Cửa trượt kính khổ lớn mở ra khu vườn trong biệt thự hiện đại", "Large-format glass sliding door opening onto the garden of a modern villa")} fill quality={75} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: "50% 40%" }} />
             {/* thẻ kính mờ ở đáy ảnh */}
             <figcaption className="absolute inset-x-3 bottom-3 rounded-[20px] border border-white/15 bg-than-chi/60 p-5 text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl md:inset-x-4 md:bottom-4 md:p-6">
               <p className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em]">
                 <i className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-                Cửa nhôm kiến trúc
+                {L("Cửa nhôm kiến trúc", "Architectural aluminum doors")}
               </p>
-              <p className="mt-3 text-[17px] font-light leading-snug md:text-lg">Cửa khổ lớn, đường nét mảnh, mở ra khu vườn và nâng cấp không gian sống.</p>
+              <p className="mt-3 text-[17px] font-light leading-snug md:text-lg">{L("Cửa khổ lớn, đường nét mảnh, mở ra khu vườn và nâng cấp không gian sống.", "Large-format doors with slim lines that open to the garden and elevate everyday living.")}</p>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/20 pt-4">
                 <p className="text-[14px] text-white/75">
-                  <span className="font-semibold text-white">{HE_CUA_DS.length} hệ cửa</span>
+                  <span className="font-semibold text-white">{HE_CUA_DS.length} {L("hệ cửa", "door systems")}</span>
                   <span className="mx-2 text-white/40">|</span>
-                  Dòng N · Dòng X
+                  {L("Dòng N · Dòng X", "N Series · X Series")}
                 </p>
                 <Link href="/he-cua" className="inline-flex items-center gap-1.5 rounded-full border border-white/40 px-4 py-2 text-[14px] font-medium transition-colors hover:bg-white hover:text-than-chi">
-                  Xem {HE_CUA_DS.length} hệ <MuiTenDo />
+                  {L(`Xem ${HE_CUA_DS.length} hệ`, `View all ${HE_CUA_DS.length} systems`)} <MuiTenDo />
                 </Link>
               </div>
             </figcaption>
@@ -109,13 +110,16 @@ export function GioiThieuKhoi() {
           </div>
 
           <div>
-            <NhanDo>Giới thiệu</NhanDo>
+            <NhanDo>{L("Giới thiệu", "About")}</NhanDo>
             <h2 className="mt-0.5 text-[clamp(1.5rem,2.8vw,2.25rem)] font-light tracking-[-0.01em] leading-[1.05]">
-              Không chỉ là một hệ cửa.
-              <span className="block font-semibold">Đó là giải pháp kiến trúc đồng bộ.</span>
+              {L("Không chỉ là một hệ cửa.", "More than a door system.")}
+              <span className="block font-semibold">{L("Đó là giải pháp kiến trúc đồng bộ.", "It is an integrated architectural solution.")}</span>
             </h2>
             <p className="mt-4 hidden max-w-xl text-base text-than-chi/75 sm:block">
-              GERTIO mang đến giải pháp cửa nhôm kính cao cấp cho biệt thự, penthouse và các công trình cao cấp, từ tư vấn bản vẽ đến thi công hoàn thiện.
+              {L(
+                "GERTIO mang đến giải pháp cửa nhôm kính cao cấp cho biệt thự, penthouse và các công trình cao cấp, từ tư vấn bản vẽ đến thi công hoàn thiện.",
+                "GERTIO delivers premium aluminum-and-glass door solutions for villas, penthouses and other high-end projects, from drawing consultation through finished installation.",
+              )}
             </p>
             <ul className="mt-6 space-y-4">
               {giaTri.map((d) => (
@@ -129,7 +133,7 @@ export function GioiThieuKhoi() {
               ))}
             </ul>
             <Link href="/gioi-thieu" className="nut nut-chinh mt-7">
-              Về chúng tôi <MuiTenDo />
+              {L("Về chúng tôi", "About us")} <MuiTenDo />
             </Link>
           </div>
         </div>
@@ -143,8 +147,8 @@ export function SanPhamKhoi() {
   return (
     <section className="overflow-hidden nen-nga khoi-doc">
       <div className="text-center">
-        <NhanDo>Sản phẩm</NhanDo>
-        <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">Hệ cửa nổi bật</h2>
+        <NhanDo>{L("Sản phẩm", "Products")}</NhanDo>
+        <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">{L("Hệ cửa nổi bật", "Featured door systems")}</h2>
       </div>
       <div className="mt-5">
         <SanPhamBangChuyen />
@@ -156,24 +160,26 @@ export function SanPhamKhoi() {
 /* ---------- Dịch vụ + số liệu ---------- */
 export function DichVuKhoi() {
   const dv = [
-    { so: "01", t: "Tư vấn giải pháp kiến trúc, thiết kế", m: "Đội kỹ thuật cùng kiến trúc sư chọn kiểu cửa phù hợp từng công trình.", anh: "/images/giai-phap/biet-thu-2.webp", pos: "50% 50%" },
-    { so: "02", t: "Cung cấp và lắp đặt", m: "Cung cấp hệ nhôm, phụ kiện và thi công, kiểm soát chất lượng đến khi nghiệm thu.", anh: NHA, pos: "70% 50%" },
-    { so: "03", t: "Dịch vụ hậu mãi", m: "Bảo trì, hiệu chỉnh và hỗ trợ sau bàn giao.", anh: RESORT2, pos: "50% 50%" },
-    { so: "04", t: "Hỗ trợ đối tác", m: "Đào tạo kỹ thuật và bán hàng cho đại lý, nhà thầu.", anh: NHAO, pos: "50% 78%" },
+    { so: "01", t: L("Tư vấn giải pháp kiến trúc, thiết kế", "Architectural and design consultation"), m: L("Đội kỹ thuật cùng kiến trúc sư chọn kiểu cửa phù hợp từng công trình.", "Our technical team works with architects to choose the right door type for each project."), anh: "/images/giai-phap/biet-thu-2.webp", pos: "50% 50%" },
+    { so: "02", t: L("Cung cấp và lắp đặt", "Supply and installation"), m: L("Cung cấp hệ nhôm, phụ kiện và thi công, kiểm soát chất lượng đến khi nghiệm thu.", "We supply the aluminum system and hardware, install it, and control quality through to handover."), anh: NHA, pos: "70% 50%" },
+    { so: "03", t: L("Dịch vụ hậu mãi", "After-sales service"), m: L("Bảo trì, hiệu chỉnh và hỗ trợ sau bàn giao.", "Maintenance, adjustment and support after handover."), anh: RESORT2, pos: "50% 50%" },
+    { so: "04", t: L("Hỗ trợ đối tác", "Partner support"), m: L("Đào tạo kỹ thuật và bán hàng cho đại lý, nhà thầu.", "Technical and sales training for dealers and contractors."), anh: NHAO, pos: "50% 78%" },
   ];
   return (
     <section className="nen-sang khoi-doc">
       <Wrap>
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <NhanDo>Dịch vụ</NhanDo>
-            <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">Danh sách các dịch vụ</h2>
+            <NhanDo>{L("Dịch vụ", "Services")}</NhanDo>
+            <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">{L("Danh sách các dịch vụ", "Our services")}</h2>
             <p className="mt-5 max-w-xl text-base text-than-chi/75">
-              Cửa đi, cửa sổ, vách kính và phụ kiện đồng bộ, đi cùng dịch vụ tư vấn, thi công và hậu mãi. GERTIO là đối tác cho chủ nhà, kiến trúc
-              sư, công ty thiết kế và nhà thầu.
+              {L(
+                "Cửa đi, cửa sổ, vách kính và phụ kiện đồng bộ, đi cùng dịch vụ tư vấn, thi công và hậu mãi. GERTIO là đối tác cho chủ nhà, kiến trúc sư, công ty thiết kế và nhà thầu.",
+                "Doors, windows, glass walls and matching hardware, backed by consultation, installation and after-sales service. GERTIO partners with homeowners, architects, design firms and contractors.",
+              )}
             </p>
             <Link href="/he-cua" className="nut nut-chinh mt-7">
-              Khám phá ngay
+              {L("Khám phá ngay", "Explore now")}
             </Link>
             <QuyTrinhDongHanh />
           </div>
@@ -197,11 +203,11 @@ export function CongTrinhKhoi() {
       <Wrap>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <NhanDo>Công trình</NhanDo>
-            <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">Không gian sống tiêu biểu</h2>
+            <NhanDo>{L("Công trình", "Projects")}</NhanDo>
+            <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">{L("Không gian sống tiêu biểu", "Featured living spaces")}</h2>
           </div>
           <Link href="/cong-trinh" className="nut nut-dac">
-            Xem thêm công trình
+            {L("Xem thêm công trình", "More projects")}
           </Link>
         </div>
         <ul className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-5 md:overflow-visible">
@@ -233,7 +239,7 @@ export function DaiChuChay() {
     <div className="bg-than-chi py-8 text-white md:py-12" aria-hidden="true">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <p className="text-[clamp(2rem,4.2vw,3.5rem)] font-light leading-none tracking-[-0.01em]">
-          Cửa nhôm kiến trúc cao cấp <span className="text-white/40">·</span> GERTIO
+          {L("Cửa nhôm kiến trúc cao cấp", "Premium architectural aluminum doors")} <span className="text-white/40">·</span> GERTIO
         </p>
         <i className="kt-dai mt-5 block" />
       </div>
@@ -243,15 +249,15 @@ export function DaiChuChay() {
 
 export function ViSaoKhoi() {
   const y = [
-    { so: "01", t: "Hệ nhôm cầu cách nhiệt", m: "Khung nhôm cầu cách nhiệt cho không gian êm và bền." },
-    { so: "02", t: "Tiêu chuẩn châu Âu", m: "Hệ nhôm, phụ kiện và quy trình tham chiếu tiêu chuẩn châu Âu." },
-    { so: "03", t: "Đồng bộ đến thi công", m: "Một đầu mối từ hệ nhôm, phụ kiện đến lắp đặt và nghiệm thu." },
+    { so: "01", t: L("Hệ nhôm cầu cách nhiệt", "Thermal-break aluminum"), m: L("Khung nhôm cầu cách nhiệt cho không gian êm và bền.", "Thermal-break aluminum frames for quiet, durable spaces.") },
+    { so: "02", t: L("Tiêu chuẩn châu Âu", "European standards"), m: L("Hệ nhôm, phụ kiện và quy trình tham chiếu tiêu chuẩn châu Âu.", "Aluminum systems, hardware and processes that reference European standards.") },
+    { so: "03", t: L("Đồng bộ đến thi công", "Coordinated through installation"), m: L("Một đầu mối từ hệ nhôm, phụ kiện đến lắp đặt và nghiệm thu.", "One point of contact from aluminum system and hardware through installation and handover.") },
   ];
   return (
     <section className="nen-toi pb-7 pt-9 text-white">
       <Wrap>
-        <NhanDo>Vì sao chọn GERTIO</NhanDo>
-        <h2 className="mt-3 max-w-3xl text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.15]">Sự thật về GERTIO</h2>
+        <NhanDo>{L("Vì sao chọn GERTIO", "Why GERTIO")}</NhanDo>
+        <h2 className="mt-3 max-w-3xl text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.15]">{L("Sự thật về GERTIO", "The facts about GERTIO")}</h2>
         <ul className="mt-5 grid gap-px overflow-hidden rounded-[20px] bg-white/15 md:grid-cols-3 md:rounded-[24px]">
           {y.map((i) => (
             <li key={i.so} className="bg-than-chi p-5 md:p-7">
@@ -263,10 +269,10 @@ export function ViSaoKhoi() {
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/gioi-thieu" className="nut nut-chinh">
-            Tìm hiểu thêm về GERTIO
+            {L("Tìm hiểu thêm về GERTIO", "Learn more about GERTIO")}
           </Link>
           <Link href="/hop-tac" className="nut nut-vien">
-            Trở thành đối tác
+            {L("Trở thành đối tác", "Become a partner")}
           </Link>
         </div>
       </Wrap>
@@ -277,22 +283,22 @@ export function ViSaoKhoi() {
 /* ---------- Hệ sinh thái đối tác ---------- */
 export function DoiTacKhoi() {
   const nhom = [
-    { t: "Dành cho kiến trúc sư", m: "Thư viện kỹ thuật, bản vẽ mặt cắt và tư vấn theo bản vẽ.", href: "/danh-cho-kts" },
-    { t: "Dành cho nhà thầu", m: "Bóc tách khối lượng, phối hợp thi công và hỗ trợ kỹ thuật.", href: "/hop-tac" },
-    { t: "Dành cho đại lý", m: "Chương trình hợp tác phân phối, đào tạo sản phẩm và kỹ thuật.", href: "/hop-tac" },
+    { t: L("Dành cho kiến trúc sư", "For architects"), m: L("Thư viện kỹ thuật, bản vẽ mặt cắt và tư vấn theo bản vẽ.", "Technical library, cross-section drawings and drawing-based advice."), href: "/danh-cho-kts" },
+    { t: L("Dành cho nhà thầu", "For contractors"), m: L("Bóc tách khối lượng, phối hợp thi công và hỗ trợ kỹ thuật.", "Quantity take-off, installation coordination and technical support."), href: "/hop-tac" },
+    { t: L("Dành cho đại lý", "For dealers"), m: L("Chương trình hợp tác phân phối, đào tạo sản phẩm và kỹ thuật.", "Distribution partnership program with product and technical training."), href: "/hop-tac" },
   ];
   return (
     <section className="nen-sang khoi-doc">
       <Wrap>
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
-            <NhanDo>Hệ sinh thái đối tác</NhanDo>
+            <NhanDo>{L("Hệ sinh thái đối tác", "Partner ecosystem")}</NhanDo>
             <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">
-              Kết nối năng lực.
-              <span className="block font-semibold">Kiến tạo giá trị dài hạn.</span>
+              {L("Kết nối năng lực.", "Connecting expertise.")}
+              <span className="block font-semibold">{L("Kiến tạo giá trị dài hạn.", "Building long-term value.")}</span>
             </h2>
             <Link href="/hop-tac" className="nut nut-chinh mt-7">
-              Khám phá chương trình hợp tác
+              {L("Khám phá chương trình hợp tác", "Explore the partner program")}
             </Link>
           </div>
           <ul className="divide-y divide-than-chi/15 border-y border-than-chi/15">
@@ -318,10 +324,10 @@ export function DoiTacKhoi() {
 
 /* ---------- Tin tức ---------- */
 export const BAI_SAP_CO = [
-  { loai: "Kiến thức", t: "Cửa trượt nâng khác gì cửa trượt thường?", anh: VILLA, pos: "50% 72%" },
-  { loai: "Kỹ thuật", t: "Cách đọc chỉ số Uw của cửa cách nhiệt", anh: "/images/architecture/cong-trinh-08.webp", pos: "50% 50%" },
-  { loai: "Hoàn thiện", t: "Anode hóa hay sơn tĩnh điện: chọn thế nào?", anh: "/images/bang-mau-vat-lieu-1.jpg", pos: "50% 50%" },
-  { loai: "Cấu tạo", t: "Thanh cầu cách nhiệt trong khung nhôm hoạt động thế nào?", anh: "/images/mat-cat-khung-cua.jpg", pos: "50% 45%" },
+  { slug: "cua-truot-nang-khac-gi-cua-truot-thuong", loai: L("Kiến thức", "Know-how"), t: L("Cửa trượt nâng khác gì cửa trượt thường?", "How is a lift & slide door different from a standard sliding door?"), anh: VILLA, pos: "50% 72%" },
+  { slug: "cach-doc-chi-so-uw-cua-cach-nhiet", loai: L("Kỹ thuật", "Technical"), t: L("Cách đọc chỉ số Uw của cửa cách nhiệt", "How to read the Uw value of a thermally insulated door"), anh: "/images/architecture/cong-trinh-08.webp", pos: "50% 50%" },
+  { slug: "anode-hoa-hay-son-tinh-dien", loai: L("Hoàn thiện", "Finishes"), t: L("Anode hóa hay sơn tĩnh điện: chọn thế nào?", "Anodized or powder-coated: how to choose"), anh: "/images/bang-mau-vat-lieu-1.jpg", pos: "50% 50%" },
+  { slug: "thanh-cau-cach-nhiet-trong-khung-nhom", loai: L("Cấu tạo", "Construction"), t: L("Thanh cầu cách nhiệt trong khung nhôm hoạt động thế nào?", "How does the thermal break in an aluminum frame work?"), anh: "/images/mat-cat-khung-cua.jpg", pos: "50% 45%" },
 ];
 
 export function TinTucKhoi() {
@@ -330,20 +336,20 @@ export function TinTucKhoi() {
       <Wrap>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <NhanDo>Tin tức</NhanDo>
-            <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">Kiến thức và câu chuyện công trình</h2>
+            <NhanDo>{L("Tin tức", "News")}</NhanDo>
+            <h2 className="mt-0.5 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light tracking-[-0.01em] leading-[1.05]">{L("Kiến thức và câu chuyện công trình", "Know-how and project stories")}</h2>
           </div>
           <Link href="/tin-tuc" className="nut nut-dac">
-            Xem thêm bài viết
+            {L("Xem thêm bài viết", "More articles")}
           </Link>
         </div>
         {/* Bố cục bento 4 thẻ: một thẻ lớn bên trái; bên phải một thẻ ngang phía trên và hai thẻ nhỏ phía dưới; chữ đặt trên ảnh */}
         <ul className="mt-5 grid gap-3 md:grid-cols-2 md:gap-4 lg:h-[472px] lg:grid-cols-[1.25fr_1fr_1fr] lg:grid-rows-2">
           {BAI_SAP_CO.map((b, i) => {
-            const bai = BAI_VIET.find((x) => x.tieuDe === b.t);
+            const bai = BAI_VIET.find((x) => x.slug === b.slug);
             const lon = i === 0;
             return (
-              <li key={b.t} className={lon ? "md:col-span-2 lg:col-span-1 lg:row-span-2" : i === 1 ? "md:col-span-2 lg:col-span-2" : ""}>
+              <li key={b.slug} className={lon ? "md:col-span-2 lg:col-span-1 lg:row-span-2" : i === 1 ? "md:col-span-2 lg:col-span-2" : ""}>
                 <Link
                   href={`/tin-tuc/${bai?.slug ?? ""}`}
                   className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[18px] bg-than-chi p-4 text-white md:rounded-[22px] md:p-6 ${
@@ -378,7 +384,7 @@ export function TinTucKhoi() {
                       </svg>
                     </span>
                   </div>
-                  <span className="sr-only">Đọc bài</span>
+                  <span className="sr-only">{L("Đọc bài", "Read article")}</span>
                 </Link>
               </li>
             );

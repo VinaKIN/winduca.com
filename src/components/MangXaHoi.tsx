@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { MANG_XA_HOI } from "@/lib/site";
+import { L } from "@/lib/lang";
 
 const ICON: Record<string, ReactNode> = {
   facebook: (
@@ -23,7 +24,7 @@ const ICON: Record<string, ReactNode> = {
 /** Hàng icon mạng xã hội. Mạng chưa có đường dẫn hiển thị mờ (chưa bấm được) cho tới khi anh Huy cung cấp link. */
 export function MangXaHoi({ lop = "", kieu = "vien" }: { lop?: string; kieu?: "vien" | "dac" }) {
   return (
-    <ul className={`flex items-center ${kieu === "dac" ? "gap-5" : "gap-3"} ${lop}`} aria-label="Mạng xã hội">
+    <ul className={`flex items-center ${kieu === "dac" ? "gap-5" : "gap-3"} ${lop}`} aria-label={L("Mạng xã hội", "Social media")}>
       {MANG_XA_HOI.map((m) => {
         const bieuTuong = (
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -38,7 +39,7 @@ export function MangXaHoi({ lop = "", kieu = "vien" }: { lop?: string; kieu?: "v
                 {bieuTuong}
               </a>
             ) : (
-              <span title={`${m.ten}: đang cập nhật liên kết`} aria-label={`${m.ten} (đang cập nhật liên kết)`} role="img" className={`${chung} cursor-not-allowed ${kieu === "dac" ? "!border-white/15 text-white/70" : "text-white/70"}`}>
+              <span title={L(`${m.ten}: đang cập nhật liên kết`, `${m.ten}: link coming soon`)} aria-label={L(`${m.ten} (đang cập nhật liên kết)`, `${m.ten} (link coming soon)`)} role="img" className={`${chung} cursor-not-allowed ${kieu === "dac" ? "!border-white/15 text-white/70" : "text-white/70"}`}>
                 {bieuTuong}
               </span>
             )}

@@ -4,23 +4,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { asset } from "@/lib/asset";
+import { L } from "@/lib/lang";
 import { CONG_TRINH_MINH_HOA, KIEU_CUA, LOAI_DU_AN } from "@/lib/site";
+
+const TAT_CA = L("Tất cả", "All");
+const CAC_VUNG = [L("Miền Bắc", "Northern Vietnam"), L("Miền Trung", "Central Vietnam"), L("Miền Nam", "Southern Vietnam")];
 
 /**
  * Cảm hứng kiến trúc: bộ lọc gọn một hàng, gallery lệch (ảnh đầu to), hover hiện chi tiết.
  * Đây là ảnh cảm hứng, KHÔNG phải công trình do GERTIO thực hiện.
  */
 export function CongTrinhLuoi() {
-  const [loai, setLoai] = useState("Tất cả");
-  const [kieu, setKieu] = useState("Tất cả");
-  const [khuVuc, setKhuVuc] = useState("Tất cả");
+  const [loai, setLoai] = useState(TAT_CA);
+  const [kieu, setKieu] = useState(TAT_CA);
+  const [khuVuc, setKhuVuc] = useState(TAT_CA);
   const [soHien, setSoHien] = useState(5);
 
   const ds = CONG_TRINH_MINH_HOA.filter(
     (c) =>
-      (loai === "Tất cả" || c.loai === loai) &&
-      (kieu === "Tất cả" || c.kieuCua === kieu) &&
-      (khuVuc === "Tất cả" || c.khuVuc === khuVuc),
+      (loai === TAT_CA || c.loai === loai) &&
+      (kieu === TAT_CA || c.kieuCua === kieu) &&
+      (khuVuc === TAT_CA || c.khuVuc === khuVuc),
   );
 
   const chip = (b: boolean) =>
@@ -31,30 +35,30 @@ export function CongTrinhLuoi() {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Loại hình">
-          {["Tất cả", ...LOAI_DU_AN].map((t) => (
+        <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label={L("Loại hình", "Type")}>
+          {[TAT_CA, ...LOAI_DU_AN].map((t) => (
             <button key={t} type="button" aria-pressed={loai === t} onClick={() => { setLoai(t); dat(); }} className={chip(loai === t)}>
               {t}
             </button>
           ))}
         </div>
         <div className="flex gap-3">
-          <label className="sr-only" htmlFor="loc-kieu">Kiểu cửa</label>
+          <label className="sr-only" htmlFor="loc-kieu">{L("Kiểu cửa", "Door type")}</label>
           <select id="loc-kieu" value={kieu} onChange={(e) => { setKieu(e.target.value); dat(); }} className={chon}>
-            <option>Tất cả</option>
+            <option>{TAT_CA}</option>
             {KIEU_CUA.map((k) => (
               <option key={k.slug}>{k.ten}</option>
             ))}
           </select>
-          <label className="sr-only" htmlFor="loc-vung">Khu vực</label>
+          <label className="sr-only" htmlFor="loc-vung">{L("Khu vực", "Region")}</label>
           <select id="loc-vung" value={khuVuc} onChange={(e) => { setKhuVuc(e.target.value); dat(); }} className={chon}>
-            <option>Tất cả</option>
-            {["Miền Bắc", "Miền Trung", "Miền Nam"].map((v) => (
+            <option>{TAT_CA}</option>
+            {CAC_VUNG.map((v) => (
               <option key={v}>{v}</option>
             ))}
           </select>
         </div>
-        <p role="status" aria-live="polite" className="text-xs text-than-chi/65">{ds.length} không gian</p>
+        <p role="status" aria-live="polite" className="text-xs text-than-chi/65">{ds.length} {L("không gian", ds.length === 1 ? "space" : "spaces")}</p>
       </div>
 
       <ul className="mt-4 grid auto-rows-[clamp(110px,17svh,165px)] grid-cols-2 gap-3 md:grid-cols-4">
@@ -85,9 +89,9 @@ export function CongTrinhLuoi() {
         })}
         {ds.length === 0 && (
           <li className="col-span-full flex items-center text-than-chi/70">
-            Chưa có mục phù hợp. Anh chị có thể&nbsp;
+            {L("Chưa có mục phù hợp. Anh chị có thể\u00a0", "No matching items yet. You can\u00a0")}
             <Link href="/lien-he" className="underline">
-              nhờ chuyên gia tư vấn
+              {L("nhờ chuyên gia tư vấn", "ask a specialist for advice")}
             </Link>
             .
           </li>
@@ -97,7 +101,7 @@ export function CongTrinhLuoi() {
       {ds.length > soHien && (
         <div className="mt-6 text-center">
           <button type="button" onClick={() => setSoHien((n) => n + 8)} className="nut nut-vien-sang">
-            Xem thêm công trình
+            {L("Xem thêm công trình", "See more projects")}
           </button>
         </div>
       )}

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { asset } from "@/lib/asset";
 import { Hien, NenParallax } from "./HieuUng";
 import { KhungAnh } from "./KhungAnh";
+import { L } from "@/lib/lang";
 
 export function Wrap({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-[1440px] px-5 md:px-10 ${className}`}>{children}</div>;
@@ -140,7 +141,7 @@ export function NhanMinhHoa(_props: { className?: string }) {
 
 /** Nhãn trạng thái chờ xác nhận */
 export function ChoXacNhan({
-  children = "Đang chờ xác nhận",
+  children = L("Đang chờ xác nhận", "Pending confirmation"),
   tone = "sang",
 }: {
   children?: ReactNode;

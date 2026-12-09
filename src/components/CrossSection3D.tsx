@@ -4,6 +4,7 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
+import { L } from "@/lib/lang";
 
 /**
  * Mặt cắt nhôm 3D tách lớp — dữ liệu MINH HỌA, không phải bản vẽ kỹ thuật.
@@ -15,27 +16,27 @@ export type LopId = "nhom" | "cau" | "gioang" | "kinh";
 export const LOP: { id: LopId; ten: string; mau: string; moTa: string }[] = [
   {
     id: "nhom",
-    ten: "Khung nhôm anode",
+    ten: L("Khung nhôm anode", "Anodized aluminum frame"),
     mau: "#bfa678",
-    moTa: "Lớp ngoài cùng của bộ cửa. Bề mặt anode hóa giữ vẻ đẹp của nhôm trong thời gian dài.",
+    moTa: L("Lớp ngoài cùng của bộ cửa. Bề mặt anode hóa giữ vẻ đẹp của nhôm trong thời gian dài.", "The outermost layer of the door. The anodized surface keeps the aluminum looking good for years."),
   },
   {
     id: "cau",
-    ten: "Thanh cầu cách nhiệt",
+    ten: L("Thanh cầu cách nhiệt", "Thermal break"),
     mau: "#f4f1ea",
-    moTa: "Thanh polyamide nối hai nửa khung nhôm, ngăn nhiệt truyền thẳng từ ngoài vào trong.",
+    moTa: L("Thanh polyamide nối hai nửa khung nhôm, ngăn nhiệt truyền thẳng từ ngoài vào trong.", "A polyamide bar joins the two aluminum halves and stops heat passing straight from outside to inside."),
   },
   {
     id: "gioang",
-    ten: "Gioăng EPDM",
+    ten: L("Gioăng EPDM", "EPDM gasket"),
     mau: "#4a4a4e",
-    moTa: "Dải gioăng cao su ôm sát kính và khung, giúp bộ cửa kín khít hơn.",
+    moTa: L("Dải gioăng cao su ôm sát kính và khung, giúp bộ cửa kín khít hơn.", "A rubber gasket hugs the glass and frame so the door seals tighter."),
   },
   {
     id: "kinh",
-    ten: "Kính hộp",
+    ten: L("Kính hộp", "Insulated glass"),
     mau: "#dde3df",
-    moTa: "Hai lớp kính ngăn cách bởi khoảng đệm khí, giúp căn phòng yên tĩnh và êm dịu hơn.",
+    moTa: L("Hai lớp kính ngăn cách bởi khoảng đệm khí, giúp căn phòng yên tĩnh và êm dịu hơn.", "Two panes separated by an air gap help keep the room quiet and calm."),
   },
 ];
 
@@ -157,7 +158,7 @@ export default function CrossSection3D({
       camera={{ position: [3, 2, 19], fov: 36 }}
       dpr={[1, 1.75]}
       gl={{ antialias: true }}
-      aria-label="Mặt cắt nhôm 3D minh họa, kéo để xoay"
+      aria-label={L("Mặt cắt nhôm 3D minh họa, kéo để xoay", "Illustrative 3D aluminum cross-section, drag to rotate")}
     >
       <ambientLight intensity={0.9} />
       <directionalLight position={[6, 8, 8]} intensity={2.2} color="#fff1dc" />

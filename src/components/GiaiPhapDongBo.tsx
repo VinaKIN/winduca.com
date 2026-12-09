@@ -3,17 +3,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Wrap } from "./ui";
+import { L } from "@/lib/lang";
 
 /**
  * Giải pháp đồng bộ (đề xuất 10/11/2026): năm thành phần của một bộ cửa, chọn từng thành phần để xem mô tả ngắn.
  * Sơ đồ là hình tách lớp phẳng (không phải mô hình thật của sản phẩm); mô tả chỉ nêu vai trò chung, không số liệu.
  */
 const TP = [
-  { t: "Hệ profile nhôm", m: "Khung nhôm định hình cho cửa đi, cửa sổ và vách kính, tối ưu cho khẩu độ lớn và đường nét mảnh." },
-  { t: "Hệ kính", m: "Kính được chọn theo công năng và vị trí lắp đặt của từng không gian." },
-  { t: "Phụ kiện đồng bộ", m: "Bản lề, tay nắm, khóa và cơ cấu vận hành được chọn đồng bộ với hệ nhôm." },
-  { t: "Gioăng và vật liệu kết nối", m: "Gioăng và vật liệu kết nối giúp các thành phần liên kết khít và gọn." },
-  { t: "Giải pháp lắp đặt", m: "Đội kỹ thuật bóc tách theo bản vẽ và lắp đặt tại công trình, đến khi nghiệm thu." },
+  { t: L("Hệ profile nhôm", "Aluminum profile system"), m: L("Khung nhôm định hình cho cửa đi, cửa sổ và vách kính, tối ưu cho khẩu độ lớn và đường nét mảnh.", "Extruded aluminum frames for doors, windows and glass walls, optimized for large spans and slim lines.") },
+  { t: L("Hệ kính", "Glazing system"), m: L("Kính được chọn theo công năng và vị trí lắp đặt của từng không gian.", "Glass is chosen for the function and location of each space.") },
+  { t: L("Phụ kiện đồng bộ", "Matched hardware"), m: L("Bản lề, tay nắm, khóa và cơ cấu vận hành được chọn đồng bộ với hệ nhôm.", "Hinges, handles, locks and operating mechanisms are selected to match the aluminum system.") },
+  { t: L("Gioăng và vật liệu kết nối", "Gaskets and connecting materials"), m: L("Gioăng và vật liệu kết nối giúp các thành phần liên kết khít và gọn.", "Gaskets and connecting materials join the components tightly and neatly.") },
+  { t: L("Giải pháp lắp đặt", "Installation solution"), m: L("Đội kỹ thuật bóc tách theo bản vẽ và lắp đặt tại công trình, đến khi nghiệm thu.", "Our technical team prepares the take-off from drawings and installs on site through to handover.") },
 ];
 
 /**
@@ -51,9 +52,9 @@ const CANH = [
       <path d="M314 96q10 8 0 16t0 16" {...NET} />
       <path d="M187 86L226 40H300" {...DO} strokeWidth="1" />
       <Diem x={187} y={86} />
-      <Nhan x={232} y={34} t="THANH CẦU" d />
-      <Nhan x={60} y={54} t="KHOANG NHÔM" />
-      <Nhan x={300} y={206} t="RÃNH KÍNH" />
+      <Nhan x={232} y={34} t={L("THANH CẦU", "THERMAL BREAK")} d />
+      <Nhan x={60} y={54} t={L("KHOANG NHÔM", "ALUMINUM CHAMBER")} />
+      <Nhan x={300} y={206} t={L("RÃNH KÍNH", "GLAZING CHANNEL")} />
     </g>
   ),
   // 2 · Hệ kính: hai lớp kính ngăn bằng thanh giữ
@@ -66,9 +67,9 @@ const CANH = [
       <path d="M152 44l14-14M152 58l28-28M152 72l42-42M152 86l56-56M152 100l70-70" {...NET} strokeOpacity="0.35" strokeWidth="1" />
       <path d="M160 115H240M160 108v14M240 108v14" {...DO} />
       <path d="M160 115l8-4v8zM240 115l-8-4v8z" fill="#e31937" stroke="none" />
-      <Nhan x={162} y={142} t="KHOẢNG TRỐNG" d small />
-      <Nhan x={60} y={112} t="KÍNH NGOÀI" />
-      <Nhan x={272} y={112} t="KÍNH TRONG" />
+      <Nhan x={162} y={142} t={L("KHOẢNG TRỐNG", "GAP")} d small />
+      <Nhan x={60} y={112} t={L("KÍNH NGOÀI", "OUTER GLASS")} />
+      <Nhan x={272} y={112} t={L("KÍNH TRONG", "INNER GLASS")} />
     </g>
   ),
   // 3 · Phụ kiện đồng bộ: tay nắm và bản lề
@@ -83,9 +84,9 @@ const CANH = [
       <path d="M326 98v8M326 124v8" {...NET} />
       <path d="M320 70h-10M320 160h-10" {...NET} strokeDasharray="3 3" />
       <Diem x={220} y={115} />
-      <Nhan x={190} y={96} t="TAY NẮM" d />
-      <Nhan x={296} y={206} t="BẢN LỀ" />
-      <Nhan x={86} y={166} t="ĐẾ TAY NẮM" />
+      <Nhan x={190} y={96} t={L("TAY NẮM", "HANDLE")} d />
+      <Nhan x={296} y={206} t={L("BẢN LỀ", "HINGE")} />
+      <Nhan x={86} y={166} t={L("ĐẾ TAY NẮM", "HANDLE BASE")} />
     </g>
   ),
   // 4 · Gioăng và vật liệu kết nối: gioăng ôm kính, góc liên kết
@@ -100,8 +101,8 @@ const CANH = [
       <circle cx="108" cy="156" r="3" {...NET} />
       <path d="M232 70l16 0M232 150l16 0" {...NET} />
       <Diem x={214} y={92} />
-      <Nhan x={270} y={96} t="GIOĂNG" d />
-      <Nhan x={70} y={196} t="GÓC LIÊN KẾT" />
+      <Nhan x={270} y={96} t={L("GIOĂNG", "GASKET")} d />
+      <Nhan x={70} y={196} t={L("GÓC LIÊN KẾT", "CORNER JOINT")} />
     </g>
   ),
   // 5 · Giải pháp lắp đặt: khung cố định vào tường bằng neo
@@ -115,9 +116,9 @@ const CANH = [
       <circle cx="110" cy="82" r="3.5" fill="#e31937" stroke="none" />
       <circle cx="110" cy="136" r="3.5" fill="#e31937" stroke="none" />
       <path d="M150 206H204M150 198v16M204 198v16" {...NET} />
-      <Nhan x={64} y={26} t="TƯỜNG" />
-      <Nhan x={218} y={112} t="KHUNG CỬA" />
-      <Nhan x={216} y={150} t="NEO CỐ ĐỊNH" d />
+      <Nhan x={64} y={26} t={L("TƯỜNG", "WALL")} />
+      <Nhan x={218} y={112} t={L("KHUNG CỬA", "DOOR FRAME")} />
+      <Nhan x={216} y={150} t={L("NEO CỐ ĐỊNH", "FIXING ANCHOR")} d />
     </g>
   ),
 ];
@@ -129,10 +130,10 @@ export function GiaiPhapDongBo() {
       <Wrap>
         <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.25fr] lg:gap-12">
           <div className="min-w-0">
-            <p className="nhan-muc text-accent">Giải pháp đồng bộ</p>
+            <p className="nhan-muc text-accent">{L("Giải pháp đồng bộ", "Integrated solution")}</p>
             <h2 className="mt-3 text-[clamp(1.4rem,2.6vw,2.25rem)] font-semibold leading-[1.15]">
-              Một giải pháp.
-              <span className="block font-light">Đồng bộ từng thành phần.</span>
+              {L("Một giải pháp.", "One solution.")}
+              <span className="block font-light">{L("Đồng bộ từng thành phần.", "Every component in sync.")}</span>
             </h2>
             <ol className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:mt-6 md:block md:divide-y md:divide-white/15 md:overflow-visible md:border-y md:border-white/15 md:pb-0 [&::-webkit-scrollbar]:hidden">
               {TP.map((x, k) => (
@@ -151,12 +152,12 @@ export function GiaiPhapDongBo() {
               ))}
             </ol>
             <Link href="/nang-luc-xuong" className="nut nut-chinh mt-5 md:mt-7">
-              Xem năng lực và xưởng
+              {L("Xem năng lực và xưởng", "See our capabilities and workshop")}
             </Link>
           </div>
 
           <div className="rounded-[20px] border border-white/15 bg-white/[0.03] p-4 md:p-5">
-            <svg viewBox="30 14 340 208" className="h-[clamp(230px,44svh,400px)] w-full" role="img" aria-label={`Hình 2D minh họa: ${TP[i].t}`}>
+            <svg viewBox="30 14 340 208" className="h-[clamp(230px,44svh,400px)] w-full" role="img" aria-label={L(`Hình 2D minh họa: ${TP[i].t}`, `2D illustration: ${TP[i].t}`)}>
               <g key={i} className="canh-2d">
                 {CANH[i]()}
               </g>

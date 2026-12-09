@@ -2,16 +2,17 @@
 
 import { useState } from "react";
 import { LeadForm } from "./LeadForm";
+import { L } from "@/lib/lang";
 
 export function HomeFormTabs({ kieuCuaMacDinh }: { kieuCuaMacDinh?: string }) {
   const [tab, setTab] = useState<"sample-box" | "showroom">("sample-box");
   return (
     <div>
-      <div role="tablist" aria-label="Chọn hình thức" className="mb-8 flex gap-0 border-b border-than-chi/20">
+      <div role="tablist" aria-label={L("Chọn hình thức", "Choose an option")} className="mb-8 flex gap-0 border-b border-than-chi/20">
         {(
           [
-            ["sample-box", "Nhận hộp mẫu"],
-            ["showroom", "Tư vấn trực tiếp"],
+            ["sample-box", L("Nhận hộp mẫu", "Get a sample box")],
+            ["showroom", L("Tư vấn trực tiếp", "In-person consultation")],
           ] as const
         ).map(([id, ten]) => (
           <button

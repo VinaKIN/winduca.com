@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { L } from "@/lib/lang";
 
 const MON = [
-  { ten: "Góc nhôm các màu", mota: "Các góc nhôm anode hóa và sơn tĩnh điện nhiều màu để anh chị chạm và so với không gian nhà mình.", x: 36, y: 150 },
-  { ten: "Lát cắt thanh nhôm cầu cách nhiệt", mota: "Mẫu lát cắt thu nhỏ, nhìn rõ hai nửa khung nhôm và thanh cầu cách nhiệt ở giữa.", x: 130, y: 150 },
-  { ten: "Mẫu kính", mota: "Mảnh kính mẫu để cảm nhận độ trong và độ dày của kính hộp.", x: 224, y: 150 },
-  { ten: "Đoạn gioăng và tay nắm", mota: "Đoạn gioăng EPDM và mẫu tay nắm — chạm thử độ êm và cảm giác cầm nắm.", x: 318, y: 150 },
+  { ten: L("Góc nhôm các màu", "Aluminum corners in several colors"), mota: L("Các góc nhôm anode hóa và sơn tĩnh điện nhiều màu để anh chị chạm và so với không gian nhà mình.", "Anodized and powder-coated aluminum corners in several colors, so you can touch them and compare against your own space."), x: 36, y: 150 },
+  { ten: L("Lát cắt thanh nhôm cầu cách nhiệt", "Thermal-break aluminum profile slice"), mota: L("Mẫu lát cắt thu nhỏ, nhìn rõ hai nửa khung nhôm và thanh cầu cách nhiệt ở giữa.", "A small cross-section sample showing the two aluminum halves with the thermal break between them."), x: 130, y: 150 },
+  { ten: L("Mẫu kính", "Glass sample"), mota: L("Mảnh kính mẫu để cảm nhận độ trong và độ dày của kính hộp.", "A glass sample to judge the clarity and thickness of insulated glass."), x: 224, y: 150 },
+  { ten: L("Đoạn gioăng và tay nắm", "Gasket and handle sample"), mota: L("Đoạn gioăng EPDM và mẫu tay nắm — chạm thử độ êm và cảm giác cầm nắm.", "A length of EPDM gasket and a handle sample: feel the softness and the grip."), x: 318, y: 150 },
 ];
 
 /** Hộp mẫu minh họa (SVG phẳng): nắp mở, bấm từng món để xem mô tả. */
@@ -15,7 +16,7 @@ export function HopMau() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
       <div className="relative border border-inox/25 bg-[#232325] p-4">
-        <svg viewBox="0 0 440 280" className="h-[clamp(200px,34svh,300px)] w-full" role="img" aria-label="Hộp mẫu góc nhôm mở nắp, minh họa">
+        <svg viewBox="0 0 440 280" className="h-[clamp(200px,34svh,300px)] w-full" role="img" aria-label={L("Hộp mẫu góc nhôm mở nắp, minh họa", "Illustration of an open aluminum corner sample box")}>
           {/* nắp hộp mở */}
           <polygon points="30,40 410,40 392,96 48,96" fill="#2b2b2d" stroke="#c8c9c6" strokeOpacity="0.45" />
           <rect x="196" y="58" width="48" height="22" fill="none" stroke="#bfa678" strokeWidth="1" />

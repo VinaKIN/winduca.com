@@ -6,13 +6,14 @@ import { LeadForm } from "./LeadForm";
 import { HomeFormTabs } from "./HomeFormTabs";
 import { Section, Wrap, NhanMinhHoa } from "./ui";
 import { asset } from "@/lib/asset";
+import { L } from "@/lib/lang";
 import { CONG_TRINH_MINH_HOA, FAQ_CHUNG, KIEU_CUA } from "@/lib/site";
 
 export function TuyenNgonVaBaThe() {
   const the = [
-    { id: "khoi-kts", nhan: "Kiến trúc sư & nhà thiết kế", mota: "Tài liệu kỹ thuật, mặt cắt và tư vấn theo bản vẽ.", cta: "Xem tài liệu" },
-    { id: "khoi-chu-nha", nhan: "Chủ nhà", mota: "Chạm vào chất liệu trước khi quyết định.", cta: "Xem trải nghiệm" },
-    { id: "khoi-nha-thau", nhan: "Nhà thầu", mota: "Gửi bản vẽ, nhận bóc tách từ đội kỹ thuật.", cta: "Gửi bản vẽ" },
+    { id: "khoi-kts", nhan: L("Kiến trúc sư & nhà thiết kế", "Architects & designers"), mota: L("Tài liệu kỹ thuật, mặt cắt và tư vấn theo bản vẽ.", "Technical documents, cross-sections and drawing-based advice."), cta: L("Xem tài liệu", "View documents") },
+    { id: "khoi-chu-nha", nhan: L("Chủ nhà", "Homeowners"), mota: L("Chạm vào chất liệu trước khi quyết định.", "Touch the materials before you decide."), cta: L("Xem trải nghiệm", "See the experience") },
+    { id: "khoi-nha-thau", nhan: L("Nhà thầu", "Contractors"), mota: L("Gửi bản vẽ, nhận bóc tách từ đội kỹ thuật.", "Send drawings, get a quantity take-off from our technical team."), cta: L("Gửi bản vẽ", "Send drawings") },
   ];
   return (
     <section id="tuyen-ngon" className="relative overflow-hidden bg-white text-than-chi nen-luoi">
@@ -25,11 +26,11 @@ export function TuyenNgonVaBaThe() {
       <Wrap className="relative py-24 md:py-40">
         <div className="grid gap-5 md:grid-cols-[14rem_1fr] md:gap-12">
           <div>
-            <p className="nhan-muc text-than-chi/65">Dành cho ai</p>
+            <p className="nhan-muc text-than-chi/65">{L("Dành cho ai", "Who it is for")}</p>
             <div className="mt-4 h-px w-14 bg-accent" />
           </div>
           <p className="tieu-de max-w-4xl text-[clamp(1.9rem,4.6vw,4rem)] [text-wrap:balance]">
-            Chúng tôi chọn sự bền bỉ thay vì phô trương.
+            {L("Chúng tôi chọn sự bền bỉ thay vì phô trương.", "We choose durability over show.")}
           </p>
         </div>
 
@@ -63,17 +64,17 @@ export function TuyenNgonVaBaThe() {
 
 export function KhoiKTS() {
   const tep = [
-    { ten: "Mặt cắt DWG — Cửa trượt nâng", loai: "DWG · PDF" },
-    { ten: "Mô hình BIM (Revit, IFC)", loai: "RFA · IFC" },
-    { ten: "Catalog kỹ thuật", loai: "PDF" },
+    { ten: L("Mặt cắt DWG — Cửa trượt nâng", "DWG cross-section: Lift & slide door"), loai: "DWG · PDF" },
+    { ten: L("Mô hình BIM (Revit, IFC)", "BIM models (Revit, IFC)"), loai: "RFA · IFC" },
+    { ten: L("Catalog kỹ thuật", "Technical catalog"), loai: "PDF" },
   ];
   return (
     <Section
       id="khoi-kts"
       tone="nga"
-      nhan="03 / 09 · Kiến trúc sư & nhà thiết kế"
-      tieuDe="Tài liệu kỹ thuật, sẵn sàng cho bản vẽ của bạn."
-      moTa="Thư viện mặt cắt, mô hình BIM và hồ sơ kỹ thuật cho từng kiểu cửa. Đang được hoàn thiện cùng đội kỹ thuật."
+      nhan={L("03 / 09 · Kiến trúc sư & nhà thiết kế", "03 / 09 · Architects & designers")}
+      tieuDe={L("Tài liệu kỹ thuật, sẵn sàng cho bản vẽ của bạn.", "Technical documents, ready for your drawings.")}
+      moTa={L("Thư viện mặt cắt, mô hình BIM và hồ sơ kỹ thuật cho từng kiểu cửa. Đang được hoàn thiện cùng đội kỹ thuật.", "A library of cross-sections, BIM models and technical files for each door type. Being completed with our technical team.")}
     >
       <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <MatCat2D className="aspect-[4/3]" />
@@ -85,16 +86,16 @@ export function KhoiKTS() {
                   <span className="block text-sm font-semibold">{t.ten}</span>
                   <span className="mt-1 block text-xs text-than-chi/65">{t.loai}</span>
                 </span>
-                <span className="rounded-sm border border-than-chi/30 px-2 py-1 text-xs">Sắp có</span>
+                <span className="rounded-sm border border-than-chi/30 px-2 py-1 text-xs">{L("Sắp có", "Coming soon")}</span>
               </li>
             ))}
           </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/danh-cho-kts#thu-vien" className="nut nut-dac">
-              Tải thư viện kỹ thuật
+              {L("Tải thư viện kỹ thuật", "Download the technical library")}
             </Link>
             <Link href="/danh-cho-kts#tu-van" className="nut nut-vien-sang">
-              Gửi bản vẽ để tư vấn
+              {L("Gửi bản vẽ để tư vấn", "Send drawings for advice")}
             </Link>
           </div>
         </div>
@@ -105,17 +106,17 @@ export function KhoiKTS() {
 
 export function KhoiChuNha() {
   const noiDau = [
-    { t: "Một căn phòng yên tĩnh hơn", m: "Mặt kính rộng mà vẫn giữ được sự êm dịu khi tiếng ồn bên ngoài bớt đi." },
-    { t: "Mát mẻ, dễ chịu quanh năm", m: "Thanh cầu cách nhiệt giúp khung cửa không trở thành đường dẫn nhiệt thẳng vào nhà." },
-    { t: "Kín khít trước mưa gió", m: "Gioăng ôm sát khung và kính giúp bộ cửa đóng kín khít hơn, nhất là ở vùng thời tiết khắc nghiệt." },
+    { t: L("Một căn phòng yên tĩnh hơn", "A quieter room"), m: L("Mặt kính rộng mà vẫn giữ được sự êm dịu khi tiếng ồn bên ngoài bớt đi.", "Wide glass that stays calm as outside noise fades.") },
+    { t: L("Mát mẻ, dễ chịu quanh năm", "Cool and comfortable all year"), m: L("Thanh cầu cách nhiệt giúp khung cửa không trở thành đường dẫn nhiệt thẳng vào nhà.", "The thermal break keeps the frame from becoming a direct path for heat into the home.") },
+    { t: L("Kín khít trước mưa gió", "Sealed against wind and rain"), m: L("Gioăng ôm sát khung và kính giúp bộ cửa đóng kín khít hơn, nhất là ở vùng thời tiết khắc nghiệt.", "Gaskets that hug the frame and glass help the door close tighter, especially in harsh weather.") },
   ];
   return (
     <Section
       id="khoi-chu-nha"
       tone="nga"
-      nhan="05 / 09 · Chủ nhà"
-      tieuDe="Chạm vào chất liệu, trước khi quyết định."
-      moTa="Nhận hộp mẫu góc nhôm tại nhà, hoặc đặt lịch trải nghiệm tại showroom GERTIO."
+      nhan={L("05 / 09 · Chủ nhà", "05 / 09 · Homeowners")}
+      tieuDe={L("Chạm vào chất liệu, trước khi quyết định.", "Touch the materials before you decide.")}
+      moTa={L("Nhận hộp mẫu góc nhôm tại nhà, hoặc đặt lịch trải nghiệm tại showroom GERTIO.", "Receive an aluminum corner sample box at home, or book a visit to the GERTIO showroom.")}
     >
       <div className="grid gap-px border border-than-chi/15 bg-than-chi/15 md:grid-cols-3">
         {noiDau.map((n, i) => (
@@ -131,7 +132,7 @@ export function KhoiChuNha() {
         <div className="relative aspect-[4/3] overflow-hidden bg-than-chi">
           <Image
             src={asset("/images/chu-nha.jpg")}
-            alt="Phòng khách mở ra hồ bơi qua cửa kính lớn"
+            alt={L("Phòng khách mở ra hồ bơi qua cửa kính lớn", "Living room opening onto the pool through large glass doors")}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
@@ -139,18 +140,20 @@ export function KhoiChuNha() {
           <NhanMinhHoa className="left-3 top-3" />
         </div>
         <div>
-          <p className="nhan-muc text-than-chi/70">Hoàn thiện &amp; cảm giác chạm</p>
-          <h3 className="tieu-de mt-4 text-2xl md:text-3xl">Bề mặt anode hóa và sơn tĩnh điện</h3>
+          <p className="nhan-muc text-than-chi/70">{L("Hoàn thiện & cảm giác chạm", "Finish & feel")}</p>
+          <h3 className="tieu-de mt-4 text-2xl md:text-3xl">{L("Bề mặt anode hóa và sơn tĩnh điện", "Anodized and powder-coated finishes")}</h3>
           <p className="mt-4 text-than-chi/80">
-            Hai cách hoàn thiện cho khung nhôm, đồng bộ với phụ kiện và kính hộp tràn viền. Anh chị có thể chạm và so màu
-            ngay trong hộp mẫu.
+            {L(
+              "Hai cách hoàn thiện cho khung nhôm, đồng bộ với phụ kiện và kính hộp tràn viền. Anh chị có thể chạm và so màu ngay trong hộp mẫu.",
+              "Two finishes for the aluminum frame, matched to the hardware and edge-to-edge insulated glass. You can touch and compare colors right in the sample box.",
+            )}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/trai-nghiem#sample-box" className="nut nut-dac">
-              Nhận hộp mẫu góc nhôm
+              {L("Nhận hộp mẫu góc nhôm", "Get an aluminum corner sample box")}
             </Link>
             <Link href="/trai-nghiem#showroom" className="nut nut-vien-sang">
-              Đặt lịch xem showroom
+              {L("Đặt lịch xem showroom", "Book a showroom visit")}
             </Link>
           </div>
         </div>
@@ -164,17 +167,17 @@ export function KhoiNhaThau() {
     <Section
       id="khoi-nha-thau"
       tone="sang"
-      nhan="06 / 09 · Nhà thầu"
-      tieuDe="Gửi bản vẽ, nhận bóc tách."
-      moTa="Đội kỹ thuật GERTIO đề xuất giải pháp và bóc tách theo bản vẽ của công trình. Chúng tôi không hỏi ngân sách."
+      nhan={L("06 / 09 · Nhà thầu", "06 / 09 · Contractors")}
+      tieuDe={L("Gửi bản vẽ, nhận bóc tách.", "Send drawings, get a take-off.")}
+      moTa={L("Đội kỹ thuật GERTIO đề xuất giải pháp và bóc tách theo bản vẽ của công trình. Chúng tôi không hỏi ngân sách.", "The GERTIO technical team proposes solutions and prepares a take-off from your project drawings. We do not ask about budget.")}
     >
       <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <aside className="lg:sticky lg:top-32 lg:self-start">
           <ol className="space-y-8">
             {[
-              ["Gửi bản vẽ", "PDF, DWG, JPG hoặc PNG, tối đa 30MB."],
-              ["Đội kỹ thuật bóc tách", "Đề xuất giải pháp và chi tiết theo bản vẽ."],
-              ["Trao đổi, hoàn thiện", "Qua điện thoại, Zalo, email hoặc họp online."],
+              [L("Gửi bản vẽ", "Send drawings"), L("PDF, DWG, JPG hoặc PNG, tối đa 30MB.", "PDF, DWG, JPG or PNG, up to 30MB.")],
+              [L("Đội kỹ thuật bóc tách", "Our team prepares the take-off"), L("Đề xuất giải pháp và chi tiết theo bản vẽ.", "We propose solutions and details based on your drawings.")],
+              [L("Trao đổi, hoàn thiện", "Discuss and refine"), L("Qua điện thoại, Zalo, email hoặc họp online.", "By phone, Zalo, email or online meeting.")],
             ].map(([t, m], i) => (
               <li key={t} className="flex gap-5">
                 <span className="so-lon !text-[2.5rem] leading-none">{String(i + 1).padStart(2, "0")}</span>
@@ -186,7 +189,7 @@ export function KhoiNhaThau() {
             ))}
           </ol>
           <p className="mt-10 border-t border-than-chi/15 pt-6 text-xs text-than-chi/65">
-            Bản vẽ chỉ dùng để tư vấn cho đúng công trình này, không chia sẻ cho bên thứ ba và được xóa sau 30 ngày.
+            {L("Bản vẽ chỉ dùng để tư vấn cho đúng công trình này, không chia sẻ cho bên thứ ba và được xóa sau 30 ngày.", "Drawings are used only to advise on this project, are not shared with third parties, and are deleted after 30 days.")}
           </p>
         </aside>
         <div className="border border-than-chi/15 bg-white p-6 shadow-[0_1px_0_0_rgba(43,43,45,0.04)] md:p-10">
@@ -199,14 +202,14 @@ export function KhoiNhaThau() {
 
 export function QuyTrinh() {
   const buoc = [
-    { t: "Tư vấn & khảo sát", m: "Trao đổi nhu cầu và đo đạc thực tế tại công trình." },
-    { t: "Hộp mẫu tận nơi", m: "Mang góc nhôm và màu hoàn thiện đến để anh chị chạm, so." },
-    { t: "Gia công chính xác", m: "Gia công theo bản vẽ tại xưởng GERTIO." },
-    { t: "Lắp đặt hoàn thiện", m: "Đội kỹ thuật lắp đặt tại công trình." },
-    { t: "Bảo hành & bảo trì", m: "Theo chính sách công bố của GERTIO." },
+    { t: L("Tư vấn & khảo sát", "Consultation & survey"), m: L("Trao đổi nhu cầu và đo đạc thực tế tại công trình.", "We discuss your needs and measure on site.") },
+    { t: L("Hộp mẫu tận nơi", "Sample box delivered"), m: L("Mang góc nhôm và màu hoàn thiện đến để anh chị chạm, so.", "We bring aluminum corners and finish colors for you to touch and compare.") },
+    { t: L("Gia công chính xác", "Precision fabrication"), m: L("Gia công theo bản vẽ tại xưởng GERTIO.", "Fabricated to your drawings at the GERTIO workshop.") },
+    { t: L("Lắp đặt hoàn thiện", "Finished installation"), m: L("Đội kỹ thuật lắp đặt tại công trình.", "Our technical team installs on site.") },
+    { t: L("Bảo hành & bảo trì", "Warranty & maintenance"), m: L("Theo chính sách công bố của GERTIO.", "Per GERTIO's published policy.") },
   ];
   return (
-    <Section id="quy-trinh" tone="nga" nhan="07 / 09 · Quy trình" tieuDe="Từ buổi tư vấn đến ngày bàn giao.">
+    <Section id="quy-trinh" tone="nga" nhan={L("07 / 09 · Quy trình", "07 / 09 · Process")} tieuDe={L("Từ buổi tư vấn đến ngày bàn giao.", "From the first consultation to handover day.")}>
       <ol className="grid gap-0 md:grid-cols-5">
         {buoc.map((b, i) => (
           <li key={b.t} className="relative border-t border-accent pt-8 md:pr-6">
@@ -226,8 +229,8 @@ export function CongTrinhMinhHoa() {
     <Section
       id="cong-trinh"
       tone="sang"
-      nhan="08 / 09 · Cảm hứng & tham chiếu"
-      tieuDe="Cảm hứng từ những không gian sống."
+      nhan={L("08 / 09 · Cảm hứng & tham chiếu", "08 / 09 · Inspiration & reference")}
+      tieuDe={L("Cảm hứng từ những không gian sống.", "Inspiration from living spaces.")}
     >
       {/* Ba hình tiêu biểu, đều nhau, thay vì lưới sáu ô lệch (gọn hơn) */}
       <ul className="grid gap-6 md:grid-cols-3">
@@ -245,7 +248,7 @@ export function CongTrinhMinhHoa() {
       </ul>
       <p className="mt-10">
         <Link href="/cong-trinh" className="nut nut-vien-sang">
-          Xem tất cả công trình
+          {L("Xem tất cả công trình", "View all projects")}
         </Link>
       </p>
     </Section>
@@ -255,34 +258,34 @@ export function CongTrinhMinhHoa() {
 export function FaqVaForm() {
   return (
     <>
-      <Section id="faq" tone="nga" nhan="09 / 09 · Câu hỏi thường gặp" tieuDe="Những điều anh chị thường hỏi.">
+      <Section id="faq" tone="nga" nhan={L("09 / 09 · Câu hỏi thường gặp", "09 / 09 · Frequently asked questions")} tieuDe={L("Những điều anh chị thường hỏi.", "What people often ask.")}>
         <Faq muc={FAQ_CHUNG} />
       </Section>
       <Section
         id="dang-ky"
         tone="sang"
-        nhan="Đăng ký"
-        tieuDe="Bắt đầu cho ngôi nhà của bạn"
-        moTa="Nhận hộp mẫu góc nhôm, hoặc đăng ký lịch tư vấn trực tiếp từ chuyên viên GERTIO."
+        nhan={L("Đăng ký", "Sign up")}
+        tieuDe={L("Bắt đầu cho ngôi nhà của bạn", "Start with your home")}
+        moTa={L("Nhận hộp mẫu góc nhôm, hoặc đăng ký lịch tư vấn trực tiếp từ chuyên viên GERTIO.", "Get an aluminum corner sample box, or book a consultation with a GERTIO specialist.")}
       >
         <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           <aside className="lg:sticky lg:top-32 lg:self-start">
-            <p className="nhan-muc text-than-chi/70">Liên hệ trực tiếp</p>
+            <p className="nhan-muc text-than-chi/70">{L("Liên hệ trực tiếp", "Contact us directly")}</p>
             <a href="tel:0947686668" className="tieu-de mt-4 block text-3xl hover:text-accent md:text-4xl">
               0947 686 668
             </a>
             <ul className="mt-8 space-y-4 border-t border-than-chi/15 pt-6 text-[15px] leading-relaxed text-than-chi/80">
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" aria-hidden="true" />
-                Chúng tôi không hỏi ngân sách và không đăng giá.
+                {L("Chúng tôi không hỏi ngân sách và không đăng giá.", "We do not ask about budget and do not publish prices.")}
               </li>
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" aria-hidden="true" />
-                Chuyên viên liên hệ trong giờ làm việc.
+                {L("Chuyên viên liên hệ trong giờ làm việc.", "A specialist will contact you during business hours.")}
               </li>
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" aria-hidden="true" />
-                Địa chỉ nhận hộp mẫu được hỏi qua điện thoại, không thu trên website.
+                {L("Địa chỉ nhận hộp mẫu được hỏi qua điện thoại, không thu trên website.", "We ask for the sample box delivery address by phone, not on the website.")}
               </li>
             </ul>
           </aside>

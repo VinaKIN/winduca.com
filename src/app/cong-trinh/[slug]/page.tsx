@@ -6,6 +6,7 @@ import { Hien, KeoNgang, NutHut } from "@/components/HieuUng";
 import { LeadForm } from "@/components/LeadForm";
 import { PageHero, Wrap } from "@/components/ui";
 import { asset } from "@/lib/asset";
+import { L } from "@/lib/lang";
 import { CONG_TRINH_MINH_HOA, KIEU_CUA } from "@/lib/site";
 
 const anhCT = (k: number) => `/images/architecture/cong-trinh-${String((k % 12) + 1).padStart(2, "0")}.webp`;
@@ -32,7 +33,7 @@ export default async function ChiTiet({ params }: PageProps<"/cong-trinh/[slug]"
 
   return (
     <>
-      <PageHero congNghe nhan={`Cảm hứng · ${c.loai} · ${c.khuVuc}`} tieuDe={c.ten} anh={anhCT(i)} />
+      <PageHero congNghe nhan={`${L("Cảm hứng", "Inspiration")} · ${c.loai} · ${c.khuVuc}`} tieuDe={c.ten} anh={anhCT(i)} />
 
       <section className="luoi-ban-ve nen-sang khoi-doc">
         <Wrap>
@@ -45,13 +46,13 @@ export default async function ChiTiet({ params }: PageProps<"/cong-trinh/[slug]"
                 <span className={`so-lon !text-[clamp(3.5rem,7vw,5.5rem)] leading-[0.85] ${STROKE}`} aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <p className="nhan-muc pb-2 text-accent">Tóm tắt</p>
+                <p className="nhan-muc pb-2 text-accent">{L("Tóm tắt", "Summary")}</p>
               </div>
               <dl className="mt-5 grid grid-cols-3 gap-4 border-y border-than-chi/15 py-4 text-sm lg:grid-cols-1 lg:gap-3">
                 {[
-                  ["Loại hình", c.loai],
-                  ["Khu vực", c.khuVuc],
-                  ["Kiểu cửa", c.kieuCua],
+                  [L("Loại hình", "Type"), c.loai],
+                  [L("Khu vực", "Region"), c.khuVuc],
+                  [L("Kiểu cửa", "Door type"), c.kieuCua],
                 ].map(([t, v]) => (
                   <div key={t}>
                     <dt className="text-[13px] font-medium tracking-[0.02em] text-than-chi/65">{t}</dt>
@@ -60,12 +61,14 @@ export default async function ChiTiet({ params }: PageProps<"/cong-trinh/[slug]"
                 ))}
               </dl>
               <p className="mt-4 text-[15px] leading-relaxed text-than-chi/75">
-                Một không gian mở ra khoảng sân và tầm nhìn, nơi khung cửa mảnh nhường chỗ cho ánh sáng. Nội dung này chỉ mang tính gợi ý bố cục và vật liệu; đây không phải
-                công trình do GERTIO thực hiện.
+                {L(
+                  "Một không gian mở ra khoảng sân và tầm nhìn, nơi khung cửa mảnh nhường chỗ cho ánh sáng. Nội dung này chỉ mang tính gợi ý bố cục và vật liệu; đây không phải công trình do GERTIO thực hiện.",
+                  "A space that opens onto a courtyard and a view, where a slim frame gives way to light. This content only suggests layout and materials; it is not a project delivered by GERTIO.",
+                )}
               </p>
               {kieu && (
                 <Link href={`/he-cua/${kieu.slug}`} className="mt-4 inline-block text-sm font-semibold tracking-[0.02em] text-accent">
-                  Xem {kieu.ten.toLowerCase()} GERTIO
+                  {L(`Xem ${kieu.ten.toLowerCase()} GERTIO`, `See the GERTIO ${kieu.ten.toLowerCase()}`)}
                 </Link>
               )}
             </Hien>
@@ -76,12 +79,12 @@ export default async function ChiTiet({ params }: PageProps<"/cong-trinh/[slug]"
       <section className="nen-nga khoi-doc">
         <Wrap>
           <Hien>
-            <p className="nhan-muc text-accent">Thêm hình ảnh</p>
+            <p className="nhan-muc text-accent">{L("Thêm hình ảnh", "More images")}</p>
           </Hien>
           <KeoNgang className="mt-4">
             {[1, 2, 3, 4].map((n) => (
               <Hien key={n} tre={n * 80} className="dau-goc relative h-[clamp(140px,24svh,220px)] w-[72%] shrink-0 snap-start overflow-hidden rounded-[6px] bg-than-chi sm:w-[40%] lg:w-[calc((100%-3rem)/4)]">
-                <Image src={asset(anhCT((i + n * 3) % 12))} alt={`${c.ten} · ảnh ${n}`} fill quality={60} sizes="(min-width: 1024px) 24vw, 70vw" className="object-cover" />
+                <Image src={asset(anhCT((i + n * 3) % 12))} alt={`${c.ten} · ${L("ảnh", "image")} ${n}`} fill quality={60} sizes="(min-width: 1024px) 24vw, 70vw" className="object-cover" />
               </Hien>
             ))}
           </KeoNgang>
@@ -93,11 +96,11 @@ export default async function ChiTiet({ params }: PageProps<"/cong-trinh/[slug]"
         <Wrap className="relative">
           <div className="grid gap-6 lg:grid-cols-[0.8fr_1.4fr] lg:gap-12">
             <Hien>
-              <p className="nhan-muc text-accent">Tham chiếu của bạn</p>
+              <p className="nhan-muc text-accent">{L("Tham chiếu của bạn", "Your reference")}</p>
               <h2 className="mt-3 text-[clamp(1.625rem,2.6vw,2.4rem)] font-light leading-[1.15] tracking-[-0.01em]">
-                Tôi muốn không gian <span className="font-semibold">như thế này</span>
+                {L("Tôi muốn không gian", "I want a space")} <span className="font-semibold">{L("như thế này", "like this")}</span>
               </h2>
-              <p className="mt-3 text-sm text-white/70">Chúng tôi ghi nhận tham chiếu để chuyên viên tư vấn đúng nhu cầu. Không hỏi ngân sách.</p>
+              <p className="mt-3 text-sm text-white/70">{L("Chúng tôi ghi nhận tham chiếu để chuyên viên tư vấn đúng nhu cầu. Không hỏi ngân sách.", "We note your reference so our specialist can advise on what you need. We do not ask about budget.")}</p>
             </Hien>
             <Hien tre={100} className="rounded-[6px] bg-nga p-5 text-than-chi md:p-6">
               <LeadForm loai="lien-he" tone="sang" cot={3} />

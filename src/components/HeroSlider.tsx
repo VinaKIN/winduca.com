@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { asset } from "@/lib/asset";
+import { L } from "@/lib/lang";
 import { HERO_ANH } from "@/lib/site";
 import { useMediaQuery } from "@/lib/hooks";
 
@@ -23,24 +24,24 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     anh: HERO_ANH,
-    dong: ["Kiến tạo không gian", "mở ra chuẩn sống mới."],
-    phu: "Giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện",
-    nut1: { nhan: "Khám phá hệ cửa", href: "/he-cua" },
-    nut2: { nhan: "Tư vấn giải pháp", href: "/lien-he" },
+    dong: L(["Kiến tạo không gian", "mở ra chuẩn sống mới."], ["Shaping spaces", "that set a new standard of living."]),
+    phu: L("Giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện", "Premium architectural aluminum-and-glass door solutions, coordinated from aluminum system, glass and hardware through finished installation"),
+    nut1: { nhan: L("Khám phá hệ cửa", "Explore door systems"), href: "/he-cua" },
+    nut2: { nhan: L("Tư vấn giải pháp", "Get a consultation"), href: "/lien-he" },
   },
   {
     anh: asset("/images/chu-nha.jpg"),
-    dong: ["Mở rộng tầm nhìn", "giữ trọn sự tĩnh lặng"],
-    phu: "Cửa trượt nâng khổ lớn cho biệt thự và penthouse",
-    nut1: { nhan: "Xem các hệ cửa", href: "/he-cua" },
-    nut2: { nhan: "Nhận hộp mẫu góc nhôm", href: "/trai-nghiem#sample-box" },
+    dong: L(["Mở rộng tầm nhìn", "giữ trọn sự tĩnh lặng"], ["Widen the view", "keep the quiet"]),
+    phu: L("Cửa trượt nâng khổ lớn cho biệt thự và penthouse", "Large-format lift & slide doors for villas and penthouses"),
+    nut1: { nhan: L("Xem các hệ cửa", "View door systems"), href: "/he-cua" },
+    nut2: { nhan: L("Nhận hộp mẫu góc nhôm", "Get a corner sample box"), href: "/trai-nghiem#sample-box" },
   },
   {
     anh: asset("/images/biet-thu-go-kinh.jpg"),
-    dong: ["Từ bản vẽ đến công trình", "một đầu mối đồng bộ"],
-    phu: "Tư vấn · Cung cấp · Thi công",
-    nut1: { nhan: "Xem công trình", href: "/cong-trinh" },
-    nut2: { nhan: "Trở thành đối tác", href: "/hop-tac" },
+    dong: L(["Từ bản vẽ đến công trình", "một đầu mối đồng bộ"], ["From drawing to finished project", "one coordinated point of contact"]),
+    phu: L("Tư vấn · Cung cấp · Thi công", "Consultation · Supply · Installation"),
+    nut1: { nhan: L("Xem công trình", "View projects"), href: "/cong-trinh" },
+    nut2: { nhan: L("Trở thành đối tác", "Become a partner"), href: "/hop-tac" },
   },
 ];
 
@@ -72,8 +73,8 @@ export function HeroSlider() {
   return (
     <section
       id="hero"
-      aria-roledescription="băng chuyền"
-      aria-label="Giới thiệu GERTIO"
+      aria-roledescription={L("băng chuyền", "carousel")}
+      aria-label={L("Giới thiệu GERTIO", "Introducing GERTIO")}
       className="relative h-svh min-h-[640px] overflow-hidden nen-toi"
       onMouseEnter={() => setTamDung(true)}
       onMouseLeave={() => setTamDung(false)}
@@ -84,12 +85,12 @@ export function HeroSlider() {
         <div
           key={s.dong[0]}
           role="group"
-          aria-roledescription="slide"
+          aria-roledescription={L("slide", "slide")}
           aria-label={`${k + 1} / ${SLIDES.length}`}
           aria-hidden={k !== i}
           className={`absolute inset-0 transition-opacity duration-700 ${k === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
         >
-          {s.anh && <Image src={s.anh} alt="Không gian sống với cửa nhôm kính khổ lớn" fill priority={k === 0} quality={60} sizes="100vw" className="object-cover" />}
+          {s.anh && <Image src={s.anh} alt={L("Không gian sống với cửa nhôm kính khổ lớn", "Living space with large-format aluminum-and-glass doors")} fill priority={k === 0} quality={60} sizes="100vw" className="object-cover" />}
           <div className="absolute inset-0 bg-than-chi/45" aria-hidden="true" />
 
           <div className="absolute inset-0 flex items-end">
@@ -128,14 +129,14 @@ export function HeroSlider() {
       ))}
 
       {/* chấm tròn */}
-      <div className="absolute inset-x-0 bottom-6 flex justify-center md:bottom-8" role="tablist" aria-label="Chọn slide">
+      <div className="absolute inset-x-0 bottom-6 flex justify-center md:bottom-8" role="tablist" aria-label={L("Chọn slide", "Choose slide")}>
         {SLIDES.map((s, k) => (
           <button
             key={s.dong[0]}
             type="button"
             role="tab"
             aria-selected={k === i}
-            aria-label={`Slide ${k + 1}`}
+            aria-label={L(`Slide ${k + 1}`, `Slide ${k + 1}`)}
             onClick={() => setI(k)}
             className="group flex h-11 items-center justify-center px-1.5"
           >

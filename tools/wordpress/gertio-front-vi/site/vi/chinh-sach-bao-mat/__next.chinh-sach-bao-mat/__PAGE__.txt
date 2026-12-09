@@ -1,0 +1,49 @@
+2:"$Sreact.fragment"
+3:"/vi/_next/static/chunks/3qfy96eoyh-ek.js"
+4:"/vi/_next/static/chunks/1uvdzc8sobo4d.js"
+5:"/vi/_next/static/chunks/3zslfvs9q9iu8.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+c:"/vi/_next/static/chunks/3th70c3z953yg.js"
+d:I[76030,["$3","$4","$5","$c"],"NenParallax"]
+e:I[5500,["$3","$4","$5","$c"],"Image"]
+f:I[83982,["$3","$4","$5","$c"],"MucLucChinhSach"]
+22:"ViewportBoundary"
+23:I[97367,["$3","$4","$5"],"$22"]
+24:"MetadataBoundary"
+25:I[97367,["$3","$4","$5"],"$24"]
+26:"$Sreact.suspense"
+27:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"hero-gradient relative overflow-hidden text-white","children":[["$","$Ld",null,{"children":["$","$Le",null,{"src":"/images/hero.jpg","alt":"","fill":true,"quality":60,"sizes":"100vw","className":"object-cover","style":{"objectPosition":"center"},"aria-hidden":"true","priority":true}]}],["$","div",null,{"className":"hero-phu absolute inset-0","aria-hidden":"true"}],["$","div",null,{"className":"hero-anh-sang pointer-events-none absolute inset-0","aria-hidden":"true"}],[["$","div",null,{"className":"luoi-ban-ve-toi pointer-events-none absolute inset-0","aria-hidden":"true"}],[["$","span","left-5 top-24 border-l border-t",{"className":"pointer-events-none absolute hidden h-5 w-5 border-accent md:block left-5 top-24 border-l border-t","aria-hidden":"true"}],["$","span","right-5 top-24 border-r border-t",{"className":"pointer-events-none absolute hidden h-5 w-5 border-accent md:block right-5 top-24 border-r border-t","aria-hidden":"true"}],["$","span","bottom-5 left-5 border-b border-l",{"className":"pointer-events-none absolute hidden h-5 w-5 border-accent md:block bottom-5 left-5 border-b border-l","aria-hidden":"true"}],["$","span","bottom-5 right-5 border-b border-r",{"className":"pointer-events-none absolute hidden h-5 w-5 border-accent md:block bottom-5 right-5 border-b border-r","aria-hidden":"true"}]]],["$","div",null,{"className":"hero-duong-sang pointer-events-none absolute inset-x-0 bottom-0 h-px","aria-hidden":"true"}],["$","p",null,{"className":"pointer-events-none absolute bottom-4 right-10 hidden items-center gap-3 text-[13px] font-medium tracking-[0.02em] text-white/60 md:flex","aria-hidden":"true","children":[["$","span",null,{"className":"h-1.5 w-1.5 rounded-full bg-accent"}],"Premium Window & Door"]}],["$","div",null,{"className":"mx-auto max-w-[1440px] px-5 md:px-10 relative flex min-h-[46svh] flex-col justify-end pb-10 pt-28 md:min-h-[56svh] md:pb-14 md:pt-36","children":["$","div",null,{"className":"w-full","children":[["$","div",null,{"children":[["$","p",null,{"className":"nhan-muc inline-flex items-center gap-2 rounded-full bg-than-chi/80 px-3 py-1.5 text-white","children":[["$","span",null,{"className":"h-1.5 w-1.5 rounded-full bg-accent","aria-hidden":"true"}],"Pháp lý"]}],["$","h1",null,{"className":"mt-3 max-w-4xl text-[clamp(1.875rem,3.6vw,3.25rem)] font-semibold leading-[1.15] [text-wrap:balance]","children":"Chính sách bảo mật"}],["$","p",null,{"className":"mt-4 max-w-2xl text-base font-light leading-relaxed text-white/85 md:text-lg","children":"Cập nhật: 09/11/2026 (bản nháp)"}],"$undefined"]}],"$undefined"]}]}]]}],["$","section",null,{"className":"luoi-ban-ve nen-sang","children":["$","div",null,{"className":"mx-auto max-w-[1440px] px-5 md:px-10 khoi-doc-gon grid gap-8 lg:grid-cols-[0.7fr_2fr] lg:gap-14","children":[["$","$Lf",null,{}],["$","div",null,{"className":"min-w-0","children":[["$","p",null,{"className":"mb-8 max-w-3xl rounded-[6px] border border-do-do/50 p-4 text-sm text-do-do","children":"Bản nháp chờ bộ phận pháp chế duyệt. Nội dung có thể thay đổi trước khi website chính thức đi vào hoạt động."}],["$","div",null,{"className":"max-w-3xl space-y-5 text-base leading-[1.75] text-than-chi/90 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-than-chi [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-2","children":[["$","p",null,{"children":"Chính sách này giải thích chúng tôi thu thập, sử dụng và bảo vệ thông tin cá nhân của anh chị khi sử dụng website gertio.com, theo quy định về bảo vệ dữ liệu cá nhân của Việt Nam (Nghị định 13/2023/NĐ-CP)."}],["$","h2",null,{"children":"1. Thông tin chúng tôi thu thập"}],["$","ul",null,{"children":[["$","li",null,{"children":"Họ tên, số điện thoại/Zalo, email (không bắt buộc), tỉnh/thành (không bắt buộc)."}],"$L10","$L11","$L12"]}],"$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e"]}]]}]]}]}]],["$L1f"],"$L20"]}],"p":"$@21","v":null,"s":"$a"}}]]
+1:[["children",{"s":"chinh-sach-bao-mat","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L23",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#231f20"}]]}],["$","$L25",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$26",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Chính sách bảo mật | GERTIO"}],["$","meta","1",{"name":"description","content":"Hệ thống nhôm cầu cách nhiệt tiêu chuẩn châu Âu cho biệt thự và penthouse. Nhận hộp mẫu góc nhôm, đặt lịch trải nghiệm."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"canonical","href":"https://gertio.com/chinh-sach-bao-mat/"}],["$","meta","4",{"property":"og:title","content":"GERTIO — Cửa nhôm kiến trúc cao cấp"}],["$","meta","5",{"property":"og:description","content":"Giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện."}],["$","meta","6",{"property":"og:site_name","content":"GERTIO"}],["$","meta","7",{"property":"og:locale","content":"vi_VN"}],["$","meta","8",{"property":"og:image","content":"https://gertio.com/images/hero.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1536"}],["$","meta","10",{"property":"og:image:height","content":"1024"}],["$","meta","11",{"property":"og:image:alt","content":"Cửa kính khổ lớn mở ra không gian sống"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"GERTIO — Cửa nhôm kiến trúc cao cấp"}],["$","meta","15",{"name":"twitter:description","content":"Giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện."}],["$","meta","16",{"name":"twitter:image","content":"https://gertio.com/images/hero.jpg"}],["$","meta","17",{"name":"twitter:image:alt","content":"Cửa kính khổ lớn mở ra không gian sống"}],["$","meta","18",{"name":"twitter:image:width","content":"1536"}],["$","meta","19",{"name":"twitter:image:height","content":"1024"}],["$","link","20",{"rel":"icon","href":"/brand/GERTIO-bieu-tuong-mau.svg"}],["$","$L27","21",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@28","v":null,"s":"$a"}},"a":"$@29","u":"$@2a","b":"e-uUWLphvvC79ZmWlm2tX"}
+2b:I[22016,["$3","$4","$5","$c"],""]
+2c:I[97367,["$3","$4","$5"],"OutletBoundary"]
+10:["$","li",null,{"children":"Thông tin về công trình: loại công trình, kiểu cửa quan tâm, ghi chú anh chị cung cấp."}]
+11:["$","li",null,{"children":"Với lịch trải nghiệm: ngày, buổi và số người mong muốn."}]
+12:["$","li",null,{"children":"Bản vẽ và tệp anh chị tự nguyện gửi để được tư vấn."}]
+13:["$","p",null,{"children":"Chúng tôi không hỏi ngân sách và không thu địa chỉ nhận hộp mẫu trên website; chuyên viên sẽ hỏi qua điện thoại."}]
+14:["$","h2",null,{"children":"2. Mục đích sử dụng"}]
+15:["$","ul",null,{"children":[["$","li",null,{"children":"Liên hệ xác nhận đăng ký hộp mẫu, lịch trải nghiệm showroom, yêu cầu tư vấn hoặc tài liệu."}],["$","li",null,{"children":"Tư vấn và bóc tách theo bản vẽ của công trình."}],["$","li",null,{"children":"Cải thiện website, chỉ khi anh chị đồng ý cookie đo lường."}]]}]
+16:["$","p",null,{"children":"Chúng tôi không bán thông tin của anh chị cho bên thứ ba."}]
+17:["$","h2",null,{"children":"3. Nơi lưu trữ và thời hạn"}]
+18:["$","p",null,{"children":"Website không lưu thông tin liên hệ của anh chị trên máy chủ web. Thông tin được chuyển tiếp và lưu trong hệ thống nội bộ của GERTIO có mã hóa, chỉ nhân sự được phân quyền mới truy cập. Thời hạn lưu: 12 tháng kể từ lần liên hệ cuối. Bản vẽ gửi để tư vấn được lưu 30 ngày rồi xóa; anh chị có thể yêu cầu xóa sớm."}]
+19:["$","h2",null,{"children":"4. Quyền của anh chị"}]
+1a:["$","p",null,{"children":"Anh chị có quyền biết, truy cập, chỉnh sửa, yêu cầu xóa dữ liệu và rút lại sự đồng ý bất cứ lúc nào. Vui lòng gửi yêu cầu tới đầu mối xử lý dữ liệu cá nhân của chúng tôi: [CHỖ TRỐNG] (họ tên, email)."}]
+1b:["$","h2",null,{"children":"5. Cookie"}]
+1c:["$","p",null,{"children":["Chúng tôi chỉ dùng cookie cần thiết mặc định. Cookie đo lường và bản đồ chỉ hoạt động khi anh chị đồng ý. Xem"," ",["$","$L2b",null,{"href":"/chinh-sach-cookie","className":"underline","children":"Chính sách cookie"}],"."]}]
+1d:["$","h2",null,{"children":"6. Thông tin liên hệ"}]
+1e:["$","p",null,{"children":["GERTIO — [CHỖ TRỐNG] tên pháp nhân, mã số thuế. Địa chỉ: ","280A5 Lương Định Của, Bình Trưng, Hồ Chí Minh",". Hotline: 0947 686 668. Email: ","info@gertio.com","."]}]
+1f:["$","script","script-0",{"src":"/vi/_next/static/chunks/3th70c3z953yg.js","async":true}]
+20:["$","$L2c",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@2d"}]}]
+2a:true
+a:300
+2d:null
+a:C
+29:0
+8:"$undefined"
+28:"$undefined"
+21:"$undefined"

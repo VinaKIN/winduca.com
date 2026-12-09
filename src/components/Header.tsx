@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { asset } from "@/lib/asset";
 import { DIA_CHI, EMAIL, HERO_ANH, HOTLINE, HOTLINE_TEL, MENU_CHINH } from "@/lib/site";
+import { L } from "@/lib/lang";
+import { NutNgonNgu } from "./NutNgonNgu";
 
 /**
  * Header kiểu Winboss (11/11/2026): hai nút tròn trắng (gọi, thư) bên trái · logo giữa · nút ba gạch bên phải.
@@ -62,7 +64,7 @@ function NutTron({ href, nhan, children }: { href: string; nhan: string; childre
 
 function Logo({ lop, tren }: { lop: string; tren: boolean }) {
   return (
-    <Link href="/" aria-label="GERTIO — trang chủ" className="flex min-h-11 shrink-0 items-center py-1">
+    <Link href="/" aria-label={L("GERTIO — trang chủ", "GERTIO — home")} className="flex min-h-11 shrink-0 items-center py-1">
       <Image
         src={asset(tren ? "/brand/GERTIO-ngang-trang.svg" : "/brand/GERTIO-ngang-mau.svg")}
         alt="GERTIO"
@@ -129,33 +131,36 @@ export function Header() {
   return (
     <>
       <header className={`absolute inset-x-0 top-0 z-50 ${duongDan === "/" ? "bg-transparent" : "bg-than-chi"}`}>
-        <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 md:h-[90px] md:px-10">
-          <div className="flex items-center gap-2 md:gap-4">
-            <NutTron href={HOTLINE_TEL} nhan={`Gọi hotline ${HOTLINE}`}>
+        <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 md:h-[90px] md:px-10">
+          <div className="flex items-center gap-1.5 md:gap-4">
+            <NutTron href={HOTLINE_TEL} nhan={L(`Gọi hotline ${HOTLINE}`, `Call the hotline ${HOTLINE}`)}>
               <IconDienThoai />
             </NutTron>
-            <NutTron href="/lien-he" nhan="Gửi liên hệ">
+            <NutTron href="/lien-he" nhan={L("Gửi liên hệ", "Send an enquiry")}>
               <IconThu />
             </NutTron>
           </div>
 
           <div className="absolute left-1/2 -translate-x-1/2">
-            <Logo lop="h-12 w-auto md:h-[68px]" tren />
+            <Logo lop="h-9 w-auto sm:h-12 md:h-[68px]" tren />
           </div>
 
-          <button
-            type="button"
-            className="flex h-12 w-12 flex-col items-center justify-center gap-[7px]"
-            aria-expanded={moMenu}
-            aria-controls={moMenu ? "menu-toan-man-hinh" : undefined}
-            aria-label="Mở menu"
-            ref={nutMo}
-            onClick={() => setMoMenu(true)}
-          >
-            <span className="block h-[2px] w-8 bg-white" />
-            <span className="block h-[2px] w-8 bg-white" />
-            <span className="block h-[2px] w-8 bg-white" />
-          </button>
+          <div className="flex items-center gap-1 md:gap-3">
+            <NutNgonNgu kieu="toi" />
+            <button
+              type="button"
+              className="flex h-10 w-10 flex-col items-center justify-center gap-[6px] md:h-12 md:w-12 md:gap-[7px]"
+              aria-expanded={moMenu}
+              aria-controls={moMenu ? "menu-toan-man-hinh" : undefined}
+              aria-label={L("Mở menu", "Open menu")}
+              ref={nutMo}
+              onClick={() => setMoMenu(true)}
+            >
+              <span className="block h-[2px] w-7 bg-white md:w-8" />
+              <span className="block h-[2px] w-7 bg-white md:w-8" />
+              <span className="block h-[2px] w-7 bg-white md:w-8" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -173,25 +178,28 @@ export function Header() {
             {/* Thanh trên: logo · nút Đóng */}
             <div className="flex h-16 items-center justify-between pl-5 pr-1 md:h-[72px] md:pl-8 md:pr-2">
               <Logo lop="h-10 w-auto md:h-14" tren={false} />
-              <button
-                type="button"
-                aria-label="Đóng menu"
-                data-dau-tien="true"
-                onClick={() => setMoMenu(false)}
-                className="group flex items-center gap-2 rounded-full bg-than-chi py-1 pl-6 pr-1 text-[0.8125rem] font-semibold uppercase tracking-[0.04em] text-white transition-colors hover:bg-accent"
-              >
-                Đóng
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6 6 18" />
-                  </svg>
-                </span>
-              </button>
+              <div className="flex items-center gap-2 md:gap-3">
+                <NutNgonNgu kieu="sang" />
+                <button
+                  type="button"
+                  aria-label={L("Đóng menu", "Close menu")}
+                  data-dau-tien="true"
+                  onClick={() => setMoMenu(false)}
+                  className="group flex items-center gap-2 rounded-full bg-than-chi py-1 pl-6 pr-1 text-[0.8125rem] font-semibold uppercase tracking-[0.04em] text-white transition-colors hover:bg-accent"
+                >
+                  {L("Đóng", "Close")}
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M6 6l12 12M18 6 6 18" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
             </div>
 
             <div className="grid flex-1 gap-2 md:gap-2.5 lg:grid-cols-[1.15fr_1fr]">
               {/* Bảng trắng: danh sách trang */}
-              <nav aria-label="Điều hướng chính" className="flex flex-col justify-center rounded-[22px] bg-white px-6 py-6 md:rounded-[32px] md:px-14 md:py-10">
+              <nav aria-label={L("Điều hướng chính", "Main navigation")} className="flex flex-col justify-center rounded-[22px] bg-white px-6 py-6 md:rounded-[32px] md:px-14 md:py-10">
                 <ul>
                   {MENU_CHINH.map((m, i) => {
                     const mo = mucMo === i;
@@ -213,7 +221,7 @@ export function Header() {
                               type="button"
                               aria-expanded={mo}
                               aria-controls={`muc-con-${i}`}
-                              aria-label={`${mo ? "Thu gọn" : "Mở"} mục ${m.label}`}
+                              aria-label={L(`${mo ? "Thu gọn" : "Mở"} mục ${m.label}`, `${mo ? "Collapse" : "Expand"} ${m.label}`)}
                               onClick={() => setMucMo(mo ? null : i)}
                               className="ml-auto flex h-9 w-9 items-center justify-center rounded-full text-accent transition-colors hover:bg-accent/10"
                             >
@@ -261,13 +269,13 @@ export function Header() {
                 {HERO_ANH && <Image src={HERO_ANH} alt="" fill quality={60} sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" aria-hidden="true" />}
                 <div className="absolute inset-0 bg-than-chi/20" aria-hidden="true" />
                 <div className="absolute inset-x-3 bottom-3 rounded-[22px] bg-nga p-5 md:inset-x-4 md:bottom-4 md:rounded-[26px] md:p-6">
-                  <p className="tieu-de text-xl font-semibold text-than-chi">Liên hệ</p>
+                  <p className="tieu-de text-xl font-semibold text-than-chi">{L("Liên hệ", "Contact")}</p>
                   <ul className="mt-4 space-y-3 text-[0.9rem] text-than-chi/85">
                     <li className="flex items-start gap-3">
                       <span className="mt-0.5 text-accent">
                         <IconViTri />
                       </span>
-                      <span>Địa chỉ: {DIA_CHI}</span>
+                      <span>{L("Địa chỉ", "Address")}: {DIA_CHI}</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-0.5 text-accent">
@@ -288,7 +296,7 @@ export function Header() {
                     href="/trai-nghiem"
                     className="group mt-5 inline-flex w-full items-center justify-between gap-4 rounded-full bg-than-chi py-1.5 pl-6 pr-1.5 text-[0.8125rem] font-semibold uppercase tracking-[0.04em] text-white transition-colors hover:bg-accent sm:w-auto"
                   >
-                    Đăng ký trải nghiệm
+                    {L("Đăng ký trải nghiệm", "Book a visit")}
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:rotate-45">
                       <MuiTen />
                     </span>

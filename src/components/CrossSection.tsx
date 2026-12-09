@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { LOP, type LopId } from "./CrossSection3D";
 import { useMediaQuery, useWebGL } from "@/lib/hooks";
+import { L } from "@/lib/lang";
 
 const Canvas3D = dynamic(() => import("./CrossSection3D"), {
   ssr: false,
@@ -14,7 +15,7 @@ const Canvas3D = dynamic(() => import("./CrossSection3D"), {
 function KhungCho() {
   return (
     <div className="flex h-full w-full items-center justify-center text-sm text-inox/70">
-      Đang tải mặt cắt…
+      {L("Đang tải mặt cắt…", "Loading cross-section…")}
     </div>
   );
 }
@@ -22,7 +23,7 @@ function KhungCho() {
 /** Ảnh tĩnh dự phòng (không WebGL / mobile chưa bấm "Xem 3D") */
 function MatCatTinh() {
   return (
-    <svg viewBox="0 0 120 80" className="h-full w-full" role="img" aria-label="Mặt cắt nhôm minh họa">
+    <svg viewBox="0 0 120 80" className="h-full w-full" role="img" aria-label={L("Mặt cắt nhôm minh họa", "Illustrative aluminum cross-section")}>
       <g transform="translate(60 40)">
         <rect x="-34" y="-35" width="28" height="70" fill="none" stroke="#bfa678" strokeWidth="0.6" />
         <rect x="-28" y="-26" width="16" height="52" fill="none" stroke="#bfa678" strokeWidth="0.4" />
@@ -41,8 +42,8 @@ function MatCatTinh() {
 
 
 export function CrossSection({
-  nhan = "04 / 09 · Cấu tạo",
-  tieuDe = "Xem tận mắt cấu tạo",
+  nhan = L("04 / 09 · Cấu tạo", "04 / 09 · Construction"),
+  tieuDe = L("Xem tận mắt cấu tạo", "See the construction up close"),
   mauNhom = "#bfa678",
 }: {
   nhan?: string;
@@ -97,7 +98,7 @@ export function CrossSection({
               {tieuDe}
             </h2>
             <p className="mt-3 max-w-xl text-base font-light text-than-chi/75">
-              Tiêu chuẩn kỹ thuật châu Âu, trong từng lớp cấu tạo.
+              {L("Tiêu chuẩn kỹ thuật châu Âu, trong từng lớp cấu tạo.", "European technical standards, in every layer of construction.")}
             </p>
           </div>
         </div>
@@ -122,22 +123,22 @@ export function CrossSection({
                       onClick={() => setDaBam(true)}
                       className="nut nut-chinh absolute bottom-6 left-1/2 -translate-x-1/2"
                     >
-                      Xem 3D
+                      {L("Xem 3D", "View in 3D")}
                     </button>
                   )}
                 </div>
               )}
             </div>
             <div className="absolute bottom-4 right-4 flex items-center gap-1.5 text-nga">
-              <span className="mr-2 hidden text-xs text-nga/70 sm:inline">Kéo để xoay</span>
-              <button type="button" aria-label="Thu nhỏ" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.25).toFixed(2)))} className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-white/10 text-lg md:h-9 md:w-9 hover:bg-white/20">
+              <span className="mr-2 hidden text-xs text-nga/70 sm:inline">{L("Kéo để xoay", "Drag to rotate")}</span>
+              <button type="button" aria-label={L("Thu nhỏ", "Zoom out")} onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.25).toFixed(2)))} className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-white/10 text-lg md:h-9 md:w-9 hover:bg-white/20">
                 −
               </button>
-              <button type="button" aria-label="Phóng to" onClick={() => setZoom((z) => Math.min(2.2, +(z + 0.25).toFixed(2)))} className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-white/10 text-lg md:h-9 md:w-9 hover:bg-white/20">
+              <button type="button" aria-label={L("Phóng to", "Zoom in")} onClick={() => setZoom((z) => Math.min(2.2, +(z + 0.25).toFixed(2)))} className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-white/10 text-lg md:h-9 md:w-9 hover:bg-white/20">
                 +
               </button>
               <button type="button" onClick={() => setZoom(1)} className="h-8 rounded-[6px] bg-white/10 px-3 text-xs hover:bg-white/20">
-                Đặt lại
+                {L("Đặt lại", "Reset")}
               </button>
             </div>
           </div>
@@ -145,7 +146,7 @@ export function CrossSection({
           {/* ĐIỀU KHIỂN + LỚP */}
           <div>
             <label htmlFor="tach-lop" className="nhan-muc block text-than-chi/80">
-              Tách lớp
+              {L("Tách lớp", "Explode layers")}
             </label>
             <input
               id="tach-lop"
@@ -156,12 +157,12 @@ export function CrossSection({
               value={tach}
               onChange={(e) => setTach(parseFloat(e.target.value))}
               className="mt-3 w-full accent-[#e31937]"
-              aria-label="Tách các lớp cấu tạo"
-              aria-valuetext={`${Math.round(tach * 100)}% tách lớp`}
+              aria-label={L("Tách các lớp cấu tạo", "Explode the construction layers")}
+              aria-valuetext={L(`${Math.round(tach * 100)}% tách lớp`, `${Math.round(tach * 100)}% exploded`)}
             />
             <div className="mt-2 flex justify-between text-xs text-than-chi/65">
-              <span>Liền khối</span>
-              <span>Tách rời</span>
+              <span>{L("Liền khối", "Assembled")}</span>
+              <span>{L("Tách rời", "Exploded")}</span>
             </div>
 
             <ul className="mt-4 divide-y divide-than-chi/15 border-y border-than-chi/15">
@@ -204,11 +205,11 @@ export function CrossSection({
         </div>
 
         <p className="mt-5 text-sm text-than-chi/75">
-          Thông số kỹ thuật từng hệ cửa do hãng công bố nằm ở trang{" "}
+          {L("Thông số kỹ thuật từng hệ cửa do hãng công bố nằm ở trang", "Technical specifications for each door system, as published by the manufacturer, are on the")}{" "}
           <Link href="/he-cua" className="font-semibold text-accent underline-offset-2 hover:underline">
-            Hệ cửa
+            {L("Hệ cửa", "Door systems")}
           </Link>
-          .
+          {L(".", " page.")}
         </p>
       </div>
     </section>

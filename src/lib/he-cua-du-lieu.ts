@@ -3,6 +3,8 @@
  * Ảnh: mẫu góc 3D và bản vẽ mặt cắt 2D. GERTIO chưa công bố thông số kỹ thuật nên các chỉ số để trống;
  * phân loại cửa đi/cửa sổ/trượt suy từ mã hệ, [CẦN XÁC NHẬN] với GERTIO.
  */
+import { L } from "./lang";
+
 export type Hang = "n" | "x";
 export type HeCua = {
   id: number;
@@ -26,17 +28,35 @@ export type HeCua = {
   them: boolean;
 };
 
-export const TEN_HANG: Record<Hang, string> = { n: "Dòng N", x: "Dòng X" };
-export const TEN_TAG: Record<string, string> = { cn: "Cách nhiệt cao", an: "An ninh cao", de: "Dễ tiếp cận", sm: "Thông minh / Có động cơ" };
-export const TEN_KET_CAU: Record<string, string> = { t: "Có cầu cách nhiệt", n: "Không cầu nhiệt", tn: "Có cả hai phiên bản" };
-export const TEN_HE: Record<string, string> = { w: "Cửa sổ", d: "Cửa đi", s: "Cửa trượt", l: "Nâng trượt", f: "Xếp gấp", v: "Vách kính" };
+export const TEN_HANG: Record<Hang, string> = { n: L("Dòng N", "N Series"), x: L("Dòng X", "X Series") };
+export const TEN_TAG: Record<string, string> = {
+  cn: L("Cách nhiệt cao", "High thermal insulation"),
+  an: L("An ninh cao", "High security"),
+  de: L("Dễ tiếp cận", "Accessible"),
+  sm: L("Thông minh / Có động cơ", "Smart / Motorized"),
+};
+export const TEN_KET_CAU: Record<string, string> = {
+  t: L("Có cầu cách nhiệt", "Thermal break"),
+  n: L("Không cầu nhiệt", "No thermal break"),
+  tn: L("Có cả hai phiên bản", "Both versions"),
+};
+export const TEN_HE: Record<string, string> = {
+  w: L("Cửa sổ", "Window"),
+  d: L("Cửa đi", "Hinged door"),
+  s: L("Cửa trượt", "Sliding door"),
+  l: L("Nâng trượt", "Lift & slide"),
+  f: L("Xếp gấp", "Folding"),
+  v: L("Vách kính", "Glass wall"),
+};
+
+const GHI_CHU_PHAN_LOAI = L("Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO", "Classified by system code, [CẦN XÁC NHẬN] with GERTIO");
 
 export const HE_CUA_DS: HeCua[] = [
  {
   "id": 1,
   "hang": "n",
   "ma": "ND105SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -46,7 +66,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd105ss-mg.webp",
@@ -63,7 +83,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 2,
   "hang": "n",
   "ma": "ND120LS",
-  "loai": "Cửa đi nâng trượt",
+  "loai": L("Cửa đi nâng trượt", "Lift & slide door"),
   "he": "dl",
   "ketCau": "",
   "tags": [],
@@ -73,7 +93,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd120ls-mg.webp",
@@ -90,7 +110,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 3,
   "hang": "n",
   "ma": "ND120SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -100,7 +120,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd120ss-mg.webp",
@@ -117,7 +137,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 4,
   "hang": "n",
   "ma": "ND125SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -127,7 +147,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd125ss-mg.webp",
@@ -144,7 +164,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 5,
   "hang": "n",
   "ma": "ND139SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -154,7 +174,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd139ss-mg.webp",
@@ -171,7 +191,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 6,
   "hang": "n",
   "ma": "ND157SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -181,7 +201,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd157ss-mg.webp",
@@ -198,7 +218,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 7,
   "hang": "n",
   "ma": "ND185LS",
-  "loai": "Cửa đi nâng trượt",
+  "loai": L("Cửa đi nâng trượt", "Lift & slide door"),
   "he": "dl",
   "ketCau": "",
   "tags": [],
@@ -208,7 +228,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd185ls-mg.webp",
@@ -225,7 +245,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 8,
   "hang": "n",
   "ma": "ND185SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -235,7 +255,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd185ss-mg.webp",
@@ -252,7 +272,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 9,
   "hang": "n",
   "ma": "ND190SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -262,7 +282,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd190ss-mg.webp",
@@ -279,7 +299,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 10,
   "hang": "n",
   "ma": "ND70OU",
-  "loai": "Cửa đi mở quay",
+  "loai": L("Cửa đi mở quay", "Hinged door"),
   "he": "d",
   "ketCau": "",
   "tags": [],
@@ -289,7 +309,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd70ou-mg.webp",
@@ -306,7 +326,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 11,
   "hang": "n",
   "ma": "ND90OU",
-  "loai": "Cửa đi mở quay",
+  "loai": L("Cửa đi mở quay", "Hinged door"),
   "he": "d",
   "ketCau": "",
   "tags": [],
@@ -316,7 +336,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd90ou-mg.webp",
@@ -333,7 +353,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 12,
   "hang": "n",
   "ma": "ND93SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -343,7 +363,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nd93ss-mg.webp",
@@ -360,7 +380,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 13,
   "hang": "n",
   "ma": "NW50",
-  "loai": "Cửa sổ",
+  "loai": L("Cửa sổ", "Window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -370,7 +390,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nw50-mg.webp",
@@ -387,7 +407,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 14,
   "hang": "n",
   "ma": "NW70OU",
-  "loai": "Cửa sổ mở quay",
+  "loai": L("Cửa sổ mở quay", "Casement window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -397,7 +417,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nw70ou-mg.webp",
@@ -414,7 +434,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 15,
   "hang": "n",
   "ma": "NW70SOU",
-  "loai": "Cửa sổ mở quay",
+  "loai": L("Cửa sổ mở quay", "Casement window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -424,7 +444,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nw70sou-mg.webp",
@@ -441,7 +461,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 16,
   "hang": "n",
   "ma": "NW80",
-  "loai": "Cửa sổ",
+  "loai": L("Cửa sổ", "Window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -451,7 +471,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nw80-mg.webp",
@@ -468,7 +488,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 17,
   "hang": "n",
   "ma": "NW90",
-  "loai": "Cửa sổ",
+  "loai": L("Cửa sổ", "Window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -478,7 +498,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nw90-mg.webp",
@@ -495,7 +515,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 18,
   "hang": "n",
   "ma": "NW90SS",
-  "loai": "Cửa sổ trượt",
+  "loai": L("Cửa sổ trượt", "Sliding window"),
   "he": "ws",
   "ketCau": "",
   "tags": [],
@@ -505,7 +525,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-nw90ss-mg.webp",
@@ -522,7 +542,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 19,
   "hang": "x",
   "ma": "Infnity XD130-20H",
-  "loai": "Cửa đi Panorama",
+  "loai": L("Cửa đi Panorama", "Panorama door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -532,7 +552,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-infnity-xd130-20h-mg.webp",
@@ -549,7 +569,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 20,
   "hang": "x",
   "ma": "Panorama XD130LS-20S",
-  "loai": "Cửa đi Panorama nâng trượt",
+  "loai": L("Cửa đi Panorama nâng trượt", "Panorama lift & slide door"),
   "he": "dl",
   "ketCau": "",
   "tags": [],
@@ -559,7 +579,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-panorama-xd130ls-20s-mg.webp",
@@ -576,7 +596,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 21,
   "hang": "x",
   "ma": "Panorama XD195LS-20H",
-  "loai": "Cửa đi Panorama nâng trượt",
+  "loai": L("Cửa đi Panorama nâng trượt", "Panorama lift & slide door"),
   "he": "dl",
   "ketCau": "",
   "tags": [],
@@ -586,7 +606,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-panorama-xd195ls-20h-mg.webp",
@@ -603,7 +623,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 22,
   "hang": "x",
   "ma": "Panorama XD195LS-20S",
-  "loai": "Cửa đi Panorama nâng trượt",
+  "loai": L("Cửa đi Panorama nâng trượt", "Panorama lift & slide door"),
   "he": "dl",
   "ketCau": "",
   "tags": [],
@@ -613,7 +633,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-panorama-xd195ls-20s-mg.webp",
@@ -630,7 +650,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 23,
   "hang": "x",
   "ma": "XCW65",
-  "loai": "Vách kính mặt dựng",
+  "loai": L("Vách kính mặt dựng", "Curtain wall"),
   "he": "v",
   "ketCau": "",
   "tags": [],
@@ -640,7 +660,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xcw65-mg.webp",
@@ -657,7 +677,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 24,
   "hang": "x",
   "ma": "XD120LS",
-  "loai": "Cửa đi nâng trượt",
+  "loai": L("Cửa đi nâng trượt", "Lift & slide door"),
   "he": "dl",
   "ketCau": "",
   "tags": [],
@@ -667,7 +687,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xd120ls-mg.webp",
@@ -684,7 +704,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 25,
   "hang": "x",
   "ma": "XD120SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -694,7 +714,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xd120ss-mg.webp",
@@ -711,7 +731,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 26,
   "hang": "x",
   "ma": "XD185LS",
-  "loai": "Cửa đi nâng trượt",
+  "loai": L("Cửa đi nâng trượt", "Lift & slide door"),
   "he": "dl",
   "ketCau": "",
   "tags": [],
@@ -721,7 +741,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xd185ls-mg.webp",
@@ -738,7 +758,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 27,
   "hang": "x",
   "ma": "XD185SS",
-  "loai": "Cửa đi trượt",
+  "loai": L("Cửa đi trượt", "Sliding door"),
   "he": "ds",
   "ketCau": "",
   "tags": [],
@@ -748,7 +768,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xd185ss-mg.webp",
@@ -765,7 +785,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 28,
   "hang": "x",
   "ma": "XD60OU",
-  "loai": "Cửa đi mở quay",
+  "loai": L("Cửa đi mở quay", "Hinged door"),
   "he": "d",
   "ketCau": "",
   "tags": [],
@@ -775,7 +795,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xd60ou-mg.webp",
@@ -792,7 +812,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 29,
   "hang": "x",
   "ma": "XD70OU",
-  "loai": "Cửa đi mở quay",
+  "loai": L("Cửa đi mở quay", "Hinged door"),
   "he": "d",
   "ketCau": "",
   "tags": [],
@@ -802,7 +822,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xd70ou-mg.webp",
@@ -819,7 +839,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 30,
   "hang": "x",
   "ma": "XD86OU",
-  "loai": "Cửa đi mở quay",
+  "loai": L("Cửa đi mở quay", "Hinged door"),
   "he": "d",
   "ketCau": "",
   "tags": [],
@@ -829,7 +849,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xd86ou-mg.webp",
@@ -846,7 +866,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 31,
   "hang": "x",
   "ma": "XDF120LS",
-  "loai": "Cửa xếp gấp",
+  "loai": L("Cửa xếp gấp", "Folding door"),
   "he": "f",
   "ketCau": "",
   "tags": [],
@@ -856,7 +876,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xdf120ls-mg.webp",
@@ -873,7 +893,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 32,
   "hang": "x",
   "ma": "XVE100IN",
-  "loai": "Hệ XVE (vách / thông gió)",
+  "loai": L("Hệ XVE (vách / thông gió)", "XVE system (glass wall / ventilation)"),
   "he": "v",
   "ketCau": "",
   "tags": [],
@@ -883,7 +903,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xve100in-mg.webp",
@@ -900,7 +920,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 33,
   "hang": "x",
   "ma": "XW110OU+Mesh",
-  "loai": "Cửa sổ mở quay",
+  "loai": L("Cửa sổ mở quay", "Casement window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -910,7 +930,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xw110ouplusmesh-mg.webp",
@@ -927,7 +947,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 34,
   "hang": "x",
   "ma": "XW125OU+Mesh",
-  "loai": "Cửa sổ mở quay",
+  "loai": L("Cửa sổ mở quay", "Casement window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -937,7 +957,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xw125ouplusmesh-mg.webp",
@@ -954,7 +974,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 35,
   "hang": "x",
   "ma": "XW125SS",
-  "loai": "Cửa sổ trượt",
+  "loai": L("Cửa sổ trượt", "Sliding window"),
   "he": "ws",
   "ketCau": "",
   "tags": [],
@@ -964,7 +984,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xw125ss-mg.webp",
@@ -981,7 +1001,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 36,
   "hang": "x",
   "ma": "XW60OU",
-  "loai": "Cửa sổ mở quay",
+  "loai": L("Cửa sổ mở quay", "Casement window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -991,7 +1011,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xw60ou-mg.webp",
@@ -1008,7 +1028,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 37,
   "hang": "x",
   "ma": "XW70OU",
-  "loai": "Cửa sổ mở quay",
+  "loai": L("Cửa sổ mở quay", "Casement window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -1018,7 +1038,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xw70ou-mg.webp",
@@ -1035,7 +1055,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 38,
   "hang": "x",
   "ma": "XW86OU",
-  "loai": "Cửa sổ mở quay",
+  "loai": L("Cửa sổ mở quay", "Casement window"),
   "he": "w",
   "ketCau": "",
   "tags": [],
@@ -1045,7 +1065,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xw86ou-mg.webp",
@@ -1062,7 +1082,7 @@ export const HE_CUA_DS: HeCua[] = [
   "id": 39,
   "hang": "x",
   "ma": "XW93SS",
-  "loai": "Cửa sổ trượt",
+  "loai": L("Cửa sổ trượt", "Sliding window"),
   "he": "ws",
   "ketCau": "",
   "tags": [],
@@ -1072,7 +1092,7 @@ export const HE_CUA_DS: HeCua[] = [
   "kinNuoc": "",
   "chiuGio": "",
   "chongTrom": "",
-  "ghiChu": "Phân loại theo mã hệ, [CẦN XÁC NHẬN] với GERTIO",
+  "ghiChu": GHI_CHU_PHAN_LOAI,
   "anh": {
    "c": [
     "/images/he-cua-gertio/gertio-xw93ss-mg.webp",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { L } from "@/lib/lang";
 
 export function SaoChep({ noiDung }: { noiDung: string }) {
   const [daChep, setDaChep] = useState(false);
@@ -18,7 +19,7 @@ export function SaoChep({ noiDung }: { noiDung: string }) {
         }
       }}
     >
-      {daChep ? "Đã sao chép" : "Sao chép"}
+      {daChep ? L("Đã sao chép", "Copied") : L("Sao chép", "Copy")}
     </button>
   );
 }

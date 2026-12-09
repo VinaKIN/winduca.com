@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { asset } from "@/lib/asset";
+import { L } from "@/lib/lang";
 import { MA_LOC_THEO_NHOM, SAN_PHAM, SO_HE_THEO_NHOM } from "@/lib/san-pham";
 
 /**
@@ -95,7 +96,7 @@ export function SanPhamBangChuyen() {
             e.stopPropagation();
           }
         }}
-        aria-label="Danh sách sản phẩm nổi bật"
+        aria-label={L("Danh sách sản phẩm nổi bật", "Featured products")}
         className={`flex gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:gap-6 md:px-10 [&::-webkit-scrollbar]:hidden [&_img]:pointer-events-none [&_a]:[-webkit-user-drag:none] md:select-none ${
           dangKeo ? "cursor-grabbing [scroll-snap-type:none]" : "cursor-grab snap-x snap-mandatory"
         }`}
@@ -107,7 +108,7 @@ export function SanPhamBangChuyen() {
               className="group relative grid w-[88%] shrink-0 snap-center overflow-hidden rounded-[28px] bg-than-chi text-white md:w-[78%] md:grid-cols-[1.1fr_1fr] md:rounded-[36px]"
             >
               <div className="relative min-h-[160px] md:min-h-[500px]">
-                <Image src={asset(p.anh)} alt={`${p.ten} trong không gian kiến trúc`} fill quality={60} sizes="(min-width: 768px) 45vw, 88vw" className="object-cover" draggable={false} />
+                <Image src={asset(p.anh)} alt={L(`${p.ten} trong không gian kiến trúc`, `${p.ten} in an architectural setting`)} fill quality={60} sizes="(min-width: 768px) 45vw, 88vw" className="object-cover" draggable={false} />
               </div>
               <div className="relative flex flex-col justify-center p-6 md:p-8">
                 <p className="nhan-muc text-accent">
@@ -116,8 +117,8 @@ export function SanPhamBangChuyen() {
                 <h3 className="mt-3 text-2xl font-semibold md:text-3xl">{p.ten}</h3>
                 <p className="mt-2 text-[15px] font-light leading-relaxed text-white/80">{p.mota}</p>
                 <p className="mt-4 border-t border-white/15 pt-4 text-[14px] text-white/75 md:pr-[250px]">
-                  Hệ tiêu biểu <span className="font-medium tabular-nums text-white">{p.ma}</span>
-                  <span className="mt-1 block text-white/60">{SO_HE_THEO_NHOM[p.nhom]} hệ {p.nhom.toLowerCase()} trong danh mục</span>
+                  {L("Hệ tiêu biểu", "Featured system")} <span className="font-medium tabular-nums text-white">{p.ma}</span>
+                  <span className="mt-1 block text-white/60">{L(`${SO_HE_THEO_NHOM[p.nhom]} hệ ${p.nhom.toLowerCase()} trong danh mục`, `${SO_HE_THEO_NHOM[p.nhom]} ${p.nhom.toLowerCase()} systems in the catalog`)}</span>
                 </p>
                 {/* mẫu góc của hệ tiêu biểu, đứng trên bệ nhạt */}
                 <div className="pointer-events-none absolute bottom-7 right-8 hidden h-[232px] w-[232px] md:block" aria-hidden="true">
@@ -125,7 +126,7 @@ export function SanPhamBangChuyen() {
                   <Image src={asset(p.mauGoc)} alt="" fill quality={70} sizes="232px" className="object-contain drop-shadow-[0_14px_16px_rgba(0,0,0,0.5)] transition-transform duration-700 group-hover:scale-[1.06]" draggable={false} />
                 </div>
                 <Link href={`/he-cua?h=${MA_LOC_THEO_NHOM[p.nhom]}`} draggable={false} className="nut nut-chinh mt-6 self-start">
-                  Khám phá ngay
+                  {L("Khám phá ngay", "Explore now")}
                 </Link>
               </div>
             </li>
@@ -136,7 +137,7 @@ export function SanPhamBangChuyen() {
       <div className="mt-5 flex items-center justify-center gap-4">
         <button
           type="button"
-          aria-label="Sản phẩm trước"
+          aria-label={L("Sản phẩm trước", "Previous product")}
           aria-disabled={chiSo === 0 ? true : undefined}
           onClick={() => toi(chiSo - 1)}
           className="flex h-11 w-11 items-center justify-center rounded-full bg-than-chi text-white transition-colors hover:bg-accent aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-than-chi"
@@ -150,7 +151,7 @@ export function SanPhamBangChuyen() {
             <button
               key={p.slug}
               type="button"
-              aria-label={`Đến ${p.ten}`}
+              aria-label={L(`Đến ${p.ten}`, `Go to ${p.ten}`)}
               aria-current={n === chiSo}
               onClick={() => toi(n)}
               className={`h-2 rounded-full transition-colors ${n === chiSo ? "w-6 bg-accent" : "w-2 bg-than-chi/25 hover:bg-than-chi/50"}`}
@@ -159,7 +160,7 @@ export function SanPhamBangChuyen() {
         </div>
         <button
           type="button"
-          aria-label="Sản phẩm sau"
+          aria-label={L("Sản phẩm sau", "Next product")}
           aria-disabled={chiSo >= tong - 1 ? true : undefined}
           onClick={() => toi(chiSo + 1)}
           className="flex h-11 w-11 items-center justify-center rounded-full bg-than-chi text-white transition-colors hover:bg-accent aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-than-chi"

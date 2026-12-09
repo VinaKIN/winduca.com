@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { L } from "@/lib/lang";
 
 /**
  * Hỗ trợ đọc bài (12/11/2026): thanh tiến độ đỏ chạy theo mức cuộn và mục lục nổi bám theo, đánh dấu mục đang đọc.
@@ -25,7 +26,7 @@ export function ThanhTienDoDoc() {
     };
   }, []);
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-transparent" role="progressbar" aria-label="Tiến độ đọc" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p * 100)}>
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-transparent" role="progressbar" aria-label={L("Tiến độ đọc", "Reading progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p * 100)}>
       <div className="h-full origin-left bg-accent motion-reduce:transition-none" style={{ transform: `scaleX(${p})` }} />
     </div>
   );
@@ -48,8 +49,8 @@ export function MucLucNoi({ muc }: { muc: { id: string; h: string }[] }) {
   }, [muc]);
 
   return (
-    <nav aria-label="Mục lục bài viết" className="lg:sticky lg:top-28">
-      <p className="text-[13px] font-medium tracking-[0.02em] text-than-chi/70">Trong bài này</p>
+    <nav aria-label={L("Mục lục bài viết", "Table of contents")} className="lg:sticky lg:top-28">
+      <p className="text-[13px] font-medium tracking-[0.02em] text-than-chi/70">{L("Trong bài này", "In this article")}</p>
       <ol className="mt-4 space-y-1 border-l border-than-chi/20">
         {muc.map((m, i) => (
           <li key={m.id}>

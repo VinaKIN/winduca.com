@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { asset } from "@/lib/asset";
+import { L } from "@/lib/lang";
 
 /**
  * Bố cục trang con theo mẫu Winboss (11/11/2026): tiêu đề giữa trang cỡ vừa, một dòng mô tả; tiêu đề mục bên trái cùng các tab lọc
@@ -32,7 +33,7 @@ export type TheAnh = {
   href?: string;
 };
 
-export function LuoiLoc({ tieuDe, tabs, the, ghiChu, tatCa = "Tất cả" }: { tieuDe: string; tabs: string[]; the: TheAnh[]; ghiChu?: ReactNode; tatCa?: string }) {
+export function LuoiLoc({ tieuDe, tabs, the, ghiChu, tatCa = L("Tất cả", "All") }: { tieuDe: string; tabs: string[]; the: TheAnh[]; ghiChu?: ReactNode; tatCa?: string }) {
   const [tab, setTab] = useState(tatCa);
   const idLuoi = useId();
   const ds = tab === tatCa ? the : the.filter((t) => t.tab.includes(tab));
@@ -45,7 +46,7 @@ export function LuoiLoc({ tieuDe, tabs, the, ghiChu, tatCa = "Tất cả" }: { t
           <h2 id={`${idLuoi}-h`} className="text-[1.6rem] font-semibold leading-none md:text-[1.9rem]">
             {tieuDe}
           </h2>
-          <div role="group" aria-label={`Lọc ${tieuDe.toLowerCase()}`} className="flex flex-wrap items-center gap-y-2 text-[14px]">
+          <div role="group" aria-label={L(`Lọc ${tieuDe.toLowerCase()}`, `Filter ${tieuDe.toLowerCase()}`)} className="flex flex-wrap items-center gap-y-2 text-[14px]">
             {moi.map((t, k) => (
               <span key={t} className="flex items-center">
                 {k > 0 && <i className="mx-4 h-[5px] w-[5px] rounded-full bg-than-chi/70" aria-hidden="true" />}
@@ -88,7 +89,7 @@ export function LuoiLoc({ tieuDe, tabs, the, ghiChu, tatCa = "Tất cả" }: { t
             );
           })}
         </ul>
-        {ds.length === 0 && <p className="mt-10 text-center text-than-chi/70">Chưa có nội dung trong mục này.</p>}
+        {ds.length === 0 && <p className="mt-10 text-center text-than-chi/70">{L("Chưa có nội dung trong mục này.", "Nothing in this section yet.")}</p>}
       </div>
     </section>
   );

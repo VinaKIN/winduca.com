@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { asset } from "@/lib/asset";
+import { L } from "@/lib/lang";
 import { TEN_HANG, type HeCua } from "@/lib/he-cua-du-lieu";
 import { HOTLINE, HOTLINE_TEL } from "@/lib/site";
 
@@ -13,11 +14,26 @@ import { HOTLINE, HOTLINE_TEL } from "@/lib/site";
  * Số hệ ở mỗi lựa chọn tính theo các bộ lọc còn lại, nên người xem thấy ngay lựa chọn nào còn kết quả.
  */
 export const BUOC = [
-  { so: 1, ten: "Hãng", dai: "Chọn hãng", goiY: "Bỏ trống để xem cả ba hãng." },
-  { so: 2, ten: "Loại hệ", dai: "Chọn loại hệ", goiY: "Chọn một hoặc nhiều loại hệ cửa." },
-  { so: 3, ten: "Đặc điểm", dai: "Chọn đặc điểm", goiY: "Kết cấu và chức năng bạn quan tâm, hoặc tìm theo mã hệ." },
-  { so: 4, ten: "Danh sách", dai: "Danh sách hệ cửa", goiY: "Bấm thẻ để xem thông số, tích ô góc thẻ để so sánh." },
-  { so: 5, ten: "So sánh", dai: "So sánh và tư vấn", goiY: "Đặt tối đa 3 hệ cạnh nhau hoặc nhận tư vấn." },
+  { so: 1, ten: L("Hãng", "Series"), dai: L("Chọn hãng", "Choose a series"), goiY: L("Bỏ trống để xem cả ba hãng.", "Leave blank to see every series.") },
+  { so: 2, ten: L("Loại hệ", "System type"), dai: L("Chọn loại hệ", "Choose a system type"), goiY: L("Chọn một hoặc nhiều loại hệ cửa.", "Choose one or more door system types.") },
+  {
+    so: 3,
+    ten: L("Đặc điểm", "Features"),
+    dai: L("Chọn đặc điểm", "Choose features"),
+    goiY: L("Kết cấu và chức năng bạn quan tâm, hoặc tìm theo mã hệ.", "The construction and functions you care about, or search by system code."),
+  },
+  {
+    so: 4,
+    ten: L("Danh sách", "List"),
+    dai: L("Danh sách hệ cửa", "Door system list"),
+    goiY: L("Bấm thẻ để xem thông số, tích ô góc thẻ để so sánh.", "Click a card to see specifications; tick the box on a card to compare."),
+  },
+  {
+    so: 5,
+    ten: L("So sánh", "Compare"),
+    dai: L("So sánh và tư vấn", "Compare and get advice"),
+    goiY: L("Đặt tối đa 3 hệ cạnh nhau hoặc nhận tư vấn.", "Put up to 3 systems side by side, or get advice."),
+  },
 ] as const;
 
 const ANH_HANG: Record<string, string> = {
@@ -27,23 +43,23 @@ const ANH_HANG: Record<string, string> = {
 };
 
 const LOAI_HE: { ma: string; ten: string; anh: string }[] = [
-  { ma: "w", ten: "Cửa sổ", anh: "/images/he-cua-gertio/gertio-xw70ou-mg.webp" },
-  { ma: "d", ten: "Cửa đi", anh: "/images/he-cua-gertio/gertio-xd70ou-mg.webp" },
-  { ma: "s", ten: "Cửa trượt", anh: "/images/he-cua-gertio/gertio-xd120ss-mg.webp" },
-  { ma: "l", ten: "Nâng trượt", anh: "/images/he-cua-gertio/gertio-xd120ls-mg.webp" },
-  { ma: "f", ten: "Xếp gấp", anh: "/images/he-cua-gertio/gertio-xdf120ls-mg.webp" },
-  { ma: "v", ten: "Vách kính", anh: "/images/he-cua-gertio/gertio-xcw65-mg.webp" },
+  { ma: "w", ten: L("Cửa sổ", "Window"), anh: "/images/he-cua-gertio/gertio-xw70ou-mg.webp" },
+  { ma: "d", ten: L("Cửa đi", "Hinged door"), anh: "/images/he-cua-gertio/gertio-xd70ou-mg.webp" },
+  { ma: "s", ten: L("Cửa trượt", "Sliding door"), anh: "/images/he-cua-gertio/gertio-xd120ss-mg.webp" },
+  { ma: "l", ten: L("Nâng trượt", "Lift & slide"), anh: "/images/he-cua-gertio/gertio-xd120ls-mg.webp" },
+  { ma: "f", ten: L("Xếp gấp", "Folding"), anh: "/images/he-cua-gertio/gertio-xdf120ls-mg.webp" },
+  { ma: "v", ten: L("Vách kính", "Glass wall"), anh: "/images/he-cua-gertio/gertio-xcw65-mg.webp" },
 ];
 
 const KET_CAU = [
-  { ma: "t", ten: "Có cầu cách nhiệt", mota: "Khung nhôm có thanh cầu ngăn dẫn nhiệt." },
-  { ma: "n", ten: "Không cầu nhiệt", mota: "Khung nhôm liền, gọn nhẹ." },
+  { ma: "t", ten: L("Có cầu cách nhiệt", "Thermal break"), mota: L("Khung nhôm có thanh cầu ngăn dẫn nhiệt.", "Aluminum frame with a thermal-break bar that blocks heat transfer.") },
+  { ma: "n", ten: L("Không cầu nhiệt", "No thermal break"), mota: L("Khung nhôm liền, gọn nhẹ.", "Solid aluminum frame, light and compact.") },
 ];
 const CHUC_NANG = [
-  { ma: "cn", ten: "Cách nhiệt cao", mota: "U-value thấp theo số liệu hãng." },
-  { ma: "an", ten: "An ninh cao", mota: "Chống đột nhập từ cấp RC2 trở lên." },
-  { ma: "de", ten: "Dễ tiếp cận", mota: "Ngưỡng thấp, dễ đi qua." },
-  { ma: "sm", ten: "Thông minh / Có động cơ", mota: "Vận hành bằng động cơ." },
+  { ma: "cn", ten: L("Cách nhiệt cao", "High thermal insulation"), mota: L("U-value thấp theo số liệu hãng.", "Low U-value, per manufacturer data.") },
+  { ma: "an", ten: L("An ninh cao", "High security"), mota: L("Chống đột nhập từ cấp RC2 trở lên.", "Burglar resistance from class RC2 and above.") },
+  { ma: "de", ten: L("Dễ tiếp cận", "Accessible"), mota: L("Ngưỡng thấp, dễ đi qua.", "Low threshold, easy to step through.") },
+  { ma: "sm", ten: L("Thông minh / Có động cơ", "Smart / Motorized"), mota: L("Vận hành bằng động cơ.", "Motor-operated.") },
 ];
 
 export type DemTheo = { hang: Record<string, number>; loai: Record<string, number>; ketCau: Record<string, number>; chucNang: Record<string, number> };
@@ -61,7 +77,7 @@ function Tick() {
 /* ---------- Thanh số 1–5 ---------- */
 export function ThanhBuoc({ buoc, dat, tomTat }: { buoc: number; dat: (b: number) => void; tomTat: string[] }) {
   return (
-    <nav aria-label="Các bước chọn hệ cửa" className="rounded-[18px] border border-[#e3e7ec] bg-white/95 px-3 py-4 shadow-[0_10px_34px_rgba(15,17,21,0.06)] md:px-6">
+    <nav aria-label={L("Các bước chọn hệ cửa", "Steps for choosing a door system")} className="rounded-[18px] border border-[#e3e7ec] bg-white/95 px-3 py-4 shadow-[0_10px_34px_rgba(15,17,21,0.06)] md:px-6">
       <ol className="relative grid grid-cols-5 gap-1">
         <div className="pointer-events-none absolute left-[10%] right-[10%] top-[21px] h-px bg-[#dfe3e9]" aria-hidden="true">
           <div className="h-full origin-left bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `scaleX(${(buoc - 1) / 4})` }} />
@@ -89,7 +105,7 @@ export function ThanhBuoc({ buoc, dat, tomTat }: { buoc: number; dat: (b: number
                   ) : (
                     b.so
                   )}
-                  <span className="sr-only"> bước {b.so}</span>
+                  <span className="sr-only">{L(` bước ${b.so}`, ` step ${b.so}`)}</span>
                 </span>
                 <span className={`text-[12.5px] font-bold leading-tight transition-colors md:text-[14px] ${dang ? "text-than-chi" : "text-[#4b5563] group-hover:text-than-chi"} ${dang ? "" : "max-sm:hidden"}`}>{b.ten}</span>
                 <span className="hidden max-w-[16ch] truncate text-[12px] leading-tight text-[#697280] md:block">{tomTat[b.so - 1]}</span>
@@ -107,7 +123,7 @@ export function KhungBuoc({ buoc, children }: { buoc: number; children: ReactNod
   const b = BUOC[buoc - 1];
   return (
     <section aria-labelledby={`buoc-${buoc}`} className="anh-doi mt-6">
-      <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent-text">Bước {buoc} / 5</p>
+      <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent-text">{L(`Bước ${buoc} / 5`, `Step ${buoc} / 5`)}</p>
       <h2 id={`buoc-${buoc}`} className="mt-1.5 text-[clamp(1.5rem,2.6vw,2.1rem)] font-bold leading-tight">
         {b.dai}
       </h2>
@@ -119,9 +135,9 @@ export function KhungBuoc({ buoc, children }: { buoc: number; children: ReactNod
 
 /* ---------- Bước 1: hãng ---------- */
 export function BuocHang({ chon, dat, dem }: { chon: string; dat: (h: string) => void; dem: DemTheo }) {
-  const ds = [{ ma: "", ten: "Tất cả dòng" }, ...(["n", "x"] as const).map((h) => ({ ma: h as string, ten: TEN_HANG[h] }))];
+  const ds = [{ ma: "", ten: L("Tất cả dòng", "All series") }, ...(["n", "x"] as const).map((h) => ({ ma: h as string, ten: TEN_HANG[h] }))];
   return (
-    <div role="radiogroup" aria-label="Hãng" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div role="radiogroup" aria-label={L("Hãng", "Series")} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {ds.map((h) => {
         const on = chon === h.ma;
         return (
@@ -139,7 +155,7 @@ export function BuocHang({ chon, dat, dem }: { chon: string; dat: (h: string) =>
             </span>
             <span className="flex items-baseline justify-between gap-3 px-5 py-4">
               <span className="text-[1.15rem] font-bold">{h.ten}</span>
-              <span className="text-[13px] tabular-nums text-[#697280]">{dem.hang[h.ma] ?? 0} hệ</span>
+              <span className="text-[13px] tabular-nums text-[#697280]">{dem.hang[h.ma] ?? 0} {L("hệ", "systems")}</span>
             </span>
           </button>
         );
@@ -151,7 +167,7 @@ export function BuocHang({ chon, dat, dem }: { chon: string; dat: (h: string) =>
 /* ---------- Bước 2: loại hệ (chọn nhiều) ---------- */
 export function BuocLoai({ chon, bat, dem }: { chon: string[]; bat: (m: string) => void; dem: DemTheo }) {
   return (
-    <div role="group" aria-label="Loại hệ" className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+    <div role="group" aria-label={L("Loại hệ", "System type")} className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
       {LOAI_HE.map((l) => {
         const on = chon.includes(l.ma);
         const n = dem.loai[l.ma] ?? 0;
@@ -170,7 +186,7 @@ export function BuocLoai({ chon, bat, dem }: { chon: string[]; bat: (m: string) 
             </span>
             <span className="block px-4 py-3">
               <span className="block text-[1.02rem] font-bold">{l.ten}</span>
-              <span className="block text-[13px] tabular-nums text-[#697280]">{n} hệ</span>
+              <span className="block text-[13px] tabular-nums text-[#697280]">{n} {L("hệ", "systems")}</span>
             </span>
           </button>
         );
@@ -199,7 +215,7 @@ function Chon({ on, tat, ten, mota, n, bam }: { on: boolean; tat: boolean; ten: 
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline justify-between gap-3">
           <span className="text-[1rem] font-bold">{ten}</span>
-          <span className="text-[13px] tabular-nums text-[#697280]">{n} hệ</span>
+          <span className="text-[13px] tabular-nums text-[#697280]">{n} {L("hệ", "systems")}</span>
         </span>
         <span className="mt-0.5 block text-[13.5px] leading-snug text-[#697280]">{mota}</span>
       </span>
@@ -211,7 +227,7 @@ export function BuocDacDiem({ k, f, bat, dem, q, doiQ }: { k: string[]; f: strin
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">Kết cấu</h3>
+        <h3 className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">{L("Kết cấu", "Construction")}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           {KET_CAU.map((x) => (
             <Chon key={x.ma} on={k.includes(x.ma)} tat={(dem.ketCau[x.ma] ?? 0) === 0 && !k.includes(x.ma)} ten={x.ten} mota={x.mota} n={dem.ketCau[x.ma] ?? 0} bam={() => bat("k", x.ma)} />
@@ -219,7 +235,7 @@ export function BuocDacDiem({ k, f, bat, dem, q, doiQ }: { k: string[]; f: strin
         </div>
       </div>
       <div>
-        <h3 className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">Chức năng</h3>
+        <h3 className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">{L("Chức năng", "Functions")}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           {CHUC_NANG.map((x) => (
             <Chon key={x.ma} on={f.includes(x.ma)} tat={(dem.chucNang[x.ma] ?? 0) === 0 && !f.includes(x.ma)} ten={x.ten} mota={x.mota} n={dem.chucNang[x.ma] ?? 0} bam={() => bat("f", x.ma)} />
@@ -228,14 +244,14 @@ export function BuocDacDiem({ k, f, bat, dem, q, doiQ }: { k: string[]; f: strin
       </div>
       <div>
         <label htmlFor="tim-ma-he" className="mb-2.5 block text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">
-          Hoặc tìm theo mã hệ
+          {L("Hoặc tìm theo mã hệ", "Or search by system code")}
         </label>
         <input
           id="tim-ma-he"
           type="search"
           value={q}
           onChange={(e) => doiQ(e.target.value)}
-          placeholder="Ví dụ: XW70OU, ND120LS"
+          placeholder={L("Ví dụ: XW70OU, ND120LS", "For example: XW70OU, ND120LS")}
           className="min-h-11 w-full max-w-md rounded-[12px] border border-[#e3e7ec] bg-white px-4 text-[15px] outline-none focus:border-than-chi"
         />
       </div>
@@ -250,10 +266,15 @@ export function BuocSoSanh({ ds, bo, moBang, veDanhSach }: { ds: HeCua[]; bo: (r
       <div>
         {ds.length === 0 ? (
           <div className="rounded-[18px] border border-dashed border-[#c3cad4] bg-white/70 p-8 text-center">
-            <p className="text-[1.1rem] font-bold">Chưa chọn hệ nào để so sánh</p>
-            <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-[#697280]">Quay lại bước 4, tích ô vuông ở góc thẻ hoặc bấm &quot;So sánh&quot; trong hộp thông số để đặt tối đa 3 hệ cạnh nhau.</p>
+            <p className="text-[1.1rem] font-bold">{L("Chưa chọn hệ nào để so sánh", "No systems selected to compare")}</p>
+            <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-[#697280]">
+              {L(
+                "Quay lại bước 4, tích ô vuông ở góc thẻ hoặc bấm \"So sánh\" trong hộp thông số để đặt tối đa 3 hệ cạnh nhau.",
+                "Go back to step 4, tick the box on a card or click \"Compare\" in the specifications box to put up to 3 systems side by side.",
+              )}
+            </p>
             <button type="button" onClick={veDanhSach} className="nut nut-dac mt-5">
-              Về danh sách
+              {L("Về danh sách", "Back to the list")}
             </button>
           </div>
         ) : (
@@ -267,7 +288,7 @@ export function BuocSoSanh({ ds, bo, moBang, veDanhSach }: { ds: HeCua[]; bo: (r
                   <span className="block text-[12px] font-bold uppercase tracking-[0.14em] text-[#697280]">{TEN_HANG[r.hang]}</span>
                   <span className="mt-0.5 block text-[1.05rem] font-bold leading-snug">{r.ma}</span>
                   <button type="button" onClick={() => bo(r)} className="mt-2 min-h-11 text-[13px] text-[#697280] underline underline-offset-4 hover:text-than-chi">
-                    Bỏ khỏi so sánh
+                    {L("Bỏ khỏi so sánh", "Remove from comparison")}
                   </button>
                 </span>
               </li>
@@ -276,17 +297,22 @@ export function BuocSoSanh({ ds, bo, moBang, veDanhSach }: { ds: HeCua[]; bo: (r
         )}
       </div>
       <div className="rounded-[18px] border border-[#e3e7ec] bg-white p-6">
-        <h3 className="text-[1.15rem] font-bold">Bước tiếp theo</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-[#697280]">Số liệu do hãng công bố, mang tính tham khảo. Chuyên viên GERTIO giúp chọn đúng hệ theo bản vẽ và cấu hình công trình.</p>
+        <h3 className="text-[1.15rem] font-bold">{L("Bước tiếp theo", "Next step")}</h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-[#697280]">
+          {L(
+            "Số liệu do hãng công bố, mang tính tham khảo. Chuyên viên GERTIO giúp chọn đúng hệ theo bản vẽ và cấu hình công trình.",
+            "Figures are published by the manufacturer and are for reference. A GERTIO specialist helps you choose the right system from your drawings and project configuration.",
+          )}
+        </p>
         <div className="mt-5 flex flex-col gap-3">
           <button type="button" onClick={moBang} disabled={ds.length < 2} className="nut nut-chinh disabled:opacity-50">
-            Mở bảng so sánh {ds.length > 1 ? `(${ds.length} hệ)` : ""}
+            {L("Mở bảng so sánh", "Open comparison table")} {ds.length > 1 ? `(${ds.length} ${L("hệ", "systems")})` : ""}
           </button>
           <Link href="/lien-he" className="nut nut-dac">
-            Nhận tư vấn
+            {L("Nhận tư vấn", "Get a consultation")}
           </Link>
           <a href={HOTLINE_TEL} className="nut nut-vien-sang">
-            Gọi {HOTLINE}
+            {L("Gọi", "Call")} {HOTLINE}
           </a>
         </div>
       </div>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
+import { L } from "@/lib/lang";
 
 export type DichVu = { so: string; t: string; m: string; anh: string; pos: string };
 
@@ -54,7 +55,7 @@ export function DichVuTruot({ muc }: { muc: DichVu[] }) {
       <ul
         ref={ds}
         onScroll={khiCuon}
-        aria-label="Danh sách dịch vụ"
+        aria-label={L("Danh sách dịch vụ", "Services")}
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {muc.map((d) => (
@@ -80,23 +81,23 @@ export function DichVuTruot({ muc }: { muc: DichVu[] }) {
       </ul>
 
       <div className="mt-4 flex items-center justify-center gap-4">
-        <button type="button" aria-label="Dịch vụ trước" onClick={() => toi(i - 1)} className="flex h-10 w-10 items-center justify-center rounded-full bg-than-chi text-white transition-colors hover:bg-accent">
+        <button type="button" aria-label={L("Dịch vụ trước", "Previous service")} onClick={() => toi(i - 1)} className="flex h-10 w-10 items-center justify-center rounded-full bg-than-chi text-white transition-colors hover:bg-accent">
           <MuiTen huong="trai" />
         </button>
-        <div className="flex gap-2" role="tablist" aria-label="Chọn dịch vụ">
+        <div className="flex gap-2" role="tablist" aria-label={L("Chọn dịch vụ", "Choose a service")}>
           {muc.map((d, k) => (
             <button
               key={d.so}
               type="button"
               role="tab"
               aria-selected={k === i}
-              aria-label={`Dịch vụ ${d.so}: ${d.t}`}
+              aria-label={L(`Dịch vụ ${d.so}: ${d.t}`, `Service ${d.so}: ${d.t}`)}
               onClick={() => toi(k)}
               className={`h-2 rounded-full transition-colors ${k === i ? "w-6 bg-accent" : "w-2 bg-than-chi/25 hover:bg-than-chi/50"}`}
             />
           ))}
         </div>
-        <button type="button" aria-label="Dịch vụ sau" onClick={() => toi(i + 1)} className="flex h-10 w-10 items-center justify-center rounded-full bg-than-chi text-white transition-colors hover:bg-accent">
+        <button type="button" aria-label={L("Dịch vụ sau", "Next service")} onClick={() => toi(i + 1)} className="flex h-10 w-10 items-center justify-center rounded-full bg-than-chi text-white transition-colors hover:bg-accent">
           <MuiTen huong="phai" />
         </button>
       </div>

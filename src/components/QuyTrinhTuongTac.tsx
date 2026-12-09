@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { KhungAnhChong, type AnhKhung } from "./KhungAnh";
+import { L } from "@/lib/lang";
 
 /**
  * Quy trình kiểm soát chất lượng tương tác (11/11/2026): bấm một bước thì ảnh và thông tin đổi theo.
@@ -17,32 +18,32 @@ type Buoc = {
 
 const BUOC: Buoc[] = [
   {
-    t: "Kiểm tra bản vẽ",
-    m: "Rà soát bản vẽ và yêu cầu kiến trúc trước khi bóc tách.",
-    diem: ["Đối chiếu kích thước từng ô cửa", "Xác nhận kiểu mở và hướng mở", "Ghi chú yêu cầu màu và hoàn thiện"],
-    chinh: { src: "/images/xuong/ban-ve-chuyen-gia-v2.webp", alt: "Chuyên viên giải thích mặt cắt trên bản vẽ", chuThich: "Rà soát bản vẽ", so: "FIG. 01", viTri: "center 40%", diem: { x: "40%", y: "36%", nhan: "Mặt cắt, kích thước" } },
-    phu: { src: "/images/engineering/section-drawing-1.webp", alt: "Bản vẽ mặt cắt khung cửa", viTri: "center" },
+    t: L("Kiểm tra bản vẽ", "Drawing review"),
+    m: L("Rà soát bản vẽ và yêu cầu kiến trúc trước khi bóc tách.", "We review the drawings and architectural requirements before the take-off."),
+    diem: L(["Đối chiếu kích thước từng ô cửa", "Xác nhận kiểu mở và hướng mở", "Ghi chú yêu cầu màu và hoàn thiện"], ["Check the size of each opening", "Confirm opening type and swing direction", "Note color and finish requirements"]),
+    chinh: { src: "/images/xuong/ban-ve-chuyen-gia-v2.webp", alt: L("Chuyên viên giải thích mặt cắt trên bản vẽ", "Specialist explaining a cross-section on a drawing"), chuThich: L("Rà soát bản vẽ", "Drawing review"), so: "FIG. 01", viTri: "center 40%", diem: { x: "40%", y: "36%", nhan: L("Mặt cắt, kích thước", "Cross-section, dimensions") } },
+    phu: { src: "/images/engineering/section-drawing-1.webp", alt: L("Bản vẽ mặt cắt khung cửa", "Cross-section drawing of a door frame"), viTri: "center" },
   },
   {
-    t: "Kiểm tra vật tư",
-    m: "Đối chiếu hệ nhôm, kính và phụ kiện với đề xuất.",
-    diem: ["Hệ nhôm đúng đề xuất", "Kính và gioăng đúng loại", "Phụ kiện đồng bộ màu với khung"],
-    chinh: { src: "/images/materials/profile-samples.webp", alt: "Mẫu thanh nhôm profile", chuThich: "Đối chiếu vật tư", so: "FIG. 02", viTri: "center", diem: { x: "50%", y: "42%", nhan: "Mẫu thanh nhôm" } },
-    phu: { src: "/images/materials/swatches.webp", alt: "Bảng mẫu màu vật liệu", viTri: "center" },
+    t: L("Kiểm tra vật tư", "Materials check"),
+    m: L("Đối chiếu hệ nhôm, kính và phụ kiện với đề xuất.", "We check the aluminum system, glass and hardware against the proposal."),
+    diem: L(["Hệ nhôm đúng đề xuất", "Kính và gioăng đúng loại", "Phụ kiện đồng bộ màu với khung"], ["Aluminum system matches the proposal", "Correct glass and gasket types", "Hardware color matches the frame"]),
+    chinh: { src: "/images/materials/profile-samples.webp", alt: L("Mẫu thanh nhôm profile", "Aluminum profile samples"), chuThich: L("Đối chiếu vật tư", "Materials check"), so: "FIG. 02", viTri: "center", diem: { x: "50%", y: "42%", nhan: L("Mẫu thanh nhôm", "Aluminum profile sample") } },
+    phu: { src: "/images/materials/swatches.webp", alt: L("Bảng mẫu màu vật liệu", "Material color swatches"), viTri: "center" },
   },
   {
-    t: "Kiểm soát gia công",
-    m: "Gia công theo bản vẽ và kiểm tra trước khi xuất xưởng.",
-    diem: ["Cắt, phay, khoan theo bản vẽ", "Kiểm tra góc ép và lắp cánh", "Kiểm tra trước khi xuất xưởng"],
-    chinh: { src: "/images/xuong/may-khoan-nhom-v2.webp", alt: "Gia công thanh nhôm tại xưởng", chuThich: "Gia công tại xưởng", so: "FIG. 03", viTri: "55% 50%", diem: { x: "46%", y: "34%", nhan: "Đầu khoan, phay" } },
-    phu: { src: "/images/xuong/kiem-tra-gia-cong-v2.webp", alt: "Kiểm tra chi tiết sau gia công", viTri: "center" },
+    t: L("Kiểm soát gia công", "Fabrication control"),
+    m: L("Gia công theo bản vẽ và kiểm tra trước khi xuất xưởng.", "Fabricated to the drawings and inspected before leaving the workshop."),
+    diem: L(["Cắt, phay, khoan theo bản vẽ", "Kiểm tra góc ép và lắp cánh", "Kiểm tra trước khi xuất xưởng"], ["Cutting, milling and drilling to the drawings", "Check corner crimping and leaf assembly", "Inspection before leaving the workshop"]),
+    chinh: { src: "/images/xuong/may-khoan-nhom-v2.webp", alt: L("Gia công thanh nhôm tại xưởng", "Aluminum profile being machined in the workshop"), chuThich: L("Gia công tại xưởng", "Workshop fabrication"), so: "FIG. 03", viTri: "55% 50%", diem: { x: "46%", y: "34%", nhan: L("Đầu khoan, phay", "Drilling and milling head") } },
+    phu: { src: "/images/xuong/kiem-tra-gia-cong-v2.webp", alt: L("Kiểm tra chi tiết sau gia công", "Inspecting a detail after fabrication"), viTri: "center" },
   },
   {
-    t: "Nghiệm thu",
-    m: "Kiểm tra vận hành và hoàn thiện tại công trình.",
-    diem: ["Chạy thử đóng mở từng cánh", "Kiểm tra độ kín và hoàn thiện", "Bàn giao và hướng dẫn sử dụng"],
-    chinh: { src: "/images/products/lift-slide.webp", alt: "Cửa trượt nâng sau khi lắp đặt", chuThich: "Nghiệm thu tại công trình", so: "FIG. 04", viTri: "center", diem: { x: "58%", y: "46%", nhan: "Vận hành cánh cửa" } },
-    phu: { src: "/images/products/lift-slide-hover.webp", alt: "Cửa trượt nâng nhìn từ góc khác", viTri: "center" },
+    t: L("Nghiệm thu", "Handover"),
+    m: L("Kiểm tra vận hành và hoàn thiện tại công trình.", "We check operation and finish on site."),
+    diem: L(["Chạy thử đóng mở từng cánh", "Kiểm tra độ kín và hoàn thiện", "Bàn giao và hướng dẫn sử dụng"], ["Test-run each leaf open and closed", "Check sealing and finish", "Hand over with operating instructions"]),
+    chinh: { src: "/images/products/lift-slide.webp", alt: L("Cửa trượt nâng sau khi lắp đặt", "Lift & slide door after installation"), chuThich: L("Nghiệm thu tại công trình", "On-site handover"), so: "FIG. 04", viTri: "center", diem: { x: "58%", y: "46%", nhan: L("Vận hành cánh cửa", "Leaf operation") } },
+    phu: { src: "/images/products/lift-slide-hover.webp", alt: L("Cửa trượt nâng nhìn từ góc khác", "Lift & slide door from another angle"), viTri: "center" },
   },
 ];
 
@@ -77,7 +78,7 @@ export function QuyTrinhTuongTac({ daoBen = false }: { daoBen?: boolean }) {
 
       <div className={`relative min-w-0 ${daoBen ? "lg:order-1" : ""}`}>
         <div className="absolute left-0 right-0 top-[1.6rem] hidden h-px bg-than-chi/20 lg:block" aria-hidden="true" />
-        <div role="tablist" aria-label="Các bước kiểm soát chất lượng" className="relative grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-x-6">
+        <div role="tablist" aria-label={L("Các bước kiểm soát chất lượng", "Quality control steps")} className="relative grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-x-6">
           {BUOC.map((x, k) => {
             const dang = k === i;
             return (
@@ -113,7 +114,7 @@ export function QuyTrinhTuongTac({ daoBen = false }: { daoBen?: boolean }) {
         {/* Thông tin của bước đang chọn */}
         <div id="buoc-chi-tiet" role="tabpanel" aria-labelledby={`buoc-${i}`} className="dau-goc mt-8 rounded-[6px] border border-than-chi/10 bg-white p-5 md:p-6">
           <p className="nhan-muc text-accent">
-            Bước {String(i + 1).padStart(2, "0")} · {b.t}
+            {L("Bước", "Step")} {String(i + 1).padStart(2, "0")} · {b.t}
           </p>
           <ul key={i} className="mt-4 space-y-2.5 text-[15px] text-than-chi/80">
             {b.diem.map((d) => (
@@ -127,7 +128,7 @@ export function QuyTrinhTuongTac({ daoBen = false }: { daoBen?: boolean }) {
             <button
               type="button"
               onClick={() => setI((v) => (v + BUOC.length - 1) % BUOC.length)}
-              aria-label="Bước trước"
+              aria-label={L("Bước trước", "Previous step")}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-than-chi/20 transition-colors hover:border-accent hover:text-accent"
             >
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -137,14 +138,14 @@ export function QuyTrinhTuongTac({ daoBen = false }: { daoBen?: boolean }) {
             <button
               type="button"
               onClick={() => setI((v) => (v + 1) % BUOC.length)}
-              aria-label="Bước sau"
+              aria-label={L("Bước sau", "Next step")}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-than-chi/20 transition-colors hover:border-accent hover:text-accent"
             >
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m9 6 6 6-6 6" />
               </svg>
             </button>
-            <span className="text-xs text-than-chi/65">Quy trình tham khảo, đội kỹ thuật sẽ xác nhận chi tiết.</span>
+            <span className="text-xs text-than-chi/65">{L("Quy trình tham khảo, đội kỹ thuật sẽ xác nhận chi tiết.", "Reference process; our technical team will confirm the details.")}</span>
           </div>
         </div>
       </div>

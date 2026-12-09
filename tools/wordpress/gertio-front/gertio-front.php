@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GERTIO Front
  * Description: Phục vụ giao diện GERTIO (bản build Next.js, giống bản WINDUCA) từ bên trong WordPress: trang tĩnh, tệp /_next, /images, /brand và điểm nhận form liên hệ. Trang không có trong gói (ví dụ Hệ cửa) vẫn do WordPress xử lý.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: GERTIO
  */
 if (!defined('ABSPATH')) { exit; }
@@ -36,11 +36,17 @@ add_action('plugins_loaded', function () {
     if (strpos($path, '/wp-') === 0 || strpos($path, '/xmlrpc') === 0) { return; }
 
     // Tệp tĩnh: /_next/*, /images/*, /brand/*, favicon
-    if (preg_match('#^/(_next|images|brand)/#', $path) || $path === '/favicon.ico') {
-        foreach (array(GERTIO_FRONT_DIR, WP_PLUGIN_DIR . '/gertio-front-anh/site/') as $goc) {
-            $tep = $goc . ltrim($path, '/');
-            if (is_file($tep)) { gertio_front_gui_tep($tep, true); }
+    // Bản tiếng Việt nằm dưới /vi/ (site/vi/...): /vi/_next/* là của riêng bản VI; ảnh, logo dùng chung với bản EN ở gốc.
+    if (preg_match('#^/(vi/)?(_next|images|brand)/#', $path) || $path === '/favicon.ico' || $path === '/vi/favicon.ico') {
+        $ung_vien = array($path);
+        if (strpos($path, '/vi/') === 0 && strpos($path, '/vi/_next/') !== 0) { $ung_vien[] = substr($path, 3); }
+        foreach ($ung_vien as $dg) {
+            foreach (array(GERTIO_FRONT_DIR, WP_PLUGIN_DIR . '/gertio-front-vi/site/', WP_PLUGIN_DIR . '/gertio-front-anh/site/') as $goc) {
+                $tep = $goc . ltrim($dg, '/');
+                if (is_file($tep)) { gertio_front_gui_tep($tep, true); }
+            }
         }
+        $path = end($ung_vien);
         // Ảnh hệ cửa GERTIO nằm trong thư viện Media (uploads/2026/12)
         if (strpos($path, '/images/he-cua-gertio/') === 0) {
             $tep = WP_CONTENT_DIR . '/uploads/2026/12/' . basename($path);
@@ -53,6 +59,8 @@ add_action('plugins_loaded', function () {
     if (preg_match('#\.[a-z0-9]{2,5}$#i', $path) && !preg_match('#/index\.txt$#', $path)) { return; }
     $p = trim($path, '/');
     $tep = GERTIO_FRONT_DIR . ($p === '' ? '' : $p . '/') . 'index.html';
+    // Trang tiếng Việt (/vi/...) nằm trong plugin gertio-front-vi (tách riêng vì kích thước gói)
+    if (!is_file($tep) && ($p === 'vi' || strpos($p, 'vi/') === 0)) { $tep = WP_PLUGIN_DIR . '/gertio-front-vi/site/' . $p . '/index.html'; }
     if (substr($path, -1) !== '/' && $p !== '' && is_file($tep)) {
         wp_redirect(home_url('/' . $p . '/') . (isset($_SERVER['QUERY_STRING']) && $_SERVER['QUERY_STRING'] !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''), 301);
         exit;

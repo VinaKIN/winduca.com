@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { L } from "@/lib/lang";
 
 const KHOA = "winduca-cookie";
 
@@ -48,17 +49,17 @@ export function CookieBanner() {
       className="kinh-mo fixed bottom-4 left-4 z-[60] max-w-[22rem] rounded-sm p-4 text-sm text-nga"
     >
       <p>
-        Chúng tôi chỉ dùng cookie cần thiết cho website. Cookie đo lường và bản đồ chỉ chạy khi anh chị đồng ý.{" "}
+        {L("Chúng tôi chỉ dùng cookie cần thiết cho website. Cookie đo lường và bản đồ chỉ chạy khi anh chị đồng ý.", "We only use cookies the site needs. Analytics and map cookies run only if you agree.")}{" "}
         <Link href="/chinh-sach-cookie" className="underline">
-          Chính sách cookie
+          {L("Chính sách cookie", "Cookie Policy")}
         </Link>
       </p>
       <div className="mt-4 flex gap-2">
         <button type="button" onClick={() => chon("tu-choi")} className="nut nut-vien !min-h-10 flex-1 !py-2">
-          Từ chối
+          {L("Từ chối", "Decline")}
         </button>
         <button type="button" onClick={() => chon("dong-y")} className="nut nut-chinh !min-h-10 flex-1 !py-2">
-          Đồng ý
+          {L("Đồng ý", "Accept")}
         </button>
       </div>
     </div>

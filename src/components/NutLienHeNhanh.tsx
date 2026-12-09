@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { HOTLINE, HOTLINE_TEL } from "@/lib/site";
+import { L } from "@/lib/lang";
 
 /** Nút tròn đỏ cố định góc dưới phải (kiểu Winboss): mở danh sách liên hệ nhanh. */
 export function NutLienHeNhanh() {
@@ -16,11 +17,11 @@ export function NutLienHeNhanh() {
   }, [mo]);
 
   const muc = [
-    { href: HOTLINE_TEL, nhan: `Gọi ${HOTLINE}`, ngoai: true },
-    { href: "/lien-he", nhan: "Gửi liên hệ" },
-    { href: "/trai-nghiem#sample-box", nhan: "Nhận hộp mẫu góc nhôm" },
-    { href: "/trai-nghiem#showroom", nhan: "Đặt lịch showroom" },
-    { href: "/hop-tac", nhan: "Hợp tác đối tác" },
+    { href: HOTLINE_TEL, nhan: L(`Gọi ${HOTLINE}`, `Call ${HOTLINE}`), ngoai: true },
+    { href: "/lien-he", nhan: L("Gửi liên hệ", "Send a message") },
+    { href: "/trai-nghiem#sample-box", nhan: L("Nhận hộp mẫu góc nhôm", "Get an aluminum corner sample box") },
+    { href: "/trai-nghiem#showroom", nhan: L("Đặt lịch showroom", "Book a showroom visit") },
+    { href: "/hop-tac", nhan: L("Hợp tác đối tác", "Partner with us") },
   ];
 
   return (
@@ -49,7 +50,7 @@ export function NutLienHeNhanh() {
         type="button"
         aria-expanded={mo}
         aria-controls={mo ? "lien-he-nhanh" : undefined}
-        aria-label={mo ? "Đóng liên hệ nhanh" : "Mở liên hệ nhanh"}
+        aria-label={mo ? L("Đóng liên hệ nhanh", "Close quick contact") : L("Mở liên hệ nhanh", "Open quick contact")}
         onClick={() => setMo((v) => !v)}
         className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_24px_rgba(35,31,32,0.25)] transition-colors hover:bg-accent-dam md:h-14 md:w-14"
       >

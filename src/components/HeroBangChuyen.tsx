@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
+import { L } from "@/lib/lang";
 
 /**
  * Sân khấu một mẫu cho hero /he-cua: mỗi lúc một mẫu góc đứng trên bệ tối có phản chiếu mờ, hào quang nhạt phía sau,
@@ -38,8 +39,8 @@ export function HeroBangChuyen({ mau }: { mau: MauNoiBat[] }) {
       onMouseEnter={() => (dungTuQuay.current = true)}
       onMouseLeave={() => (dungTuQuay.current = false)}
       role="group"
-      aria-roledescription="băng chuyền"
-      aria-label="Mẫu góc nổi bật"
+      aria-roledescription={L("băng chuyền", "carousel")}
+      aria-label={L("Mẫu góc nổi bật", "Featured corner samples")}
     >
       {/* hào quang nhạt phía sau mẫu */}
       <div className="hc-hao-quang pointer-events-none absolute left-1/2 top-[8%] h-[72%] w-[86%] -translate-x-1/2" aria-hidden="true" />
@@ -57,7 +58,7 @@ export function HeroBangChuyen({ mau }: { mau: MauNoiBat[] }) {
             key={m.src}
             type="button"
             tabIndex={chinh ? -1 : 0}
-            aria-label={`${m.hang} ${m.ma}${chinh ? " (đang hiển thị)" : ""}`}
+            aria-label={`${m.hang} ${m.ma}${chinh ? L(" (đang hiển thị)", " (showing)") : ""}`}
             onFocus={() => setDang(i)}
             onClick={() => setDang(i)}
             onMouseEnter={() => nhin && !chinh && setDang(i)}

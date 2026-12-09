@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { LeadForm } from "./LeadForm";
 import { asset } from "@/lib/asset";
 import { NHOM_DOI_TAC, type NhomDoiTac } from "@/lib/doi-tac";
+import { L } from "@/lib/lang";
 
 /**
  * Chọn nhóm đối tác (đại lý, nhà thầu, kiến trúc sư) và đăng ký hợp tác. Hai khối dùng chung nhóm đang chọn qua sự kiện
@@ -71,7 +72,7 @@ export function ChonNhomDoiTac() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[0.75fr_1.7fr] lg:gap-8">
-      <div role="tablist" aria-label="Nhóm đối tác" className="flex snap-x gap-3 overflow-x-auto pb-1 [scrollbar-width:none] lg:grid lg:grid-rows-3 lg:gap-4 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
+      <div role="tablist" aria-label={L("Nhóm đối tác", "Partner groups")} className="flex snap-x gap-3 overflow-x-auto pb-1 [scrollbar-width:none] lg:grid lg:grid-rows-3 lg:gap-4 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
         {NHOM_DOI_TAC.map((x, k) => {
           const dang = id === x.id;
           return (
@@ -117,12 +118,12 @@ export function ChonNhomDoiTac() {
         <div className="p-5 md:p-6">
           <p className="max-w-2xl text-[15px] leading-relaxed text-than-chi/75">{n.tomTat}</p>
           <div className="mt-4 grid gap-5 md:grid-cols-3">
-            <Cot tieuDe="Quyền lợi" ds={n.quyenLoi} />
-            <Cot tieuDe="Hỗ trợ kỹ thuật" ds={n.kyThuat} />
-            <Cot tieuDe="Tài liệu" ds={n.taiLieu} />
+            <Cot tieuDe={L("Quyền lợi", "Benefits")} ds={n.quyenLoi} />
+            <Cot tieuDe={L("Hỗ trợ kỹ thuật", "Technical support")} ds={n.kyThuat} />
+            <Cot tieuDe={L("Tài liệu", "Documents")} ds={n.taiLieu} />
           </div>
           <a href="#dang-ky-tham-quan" className="nut nut-chinh mt-5">
-            Đăng ký hợp tác nhóm này
+            {L("Đăng ký hợp tác nhóm này", "Apply to partner as this group")}
           </a>
         </div>
       </div>
@@ -137,12 +138,12 @@ export function DangKyDoiTac() {
   return (
     <div className="grid gap-6 lg:grid-cols-[0.8fr_1.5fr] lg:gap-12">
       <div>
-        <p className="nhan-muc text-accent">Đăng ký hợp tác</p>
+        <p className="nhan-muc text-accent">{L("Đăng ký hợp tác", "Partner sign-up")}</p>
         <h2 className="mt-3 text-[clamp(1.625rem,2.6vw,2.4rem)] font-light leading-[1.15] tracking-[-0.01em]">
-          Để lại thông tin, <span className="font-semibold">chúng tôi liên hệ lại.</span>
+          {L("Để lại thông tin, ", "Leave your details, ")}<span className="font-semibold">{L("chúng tôi liên hệ lại.", "we will get back to you.")}</span>
         </h2>
-        <p className="mt-3 text-sm text-white/70">Chọn nhóm của bạn. Chúng tôi không hỏi ngân sách.</p>
-        <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Nhóm hợp tác">
+        <p className="mt-3 text-sm text-white/70">{L("Chọn nhóm của bạn. Chúng tôi không hỏi ngân sách.", "Choose your group. We do not ask about budget.")}</p>
+        <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label={L("Nhóm hợp tác", "Partner group")}>
           {NHOM_DOI_TAC.map((x) => (
             <button
               key={x.id}
@@ -152,13 +153,13 @@ export function DangKyDoiTac() {
               onClick={() => chon(x.id)}
               className={`inline-flex min-h-11 items-center rounded-full border px-4 text-xs font-semibold transition-colors ${id === x.id ? "border-accent bg-accent text-white" : "border-white/30 text-white/80 hover:border-accent"}`}
             >
-              {x.ten.split(" và ")[0]}
+              {x.ten.split(L(" và ", " and "))[0]}
             </button>
           ))}
         </div>
       </div>
       <div className="rounded-[6px] bg-nga p-5 text-than-chi md:p-6">
-        <LeadForm key={n.id} loai="lien-he" tone="sang" cot={3} ghiChuMacDinh={`Đăng ký hợp tác, nhóm: ${n.ten}.`} />
+        <LeadForm key={n.id} loai="lien-he" tone="sang" cot={3} ghiChuMacDinh={L(`Đăng ký hợp tác, nhóm: ${n.ten}.`, `Partner sign-up, group: ${n.ten}.`)} />
       </div>
     </div>
   );

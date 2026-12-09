@@ -6,6 +6,7 @@ import { Hien, NutHut } from "@/components/HieuUng";
 import { Wrap } from "@/components/ui";
 import { asset } from "@/lib/asset";
 import { GIAI_PHAP, QUY_TRINH_5_BUOC } from "@/lib/giai-phap";
+import { L } from "@/lib/lang";
 import { KIEU_CUA, TEN_EN_HE_CUA } from "@/lib/site";
 
 const ANH_HE_CUA: Record<string, string> = {
@@ -44,18 +45,18 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
         <Image src={asset(g.anh)} alt={g.chuThich} fill priority quality={75} sizes="100vw" className="-z-20 object-cover" style={{ objectPosition: g.pos }} />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(20,17,18,0.5)_0%,rgba(20,17,18,0.42)_40%,rgba(20,17,18,0.9)_100%)]" aria-hidden="true" />
         <Wrap className="relative w-full pb-10 pt-36 md:pb-14">
-          <nav aria-label="Đường dẫn" className="flex flex-wrap items-center gap-3 border-b border-white/25 pb-4 text-[13px] font-medium tracking-[0.02em] text-white/80">
+          <nav aria-label={L("Đường dẫn", "Breadcrumb")} className="flex flex-wrap items-center gap-3 border-b border-white/25 pb-4 text-[13px] font-medium tracking-[0.02em] text-white/80">
             <Link href="/giai-phap" className="transition-colors hover:text-white">
-              Tuyển tập giải pháp
+              {L("Tuyển tập giải pháp", "Solutions collection")}
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-white">
-              Bài {so} · {g.ten}
+              {L("Bài", "No.")} {so} · {g.ten}
             </span>
           </nav>
           <h1 className="mt-8 max-w-[20ch] text-[clamp(2.8rem,8vw,7rem)] font-light leading-[0.95] tracking-[-0.02em] [text-wrap:balance]">{g.tenDai}</h1>
           <p className="mt-6 max-w-2xl text-[clamp(1.3rem,2.2vw,1.9rem)] leading-snug text-white/90">{g.dan}</p>
-          <p className="mt-6 text-[13px] tracking-[0.02em] text-white/70">FIG. {so} · {g.chuThich} · Ảnh minh họa, nguồn Pexels</p>
+          <p className="mt-6 text-[13px] tracking-[0.02em] text-white/70">FIG. {so} · {g.chuThich} · {L("Ảnh minh họa, nguồn Pexels", "Illustrative photo, source Pexels")}</p>
         </Wrap>
       </section>
 
@@ -64,15 +65,15 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
         <Wrap>
           <div className="grid gap-12 lg:grid-cols-[0.34fr_0.66fr] lg:gap-20">
             <Hien as="section">
-              <aside className="lg:sticky lg:top-28" aria-label="Thông tin nhanh">
-                <p className="nhan-muc text-accent">Trong bài này</p>
+              <aside className="lg:sticky lg:top-28" aria-label={L("Thông tin nhanh", "Quick info")}>
+                <p className="nhan-muc text-accent">{L("Trong bài này", "In this article")}</p>
                 <ul className="mt-5 divide-y divide-than-chi/15 border-y border-than-chi/15 text-[15px]">
                   {[
-                    ["Không gian điển hình", "#khong-gian"],
-                    ["Ba điều cần cân nhắc", "#can-nhac"],
-                    ["Hệ cửa gợi ý", "#he-cua"],
-                    ["Câu hỏi thường gặp", "#hoi-dap"],
-                    ["Quy trình triển khai", "#quy-trinh"],
+                    [L("Không gian điển hình", "Typical spaces"), "#khong-gian"],
+                    [L("Ba điều cần cân nhắc", "Three things to consider"), "#can-nhac"],
+                    [L("Hệ cửa gợi ý", "Suggested door systems"), "#he-cua"],
+                    [L("Câu hỏi thường gặp", "FAQ"), "#hoi-dap"],
+                    [L("Quy trình triển khai", "Delivery process"), "#quy-trinh"],
                   ].map(([t, h]) => (
                     <li key={h}>
                       <a href={h} className="flex items-center justify-between gap-3 py-3 text-than-chi/80 transition-colors hover:text-accent">
@@ -84,10 +85,10 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
                 </ul>
                 <div className="mt-8 flex flex-col gap-3">
                   <NutHut href="/lien-he" className="nut nut-chinh">
-                    Tư vấn giải pháp
+                    {L("Tư vấn giải pháp", "Get solution advice")}
                   </NutHut>
                   <NutHut href="/danh-cho-kts#tu-van" className="nut nut-dac">
-                    Gửi bản vẽ
+                    {L("Gửi bản vẽ", "Send drawings")}
                   </NutHut>
                 </div>
               </aside>
@@ -110,13 +111,13 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
               <Hien className="my-12">
                 <blockquote className="border-l-2 border-accent pl-6 md:pl-10">
                   <p className="text-[clamp(1.9rem,3.6vw,3.1rem)] font-light leading-[1.12] tracking-[-0.01em] [text-wrap:balance]">&ldquo;{g.trich}&rdquo;</p>
-                  <footer className="mt-4 text-[13px] tracking-[0.02em] text-than-chi/70">GERTIO · Góc nhìn thiết kế</footer>
+                  <footer className="mt-4 text-[13px] tracking-[0.02em] text-than-chi/70">GERTIO · {L("Góc nhìn thiết kế", "Design perspective")}</footer>
                 </blockquote>
               </Hien>
 
               <Hien>
                 <div id="khong-gian" className="scroll-mt-28">
-                  <p className="nhan-muc text-accent">Không gian điển hình</p>
+                  <p className="nhan-muc text-accent">{L("Không gian điển hình", "Typical spaces")}</p>
                   <ul className="mt-5 grid gap-px overflow-hidden border border-than-chi/15 bg-than-chi/15 sm:grid-cols-2">
                     {g.khongGian.map((x, i) => (
                       <li key={x} className="bg-white p-5 md:p-6">
@@ -133,12 +134,12 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
       </section>
 
       {/* ---------- ẢNH RỘNG ---------- */}
-      <section className="nen-sang pb-0" aria-label="Ảnh minh họa thứ hai">
+      <section className="nen-sang pb-0" aria-label={L("Ảnh minh họa thứ hai", "Second illustrative photo")}>
         <div className="relative h-[clamp(300px,58svh,640px)] w-full overflow-hidden bg-than-chi">
           <Image src={asset(g.anh2)} alt="" fill quality={60} sizes="100vw" className="object-cover" style={{ objectPosition: g.pos2 }} aria-hidden="true" />
         </div>
         <Wrap>
-          <p className="py-3 text-[13px] tracking-[0.02em] text-than-chi/70">FIG. {so}-B · Ảnh minh họa, nguồn Pexels. Không phải công trình của GERTIO.</p>
+          <p className="py-3 text-[13px] tracking-[0.02em] text-than-chi/70">FIG. {so}-B · {L("Ảnh minh họa, nguồn Pexels. Không phải công trình của GERTIO.", "Illustrative photo, source Pexels. Not a GERTIO project.")}</p>
         </Wrap>
       </section>
 
@@ -146,9 +147,9 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
       <section id="can-nhac" className="nen-nga khoi-doc scroll-mt-20">
         <Wrap>
           <Hien>
-            <p className="nhan-muc text-accent">Ba điều cần cân nhắc</p>
+            <p className="nhan-muc text-accent">{L("Ba điều cần cân nhắc", "Three things to consider")}</p>
             <h2 className="mt-5 max-w-3xl text-[clamp(2.1rem,4vw,3.5rem)] font-light leading-[1.05] tracking-[-0.015em]">
-              Trước khi chốt bản vẽ, <span className="font-semibold">hãy hỏi ba câu này.</span>
+              {L("Trước khi chốt bản vẽ,", "Before you lock the drawings,")} <span className="font-semibold">{L("hãy hỏi ba câu này.", "ask these three questions.")}</span>
             </h2>
           </Hien>
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
@@ -169,13 +170,13 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
           <Hien>
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div>
-                <p className="nhan-muc text-accent">Hệ cửa gợi ý</p>
+                <p className="nhan-muc text-accent">{L("Hệ cửa gợi ý", "Suggested door systems")}</p>
                 <h2 className="mt-5 max-w-2xl text-[clamp(2.1rem,4vw,3.5rem)] font-light leading-[1.05] tracking-[-0.015em]">
-                  Kiểu cửa <span className="font-semibold">phù hợp với không gian này.</span>
+                  {L("Kiểu cửa", "Door types")} <span className="font-semibold">{L("phù hợp với không gian này.", "that suit this space.")}</span>
                 </h2>
               </div>
               <Link href="/he-cua" className="text-[13px] font-semibold tracking-[0.02em] transition-colors hover:text-accent">
-                Xem toàn bộ hệ cửa →
+                {L("Xem toàn bộ hệ cửa", "See all door systems")} →
               </Link>
             </div>
             <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-than-chi/75">{g.ghiChuHeCua}</p>
@@ -202,11 +203,11 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
         <Wrap>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <Hien>
-              <p className="nhan-muc text-accent">Câu hỏi thường gặp</p>
+              <p className="nhan-muc text-accent">{L("Câu hỏi thường gặp", "FAQ")}</p>
               <h2 className="mt-5 text-[clamp(2.1rem,4vw,3.5rem)] font-light leading-[1.05] tracking-[-0.015em]">
-                Giải đáp <span className="font-semibold">ngắn gọn.</span>
+                {L("Giải đáp", "Short")} <span className="font-semibold">{L("ngắn gọn.", "answers.")}</span>
               </h2>
-              <p className="mt-5 max-w-sm text-[15.5px] leading-relaxed text-than-chi/75">Những điều chủ đầu tư và kiến trúc sư hay hỏi với loại công trình này. Chi tiết cụ thể phụ thuộc bản vẽ.</p>
+              <p className="mt-5 max-w-sm text-[15.5px] leading-relaxed text-than-chi/75">{L("Những điều chủ đầu tư và kiến trúc sư hay hỏi với loại công trình này. Chi tiết cụ thể phụ thuộc bản vẽ.", "What developers and architects often ask about this type of project. Specifics depend on the drawings.")}</p>
             </Hien>
             <Hien tre={100}>
               <div className="border-t border-than-chi/25">
@@ -231,9 +232,9 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
       <section id="quy-trinh" className="luoi-ban-ve nen-sang khoi-doc scroll-mt-20">
         <Wrap>
           <Hien>
-            <p className="nhan-muc text-accent">Quy trình triển khai</p>
+            <p className="nhan-muc text-accent">{L("Quy trình triển khai", "Delivery process")}</p>
             <h2 className="mt-5 max-w-3xl text-[clamp(2.1rem,4vw,3.5rem)] font-light leading-[1.05] tracking-[-0.015em]">
-              Từ bản vẽ đến <span className="font-semibold">nghiệm thu.</span>
+              {L("Từ bản vẽ đến", "From drawings to")} <span className="font-semibold">{L("nghiệm thu.", "handover.")}</span>
             </h2>
           </Hien>
           <ol className="mt-10 grid gap-px overflow-hidden border border-than-chi/15 bg-than-chi/15 md:grid-cols-5">
@@ -245,7 +246,7 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
               </Hien>
             ))}
           </ol>
-          <p className="mt-5 max-w-2xl text-sm text-than-chi/70">Giải pháp GERTIO đề xuất mang tính tham khảo; kiến trúc sư chịu trách nhiệm thiết kế cuối cùng của công trình.</p>
+          <p className="mt-5 max-w-2xl text-sm text-than-chi/70">{L("Giải pháp GERTIO đề xuất mang tính tham khảo; kiến trúc sư chịu trách nhiệm thiết kế cuối cùng của công trình.", "GERTIO's proposals are for reference; the architect remains responsible for the final design.")}</p>
         </Wrap>
       </section>
 
@@ -255,14 +256,14 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(20,17,18,0.92)_0%,rgba(20,17,18,0.6)_55%,rgba(20,17,18,0.35)_100%)]" aria-hidden="true" />
         <Wrap className="py-16 md:py-24">
           <Hien>
-            <p className="nhan-muc text-accent">Bài tiếp theo</p>
+            <p className="nhan-muc text-accent">{L("Bài tiếp theo", "Next article")}</p>
             <Link href={`/giai-phap/${tiep.slug}`} className="group mt-5 block max-w-3xl">
               <span className="block text-[clamp(2.2rem,5vw,4.4rem)] font-light leading-[1.02] tracking-[-0.02em] transition-colors group-hover:text-white/80">
                 {tiep.tenDai}
               </span>
               <span className="mt-4 block max-w-xl text-[16px] leading-relaxed text-white/85">{tiep.tomTat}</span>
               <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.02em]">
-                Đọc bài <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                {L("Đọc bài", "Read article")} <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </span>
             </Link>
           </Hien>
@@ -274,7 +275,7 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
         <div className="luoi-ban-ve-toi pointer-events-none absolute inset-0" aria-hidden="true" />
         <Wrap className="relative">
           <Hien>
-            <p className="nhan-muc text-accent">Các bài khác trong tuyển tập</p>
+            <p className="nhan-muc text-accent">{L("Các bài khác trong tuyển tập", "More from the collection")}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {khac.map((x) => (
                 <li key={x.slug}>
@@ -285,14 +286,14 @@ export default async function GiaiPhapChiTiet({ params }: PageProps<"/giai-phap/
               ))}
             </ul>
             <h2 className="mt-12 max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)] font-light leading-[1.04] tracking-[-0.02em]">
-              Bàn về công trình của bạn <span className="font-semibold">cùng đội kỹ thuật GERTIO.</span>
+              {L("Bàn về công trình của bạn", "Talk through your project")} <span className="font-semibold">{L("cùng đội kỹ thuật GERTIO.", "with the GERTIO technical team.")}</span>
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <NutHut href="/lien-he" className="nut nut-chinh">
-                Liên hệ tư vấn
+                {L("Liên hệ tư vấn", "Request a consultation")}
               </NutHut>
               <NutHut href="/trai-nghiem#sample-box" className="nut nut-vien">
-                Nhận hộp mẫu góc nhôm
+                {L("Nhận hộp mẫu góc nhôm", "Get an aluminum corner sample box")}
               </NutHut>
             </div>
           </Hien>

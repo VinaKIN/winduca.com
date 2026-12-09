@@ -7,10 +7,14 @@ import { NenAnh } from "@/components/NenAnh";
 import { DoiTacKhoi } from "@/components/TrangChuKhoi";
 import { QuyTrinhTuongTac } from "@/components/QuyTrinhTuongTac";
 import { PageHero, Wrap } from "@/components/ui";
+import { L } from "@/lib/lang";
 
 export const metadata: Metadata = {
-  title: "Giới thiệu | GERTIO",
-  description: "GERTIO: giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện.",
+  title: L("Giới thiệu | GERTIO", "About | GERTIO"),
+  description: L(
+    "GERTIO: giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện.",
+    "GERTIO: premium architectural aluminum and glass door solutions, integrated from aluminum systems, glass and hardware through to finished installation.",
+  ),
 };
 
 /**
@@ -19,9 +23,27 @@ export const metadata: Metadata = {
  * Nội dung Brand Story, Vision & Values, Quality Process là BẢN NHÁP chờ anh Huy duyệt.
  */
 const GIA_TRI = [
-  { t: "Tầm nhìn", m: "Trở thành đối tác giải pháp cửa nhôm kính kiến trúc đáng tin cậy của chủ nhà, kiến trúc sư và nhà thầu." },
-  { t: "Sứ mệnh", m: "Mang đến giải pháp cửa đồng bộ, đúng bản vẽ, từ tư vấn đến thi công và hậu mãi." },
-  { t: "Giá trị", m: "Chính xác trong từng chi tiết. Đồng bộ từ hệ nhôm đến thi công. Minh bạch trong thông tin." },
+  {
+    t: L("Tầm nhìn", "Vision"),
+    m: L(
+      "Trở thành đối tác giải pháp cửa nhôm kính kiến trúc đáng tin cậy của chủ nhà, kiến trúc sư và nhà thầu.",
+      "To be the trusted architectural aluminum-and-glass door partner for homeowners, architects and contractors.",
+    ),
+  },
+  {
+    t: L("Sứ mệnh", "Mission"),
+    m: L(
+      "Mang đến giải pháp cửa đồng bộ, đúng bản vẽ, từ tư vấn đến thi công và hậu mãi.",
+      "To deliver integrated door solutions built to the drawings, from consultation through installation and after-sales.",
+    ),
+  },
+  {
+    t: L("Giá trị", "Values"),
+    m: L(
+      "Chính xác trong từng chi tiết. Đồng bộ từ hệ nhôm đến thi công. Minh bạch trong thông tin.",
+      "Precision in every detail. Integrated from aluminum system to installation. Transparent information.",
+    ),
+  },
 ];
 
 function NhanSo({ so, nhan }: { so: string; nhan: string }) {
@@ -40,9 +62,12 @@ export default function GioiThieu() {
     <>
       <PageHero
         congNghe
-        nhan="Giới thiệu"
+        nhan={L("Giới thiệu", "About")}
         tieuDe="GERTIO – Premium Window & Door"
-        moTa="Giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện."
+        moTa={L(
+          "Giải pháp cửa nhôm kính kiến trúc cao cấp, đồng bộ từ hệ nhôm, kính, phụ kiện đến thi công hoàn thiện.",
+          "Premium architectural aluminum and glass door solutions, integrated from aluminum systems, glass and hardware through to finished installation.",
+        )}
         anh="/images/khung-cua-nhom-xem.jpg"
       />
 
@@ -50,25 +75,31 @@ export default function GioiThieu() {
       <section className="luoi-ban-ve-toi nen-toi khoi-doc text-white">
         <Wrap>
           <Hien>
-            <NhanSo so="01" nhan="Câu chuyện thương hiệu" />
+            <NhanSo so="01" nhan={L("Câu chuyện thương hiệu", "Brand story")} />
             <h2 className="mt-4 max-w-3xl text-[clamp(1.625rem,2.6vw,2.5rem)] font-light leading-[1.15] tracking-[-0.01em]">
-              Cánh cửa là một phần của <span className="font-semibold">kiến trúc.</span>
+              {L("Cánh cửa là một phần của", "A door is part of the")} <span className="font-semibold">{L("kiến trúc.", "architecture.")}</span>
             </h2>
           </Hien>
           <div className="mt-8 grid items-center gap-10 md:mt-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
             <Hien tre={100} className="lg:-ml-10">
               <KhungAnhChong
                 vienToi
-                chinh={{ src: "/images/mau-khung-nhom-den.jpg", alt: "Chi tiết khung cửa nhôm", chuThich: "Khung nhôm cầu cách nhiệt", so: "FIG. 01", diem: { x: "58%", y: "42%", nhan: "Thanh cầu cách nhiệt" } }}
-                phu={{ src: "/images/mat-cat-khung-cua.jpg", alt: "Mặt cắt khung cửa nhôm" }}
+                chinh={{ src: "/images/mau-khung-nhom-den.jpg", alt: L("Chi tiết khung cửa nhôm", "Aluminum door frame detail"), chuThich: L("Khung nhôm cầu cách nhiệt", "Thermal-break aluminum frame"), so: "FIG. 01", diem: { x: "58%", y: "42%", nhan: L("Thanh cầu cách nhiệt", "Thermal break") } }}
+                phu={{ src: "/images/mat-cat-khung-cua.jpg", alt: L("Mặt cắt khung cửa nhôm", "Aluminum door frame cross-section") }}
               />
             </Hien>
             <Hien tre={200} className="space-y-4">
               <p className="text-lg text-white/90">
-                GERTIO theo đuổi cửa nhôm kính như một thành phần của kiến trúc: đường nét mảnh, khẩu độ lớn, vận hành êm và đồng bộ từ hệ nhôm đến thi công.
+                {L(
+                  "GERTIO theo đuổi cửa nhôm kính như một thành phần của kiến trúc: đường nét mảnh, khẩu độ lớn, vận hành êm và đồng bộ từ hệ nhôm đến thi công.",
+                  "GERTIO treats aluminum-and-glass doors as part of the architecture: slim lines, large spans, smooth operation and integration from the aluminum system through installation.",
+                )}
               </p>
               <p className="text-base text-white/70">
-                Chúng tôi làm việc cùng chủ nhà, kiến trúc sư và nhà thầu để mỗi bộ cửa đúng với bản vẽ và đúng với không gian sống mà nó thuộc về.
+                {L(
+                  "Chúng tôi làm việc cùng chủ nhà, kiến trúc sư và nhà thầu để mỗi bộ cửa đúng với bản vẽ và đúng với không gian sống mà nó thuộc về.",
+                  "We work with homeowners, architects and contractors so every door set matches the drawings and the living space it belongs to.",
+                )}
               </p>
             </Hien>
           </div>
@@ -79,11 +110,14 @@ export default function GioiThieu() {
       <NenAnh anh="/images/products/lift-slide.webp" viTri="center 40%">
         <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <Hien>
-            <NhanSo so="02" nhan="Tầm nhìn & giá trị" />
-            <h2 className="mt-4 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light leading-[1.15] tracking-[-0.01em]">Điều chúng tôi theo đuổi</h2>
+            <NhanSo so="02" nhan={L("Tầm nhìn & giá trị", "Vision & values")} />
+            <h2 className="mt-4 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light leading-[1.15] tracking-[-0.01em]">{L("Điều chúng tôi theo đuổi", "What we stand for")}</h2>
             <span className="gach-do mt-5" aria-hidden="true" />
             <p className="mt-5 max-w-md text-base font-light leading-relaxed text-white/75">
-              Ba điều dẫn dắt cách GERTIO làm việc với chủ nhà, kiến trúc sư và nhà thầu, từ bản vẽ đầu tiên đến ngày bàn giao.
+              {L(
+                "Ba điều dẫn dắt cách GERTIO làm việc với chủ nhà, kiến trúc sư và nhà thầu, từ bản vẽ đầu tiên đến ngày bàn giao.",
+                "Three principles guide how GERTIO works with homeowners, architects and contractors, from the first drawing to handover.",
+              )}
             </p>
           </Hien>
           <ul className="space-y-4">
@@ -107,15 +141,15 @@ export default function GioiThieu() {
       </NenAnh>
 
       {/* 03 · Cấu tạo và giải pháp đồng bộ */}
-      <CrossSection nhan="03 · Cấu tạo" />
+      <CrossSection nhan={L("03 · Cấu tạo", "03 · Construction")} />
       <GiaiPhapDongBo />
 
       {/* 04 · Quy trình kiểm soát chất lượng */}
       <section className="luoi-ban-ve nen-sang khoi-doc">
         <Wrap>
           <Hien>
-            <NhanSo so="05" nhan="Quy trình kiểm soát chất lượng" />
-            <h2 className="mt-4 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light leading-[1.15] tracking-[-0.01em]">Bốn bước từ bản vẽ đến nghiệm thu</h2>
+            <NhanSo so="05" nhan={L("Quy trình kiểm soát chất lượng", "Quality control process")} />
+            <h2 className="mt-4 text-[clamp(1.625rem,2.6vw,2.5rem)] font-light leading-[1.15] tracking-[-0.01em]">{L("Bốn bước từ bản vẽ đến nghiệm thu", "Four steps from drawings to acceptance")}</h2>
           </Hien>
           <div className="mt-8 md:mt-10">
             <QuyTrinhTuongTac daoBen />
@@ -130,16 +164,16 @@ export default function GioiThieu() {
         <div className="luoi-ban-ve-toi pointer-events-none absolute inset-0" aria-hidden="true" />
         <Wrap className="relative">
           <Hien>
-            <p className="nhan-muc text-accent">Kết nối với GERTIO</p>
+            <p className="nhan-muc text-accent">{L("Kết nối với GERTIO", "Connect with GERTIO")}</p>
             <h2 className="mt-3 max-w-3xl text-[clamp(1.75rem,3vw,2.75rem)] font-light leading-[1.12] tracking-[-0.01em]">
-              Cùng trao đổi về <span className="font-semibold">công trình của bạn.</span>
+              {L("Cùng trao đổi về", "Let's talk about")} <span className="font-semibold">{L("công trình của bạn.", "your project.")}</span>
             </h2>
             <div className="mt-6 flex flex-wrap gap-3">
               <NutHut href="/lien-he" className="nut nut-chinh">
-                Liên hệ tư vấn
+                {L("Liên hệ tư vấn", "Request a consultation")}
               </NutHut>
               <NutHut href="/giai-phap" className="nut nut-vien">
-                Xem giải pháp theo công trình
+                {L("Xem giải pháp theo công trình", "See solutions by project type")}
               </NutHut>
             </div>
           </Hien>

@@ -34,8 +34,6 @@ function chay(lenh, args, env = {}) {
 
 try {
   mkdirSync("dist", { recursive: true });
-  rmSync("out", { recursive: true, force: true });
-  rmSync(".next", { recursive: true, force: true });
   rmSync(join("dist", "winduca-hosting"), { recursive: true, force: true });
 
   // Xuất bản tĩnh không hỗ trợ route handler: tạm gỡ src/app/api, luôn trả lại khi xong
@@ -45,26 +43,68 @@ try {
     daGo = true;
   }
 
-  console.log(`\n== Build tĩnh cho ${url} ==`);
-  chay("npx", ["next", "build"], {
-    STATIC_EXPORT: "true",
-    NEXT_PUBLIC_SITE_URL: url,
-    NEXT_PUBLIC_LEAD_ENDPOINT: lead,
-    NEXT_PUBLIC_GA_ID: ga,
-    NEXT_PUBLIC_INDEXABLE: choIndex ? "true" : "",
-  });
+  // Hai bản build: EN ở gốc tên miền (ngôn ngữ chính), VI dưới /vi/ (next.config.ts đặt basePath "/vi" khi NEXT_PUBLIC_LANG=vi).
+  for (const lang of ["en", "vi"]) {
+    rmSync("out", { recursive: true, force: true });
+    rmSync(".next", { recursive: true, force: true });
+    console.log(`\n== Build tĩnh ${lang.toUpperCase()} cho ${url} ==`);
+    chay("npx", ["next", "build"], {
+      STATIC_EXPORT: "true",
+      NEXT_PUBLIC_LANG: lang,
+      NEXT_PUBLIC_SITE_URL: url,
+      NEXT_PUBLIC_LEAD_ENDPOINT: lead,
+      NEXT_PUBLIC_GA_ID: ga,
+      NEXT_PUBLIC_INDEXABLE: choIndex ? "true" : "",
+    });
+    if (!existsSync(join("out", "index.html"))) throw new Error(`Không thấy out/index.html (bản ${lang}). Build chưa thành công.`);
+    if (lang === "en") {
+      cpSync("out", join("dist", "winduca-hosting"), { recursive: true });
+    } else {
+      const vi = join("dist", "winduca-hosting", "vi");
+      cpSync("out", vi, { recursive: true });
+      // Bản VI dùng chung ảnh, logo, favicon, robots và sitemap ở gốc (bản EN), nên bỏ các bản sao trong /vi/.
+      for (const m of ["images", "brand", "favicon.ico", "robots.txt", "sitemap.xml"]) rmSync(join(vi, m), { recursive: true, force: true });
+    }
+  }
 } finally {
   if (daGo && existsSync(tam)) renameSync(tam, api);
 }
 
-if (!existsSync(join("out", "index.html"))) {
-  console.error("Không thấy out/index.html. Build chưa thành công.");
-  process.exit(1);
-}
-
 const dich = join("dist", "winduca-hosting");
-cpSync("out", dich, { recursive: true });
 if (!existsSync(join(dich, "404.html")) && existsSync(join(dich, "_not-found", "index.html"))) cpSync(join(dich, "_not-found", "index.html"), join(dich, "404.html"));
+
+// hreflang: mỗi trang HTML có thẻ <link rel="alternate"> trỏ tới bản tương đương ở ngôn ngữ kia (nếu có) và x-default = EN.
+{
+  let n = 0;
+  (function quet(d, rel) {
+    for (const f of readdirSync(d, { withFileTypes: true })) {
+      const p = join(d, f.name);
+      const r = rel ? `${rel}/${f.name}` : f.name;
+      if (f.isDirectory()) {
+        if (f.name === "_next" || (rel === "" && f.name === "vi")) {
+          if (f.name === "vi") quet(p, "vi");
+          continue;
+        }
+        quet(p, r);
+      } else if (f.name === "index.html") {
+        const la_vi = r === "vi/index.html" || r.startsWith("vi/");
+        const duoi = la_vi ? r.slice(3).replace(/index\.html$/, "") : r.replace(/index\.html$/, ""); // "" hoặc "he-cua/"
+        const enPath = duoi.replace(/^\//, "");
+        const viFile = join(dich, "vi", enPath, "index.html");
+        const enFile = join(dich, enPath, "index.html");
+        if (!existsSync(viFile) || !existsSync(enFile)) continue;
+        const enUrl = `${url}/${enPath}`;
+        const viUrl = `${url}/vi/${enPath}`;
+        const tags = `<link rel="alternate" hreflang="en" href="${enUrl}"/><link rel="alternate" hreflang="vi" href="${viUrl}"/><link rel="alternate" hreflang="x-default" href="${enUrl}"/>`;
+        const t = readFileSync(p, "utf8");
+        if (t.includes('hreflang="en"') || !t.includes("</head>")) continue;
+        writeFileSync(p, t.replace("</head>", `${tags}</head>`));
+        n++;
+      }
+    }
+  })(dich, "");
+  console.log(`hreflang: đã thêm cho ${n} tệp HTML`);
+}
 cpSync(join("tools", "trien-khai", "htaccess.txt"), join(dich, ".htaccess"));
 writeFileSync(
   join(dich, "DOC-TRUOC.txt"),

@@ -6,6 +6,7 @@ import { MangXaHoi } from "./MangXaHoi";
 import { Wrap } from "./ui";
 import { asset } from "@/lib/asset";
 import { DIA_CHI, EMAIL, HOTLINE, HOTLINE_TEL, MAPS_URL } from "@/lib/site";
+import { L } from "@/lib/lang";
 
 /**
  * Chân trang kiểu Winboss (11/11/2026): khối "Trải nghiệm không gian" + form đăng ký tham quan trên ảnh tối,
@@ -31,8 +32,8 @@ export function Footer() {
             <div className="rounded-[4px] bg-than-chi px-6 py-6 text-white md:px-10 md:py-7">
               <div className="grid gap-6 md:grid-cols-[0.9fr_1.3fr] md:items-center">
                 <h2 className="text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.12]">
-                  Trải nghiệm
-                  <span className="block">không gian GERTIO</span>
+                  {L("Trải nghiệm", "Experience")}
+                  <span className="block">{L("không gian GERTIO", "the GERTIO space")}</span>
                 </h2>
                 <div>
                 <ul className="grid gap-x-6 gap-y-3.5 text-[15px] font-medium sm:grid-cols-2">
@@ -40,7 +41,7 @@ export function Footer() {
                     { h: HOTLINE_TEL, t: `Hotline: ${HOTLINE}`, ext: false, ic: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /> },
                     { h: `mailto:${EMAIL}`, t: `Email: ${EMAIL}`, ext: false, ic: (<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>) },
                     { h: MAPS_URL, t: DIA_CHI, ext: true, ic: (<><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></>) },
-                    { h: MAPS_URL, t: "Xem bản đồ", ext: true, ic: <path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" /> },
+                    { h: MAPS_URL, t: L("Xem bản đồ", "View map"), ext: true, ic: <path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" /> },
                   ].map((x) => (
                     <li key={x.t}>
                       <a href={x.h} {...(x.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex items-center gap-3 hover:text-white">
@@ -53,7 +54,10 @@ export function Footer() {
                   ))}
                 </ul>
                 <p className="mt-4 max-w-xl text-[15px] font-light text-white/80">
-                  Tham gia cùng chúng tôi để trải nghiệm hộp mẫu góc nhôm, chạm vào chất liệu và trao đổi với chuyên viên tư vấn.
+                  {L(
+                    "Tham gia cùng chúng tôi để trải nghiệm hộp mẫu góc nhôm, chạm vào chất liệu và trao đổi với chuyên viên tư vấn.",
+                    "Visit us to explore the aluminum corner sample box, feel the materials and talk with a consultant.",
+                  )}
                 </p>
                 </div>
               </div>
@@ -80,15 +84,15 @@ export function Footer() {
                 />
                 <p className="mt-3 text-center text-[13px] font-medium tracking-[0.02em] text-white/70 md:text-sm">Premium Window &amp; Door</p>
               </div>
-              <nav aria-label="Liên kết chân trang">
+              <nav aria-label={L("Liên kết chân trang", "Footer links")}>
                 <ul className="grid max-w-md grid-flow-col grid-cols-2 grid-rows-3 gap-x-6 gap-y-5 text-[15px] tracking-[0.02em]">
                   {[
-                    ["/", "Trang chủ"],
-                    ["/gioi-thieu", "Giới thiệu"],
-                    ["/he-cua", "Hệ cửa"],
-                    ["/giai-phap", "Giải pháp"],
-                    ["/cong-trinh", "Công trình"],
-                    ["/hop-tac", "Hợp tác"],
+                    ["/", L("Trang chủ", "Home")],
+                    ["/gioi-thieu", L("Giới thiệu", "About")],
+                    ["/he-cua", L("Hệ cửa", "Door systems")],
+                    ["/giai-phap", L("Giải pháp", "Solutions")],
+                    ["/cong-trinh", L("Công trình", "Projects")],
+                    ["/hop-tac", L("Hợp tác", "Partners")],
                   ].map(([h, t], i) => (
                     <li key={h}>
                       <Link href={h} className={`link-gach inline-block py-2.5 ${i === 0 ? "font-semibold text-white" : "font-medium text-white/75"}`}>
@@ -140,17 +144,17 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 pr-16 text-sm">
               <li>
                 <Link href="/chinh-sach-bao-mat" className="inline-block py-2.5 hover:text-white">
-                  Chính sách bảo mật
+                  {L("Chính sách bảo mật", "Privacy policy")}
                 </Link>
               </li>
               <li>
                 <Link href="/dieu-khoan-su-dung" className="inline-block py-2.5 hover:text-white">
-                  Điều khoản sử dụng
+                  {L("Điều khoản sử dụng", "Terms of use")}
                 </Link>
               </li>
               <li>
                 <Link href="/chinh-sach-cookie" className="inline-block py-2.5 hover:text-white">
-                  Chính sách cookie
+                  {L("Chính sách cookie", "Cookie policy")}
                 </Link>
               </li>
             </ul>

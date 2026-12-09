@@ -1,4 +1,5 @@
 import { NhanMinhHoa } from "./ui";
+import { L } from "@/lib/lang";
 
 /**
  * Hình MINH HỌA phẳng (không gradient, không ảnh thật). Luôn kèm huy hiệu "Minh họa".
@@ -56,7 +57,7 @@ export function MatCat2D({ className = "" }: { className?: string }) {
   const mau = "#bfa678";
   return (
     <div className={`relative border border-inox/25 bg-[#232325] ${className}`}>
-      <svg viewBox="0 0 400 260" className="h-full w-full" role="img" aria-label="Mặt cắt nhôm 2D minh họa có đường kích thước">
+      <svg viewBox="0 0 400 260" className="h-full w-full" role="img" aria-label={L("Mặt cắt nhôm 2D minh họa có đường kích thước", "Illustrative 2D aluminum cross-section with dimension lines")}>
         <defs>
           <marker id="tick" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
             <path d="M0 0 L6 6 M0 6 L6 0" stroke={mau} strokeWidth="0.8" />
@@ -83,9 +84,9 @@ export function MatCat2D({ className = "" }: { className?: string }) {
           <line x1="70" y1="222" x2="280" y2="222" markerStart="url(#tick)" markerEnd="url(#tick)" />
           <line x1="70" y1="196" x2="70" y2="226" strokeOpacity="0.4" />
           <line x1="280" y1="196" x2="280" y2="226" strokeOpacity="0.4" />
-          <text x="175" y="215" textAnchor="middle" stroke="none">Bề rộng — chờ xác nhận</text>
+          <text x="175" y="215" textAnchor="middle" stroke="none">{L("Bề rộng — chờ xác nhận", "Width — pending confirmation")}</text>
           <line x1="40" y1="40" x2="40" y2="190" markerStart="url(#tick)" markerEnd="url(#tick)" />
-          <text x="34" y="115" textAnchor="middle" transform="rotate(-90 34 115)" stroke="none">Chiều cao — chờ xác nhận</text>
+          <text x="34" y="115" textAnchor="middle" transform="rotate(-90 34 115)" stroke="none">{L("Chiều cao — chờ xác nhận", "Height — pending confirmation")}</text>
         </g>
       </svg>
     </div>
