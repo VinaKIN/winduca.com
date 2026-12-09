@@ -106,7 +106,7 @@ export function SanPhamBangChuyen() {
               key={p.slug}
               className="group relative grid w-[88%] shrink-0 snap-center overflow-hidden rounded-[28px] bg-than-chi text-white md:w-[78%] md:grid-cols-[1.1fr_1fr] md:rounded-[36px]"
             >
-              <div className="relative min-h-[160px] md:min-h-[300px]">
+              <div className="relative min-h-[160px] md:min-h-[500px]">
                 <Image src={asset(p.anh)} alt={`${p.ten} trong không gian kiến trúc`} fill quality={60} sizes="(min-width: 768px) 45vw, 88vw" className="object-cover" draggable={false} />
               </div>
               <div className="relative flex flex-col justify-center p-6 md:p-8">
@@ -115,14 +115,14 @@ export function SanPhamBangChuyen() {
                 </p>
                 <h3 className="mt-3 text-2xl font-semibold md:text-3xl">{p.ten}</h3>
                 <p className="mt-2 text-[15px] font-light leading-relaxed text-white/80">{p.mota}</p>
-                <p className="mt-4 border-t border-white/15 pt-4 text-[14px] text-white/75 md:pr-[184px]">
+                <p className="mt-4 border-t border-white/15 pt-4 text-[14px] text-white/75 md:pr-[250px]">
                   Hệ tiêu biểu <span className="font-medium tabular-nums text-white">{p.ma}</span>
                   <span className="mt-1 block text-white/60">{SO_HE_THEO_NHOM[p.nhom]} hệ {p.nhom.toLowerCase()} trong danh mục</span>
                 </p>
                 {/* mẫu góc của hệ tiêu biểu, đứng trên bệ nhạt */}
-                <div className="pointer-events-none absolute bottom-5 right-6 hidden h-[168px] w-[168px] md:block" aria-hidden="true">
+                <div className="pointer-events-none absolute bottom-7 right-8 hidden h-[232px] w-[232px] md:block" aria-hidden="true">
                   <span className="absolute inset-x-[8%] bottom-[10%] h-[14%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.14),transparent_70%)]" />
-                  <Image src={asset(p.mauGoc)} alt="" fill quality={70} sizes="168px" className="object-contain drop-shadow-[0_14px_16px_rgba(0,0,0,0.5)] transition-transform duration-700 group-hover:scale-[1.06]" draggable={false} />
+                  <Image src={asset(p.mauGoc)} alt="" fill quality={70} sizes="232px" className="object-contain drop-shadow-[0_14px_16px_rgba(0,0,0,0.5)] transition-transform duration-700 group-hover:scale-[1.06]" draggable={false} />
                 </div>
                 <Link href={`/he-cua?h=${MA_LOC_THEO_NHOM[p.nhom]}`} draggable={false} className="nut nut-chinh mt-6 self-start">
                   Khám phá ngay

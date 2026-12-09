@@ -30,7 +30,7 @@ export function Footer() {
           <div className="mx-auto max-w-6xl rounded-[10px] bg-white p-4 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] md:p-6">
             <div className="rounded-[4px] bg-than-chi px-6 py-6 text-white md:px-10 md:py-7">
               <div className="grid gap-6 md:grid-cols-[0.9fr_1.3fr] md:items-center">
-                <h2 className="text-[clamp(1.75rem,3.2vw,2.75rem)] font-light leading-[1.12]">
+                <h2 className="text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.12]">
                   Trải nghiệm
                   <span className="block">không gian GERTIO</span>
                 </h2>
