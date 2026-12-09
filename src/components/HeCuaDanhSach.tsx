@@ -536,7 +536,7 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
 
       {/* ---------- THÔNG TIN (gọn, vừa một khung hình) ---------- */}
       <div className="flex min-h-0 flex-col p-5 md:p-7">
-        <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent-text">{tenHe(r).join(" / ")}</p>
+        <p className="text-[13px] font-medium text-accent-text">{tenHe(r).join(" / ")}</p>
         <h3 className="mt-1.5 text-[clamp(1.6rem,2.6vw,2.1rem)] font-light leading-[1.1] tracking-[-0.02em]">{r.ma}</h3>
         <p className="mt-1 truncate text-[14px] text-[#697280]">
           {r.loai}
@@ -621,7 +621,7 @@ function CuaSoSoSanh({ ds, dong }: { ds: HeCua[]; dong: () => void }) {
   return (
     <HopThoai dong={dong} tieuDe={L("So sánh các hệ đã chọn", "Compare selected systems")} rong={false}>
       <div className="p-6 md:p-9">
-        <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-accent-text">{L("So sánh", "Compare")}</p>
+        <p className="text-[13px] font-medium text-accent-text">{L("So sánh", "Compare")}</p>
         <h3 className="mt-2.5 text-[clamp(1.75rem,3vw,2.125rem)] font-light leading-[1.15] tracking-[-0.02em]">{L("Các hệ đã chọn", "Selected systems")}</h3>
         <div className="mt-5 overflow-x-auto">
           <table className="w-full border-collapse text-sm">
@@ -632,7 +632,7 @@ function CuaSoSoSanh({ ds, dong }: { ds: HeCua[]; dong: () => void }) {
                 </th>
                 {ds.map((r) => (
                   <th key={r.id} scope="col" className="border-b border-[#e3e7ec] p-3 text-left font-bold">
-                    <span className="block text-[12px] font-bold uppercase tracking-[0.14em] text-[#697280]">{TEN_HANG[r.hang]}</span>
+                    <span className="block text-[13px] font-medium text-[#697280]">{TEN_HANG[r.hang]}</span>
                     {r.ma}
                   </th>
                 ))}
@@ -1059,7 +1059,7 @@ export function HeCuaDanhSach() {
             <p className="text-[18px] font-bold">{L("Bộ lọc", "Filters")}</p>
             {NHOM_LOC.map((g) => (
               <fieldset key={g.k} className="mt-5">
-                <legend className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.2em] text-[#4b5563]">{g.ten}</legend>
+                <legend className="mb-2.5 text-[13px] font-medium text-[#4b5563]">{g.ten}</legend>
                 <div className="flex flex-wrap gap-2">
                   {g.o.map(([v, t]) => {
                     const on = loc[g.k].includes(v);
@@ -1133,7 +1133,7 @@ export function HeCuaDanhSach() {
                               <AnhThe r={r} lopMau="group-hover:scale-[1.04]" />
                             </span>
                             <span className="block px-3.5 py-2.5">
-                              <span className="block text-[12px] font-bold uppercase tracking-[0.14em] text-[#697280]">{TEN_HANG[r.hang]}</span>
+                              <span className="block text-[13px] font-medium text-[#697280]">{TEN_HANG[r.hang]}</span>
                               <span className="block truncate text-[15px] font-bold">{r.ma}</span>
                             </span>
                           </button>
