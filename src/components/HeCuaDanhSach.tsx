@@ -360,7 +360,7 @@ const TAB_CONG_TRINH = L("Công trình", "Projects");
 
 type TheoDoi = { truoc: (() => void) | null; sau: (() => void) | null; viTri: string };
 
-function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua; dong: () => void; dieuHuong: TheoDoi; dangSoSanh: boolean; doiSoSanh: () => void }) {
+function CuaSoChiTiet({ r, dong, dieuHuong }: { r: HeCua; dong: () => void; dieuHuong: TheoDoi }) {
   const ctr = anhCongTrinh(r);
   const loai: [string, string[]][] = [
     [TAB_MAU_GOC, r.anh.c],
@@ -597,9 +597,6 @@ function CuaSoChiTiet({ r, dong, dieuHuong, dangSoSanh, doiSoSanh }: { r: HeCua;
           <Link href="/lien-he" className="nut nut-chinh">
             {L("Nhận tư vấn", "Get a consultation")}
           </Link>
-          <button type="button" onClick={doiSoSanh} aria-pressed={dangSoSanh} className={`nut ${dangSoSanh ? "nut-dac" : "nut-vien-sang"}`}>
-            {dangSoSanh ? L("Đã thêm so sánh", "Added to comparison") : L("So sánh", "Compare")}
-          </button>
           <a href={HOTLINE_TEL} aria-label={L(`Gọi ${HOTLINE}`, `Call ${HOTLINE}`)} className="nut nut-vien-sang !px-4">
             {L("Gọi", "Call")}
           </a>
@@ -932,7 +929,6 @@ export function HeCuaDanhSach() {
       <h2 className="sr-only">{L("Danh sách hệ cửa", "Door system list")}</h2>
       <ul key={`${loc.b}-${loc.k}-${loc.f}-${loc.h}-${loc.q}-${trang}`} className="mt-6 grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7">
         {hien.map((r, i) => {
-          const chon = cmp.includes(r.id);
           return (
             <li key={r.id} style={{ animationDelay: `${i * 35}ms` }} className="the-hien group relative mb-5 grid grid-rows-subgrid row-span-3 gap-y-0 overflow-hidden rounded-[22px] lg:mb-7 border border-[#e3e7ec] bg-white shadow-[0_4px_18px_rgba(15,17,21,0.04)] transition-[border-color,box-shadow,transform] duration-300 focus-within:border-than-chi hover:-translate-y-1 hover:border-than-chi hover:shadow-[0_24px_50px_rgba(15,17,21,0.14)]">
               <div className={`${SAN_KHAU} relative flex aspect-[1/0.9] items-center justify-center border-b border-[#e3e7ec]`}>
@@ -946,12 +942,6 @@ export function HeCuaDanhSach() {
                   <i />
                 </span>
                 <AnhThe r={r} lopMau="group-hover:scale-[1.04]" />
-                <label className="absolute right-2 top-1.5 z-10 flex h-11 w-11 cursor-pointer items-center justify-center" title={L("So sánh", "Compare")}>
-                  <input type="checkbox" checked={chon} onChange={(e) => chonSoSanh(r, e.target.checked)} aria-label={L(`So sánh ${TEN_HANG[r.hang]} ${r.ma}`, `Compare ${TEN_HANG[r.hang]} ${r.ma}`)} className="peer sr-only" />
-                  <span className="relative block h-7 w-7 rounded-[8px] border border-[#b6bec9] bg-white peer-checked:border-accent peer-checked:bg-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-than-chi">
-                    <span className={`absolute left-[9px] top-[4px] h-3 w-1.5 rotate-45 border-b-2 border-r-2 border-white ${chon ? "" : "hidden"}`} aria-hidden="true" />
-                  </span>
-                </label>
               </div>
               <div className="px-4 pt-4 md:px-5 md:pt-[18px]">
                 <p className="text-[13px] font-medium text-[#697280]">{r.loai}</p>
@@ -1018,26 +1008,6 @@ export function HeCuaDanhSach() {
       <div role="status" aria-live="polite" className="sr-only">
         {thongBao}
       </div>
-      {cmp.length > 0 && (
-        <Cong>
-        <div className="fixed bottom-[88px] left-1/2 z-40 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-[14px] bg-than-chi py-2 pl-5 pr-2.5 text-sm text-white shadow-[0_14px_36px_rgba(0,0,0,0.3)] md:bottom-[100px]">
-          <span>{L(`Đã chọn ${cmp.length}/3 hệ`, `${cmp.length}/3 systems selected`)}</span>
-          <button type="button" onClick={() => setSoSanh(true)} disabled={cmp.length < 2} className="nut nut-chinh !min-h-0 !px-5 !py-2.5 disabled:opacity-50">
-            {L("So sánh", "Compare")}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setCmp([]);
-              setThongBao("");
-            }}
-            className="min-h-11 pr-2 text-[#cfd5de] underline underline-offset-4"
-          >
-            {L("Bỏ chọn", "Clear selection")}
-          </button>
-        </div>
-        </Cong>
-      )}
 
       {/* Nút Bộ lọc cố định phía dưới (điện thoại), mở tấm chọn lọc như Winboss */}
       <Cong>
@@ -1198,8 +1168,6 @@ export function HeCuaDanhSach() {
             r={chiTiet}
             dong={() => setChiTiet(null)}
             dieuHuong={dieuHuongHe(chiTiet)}
-            dangSoSanh={cmp.includes(chiTiet.id)}
-            doiSoSanh={() => chonSoSanh(chiTiet, !cmp.includes(chiTiet.id))}
           />
         )}
         {soSanh && dsCmp.length > 1 && <CuaSoSoSanh ds={dsCmp} dong={() => setSoSanh(false)} />}
