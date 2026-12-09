@@ -136,13 +136,16 @@ export function Header() {
             <NutTron href={HOTLINE_TEL} nhan={L(`Gọi hotline ${HOTLINE}`, `Call the hotline ${HOTLINE}`)}>
               <IconDienThoai />
             </NutTron>
-            <NutTron href="/lien-he" nhan={L("Gửi liên hệ", "Send an enquiry")}>
-              <IconThu />
-            </NutTron>
+            {/* Dưới 360px bỏ nút thư để nút EN | VI không chạm logo (liên hệ vẫn có trong menu) */}
+            <span className="max-[359px]:hidden">
+              <NutTron href="/lien-he" nhan={L("Gửi liên hệ", "Send an enquiry")}>
+                <IconThu />
+              </NutTron>
+            </span>
           </div>
 
-          <div className="absolute left-1/2 -translate-x-1/2">
-            <Logo lop="h-7 w-auto min-[400px]:h-9 sm:h-12 md:h-[68px]" tren />
+          <div className="absolute left-1/2 -translate-x-1/2 max-[359px]:left-[42%]">
+            <Logo lop="h-7 w-auto max-[359px]:h-6 min-[400px]:h-9 sm:h-12 md:h-[68px]" tren />
           </div>
 
           <div className="flex items-center gap-1 md:gap-3">
