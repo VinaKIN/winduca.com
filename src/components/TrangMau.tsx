@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { Hien } from "@/components/HieuUng";
 import { asset } from "@/lib/asset";
 import { L } from "@/lib/lang";
 
@@ -41,6 +42,42 @@ export function LuoiLoc({ tieuDe, tabs, the, ghiChu, tatCa = L("Tất cả", "Al
   /** Bố cục tạp chí chỉ khi xem tất cả và đúng 8 thẻ; lọc theo tab thì về lưới ba cột. */
   const tc = tapChi && tab === tatCa && ds.length === 8;
 
+  /* Tương tác chuột: vòng "Xem" theo con trỏ và nghiêng nhẹ ảnh dưới con trỏ. Tắt trên cảm ứng và khi giảm chuyển động. */
+  const conTro = useRef<HTMLDivElement>(null);
+  const anhDang = useRef<HTMLElement | null>(null);
+  const datLai = () => {
+    anhDang.current?.style.setProperty("--rx", "0deg");
+    anhDang.current?.style.setProperty("--ry", "0deg");
+    anhDang.current = null;
+  };
+  const roiLuoi = () => {
+    if (conTro.current) conTro.current.style.opacity = "0";
+    datLai();
+  };
+  const diChuot = (e: ReactMouseEvent<HTMLUListElement>) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const the = (e.target as HTMLElement).closest<HTMLElement>("[data-xem]");
+    const vong = conTro.current;
+    if (!the) {
+      if (vong) vong.style.opacity = "0";
+      datLai();
+      return;
+    }
+    if (vong) {
+      vong.style.opacity = "1";
+      vong.style.transform = `translate(${e.clientX - 36}px, ${e.clientY - 36}px)`;
+    }
+    const anh = the.querySelector<HTMLElement>("[data-anh]");
+    if (!anh) return;
+    if (anhDang.current !== anh) datLai();
+    anhDang.current = anh;
+    const r = anh.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    anh.style.setProperty("--ry", `${(px * 5).toFixed(2)}deg`);
+    anh.style.setProperty("--rx", `${(-py * 4).toFixed(2)}deg`);
+  };
+
   return (
     <section className="bg-white pb-16 md:pb-24" aria-labelledby={`${idLuoi}-h`}>
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
@@ -65,15 +102,39 @@ export function LuoiLoc({ tieuDe, tabs, the, ghiChu, tatCa = L("Tất cả", "Al
         <hr className="mt-4 border-0 border-t border-than-chi/15" />
         {ghiChu && <p className="mt-3 text-[13px] text-than-chi/70">{ghiChu}</p>}
 
-        <ul className={`mt-8 grid gap-x-6 gap-y-9 sm:grid-cols-2 ${tc ? "lg:grid-cols-12" : "lg:grid-cols-3"}`} role="list">
+        <ul
+          className={`mt-8 grid gap-x-6 gap-y-9 sm:grid-cols-2 ${tc ? "lg:grid-cols-12" : "lg:grid-cols-3"}`}
+          role="list"
+          onMouseMove={diChuot}
+          onMouseLeave={roiLuoi}
+        >
           {ds.map((t, i) => {
             /* Kiểu tạp chí: thẻ 0 lớn (6 cột, cao hai hàng), thẻ cuối ngang 6 cột, còn lại 3 cột. */
             const lon = tc && (i === 0 || i === 7);
             const lopLi = tc ? (lon ? "sm:col-span-2 lg:col-span-6" : "lg:col-span-3") + (i === 0 ? " lg:row-span-2" : "") : "";
             const noiDung = (
               <>
-                <span className={`relative block overflow-hidden rounded-[12px] bg-than-chi/10 ${lon ? "aspect-[16/9] lg:aspect-auto lg:min-h-[240px] lg:flex-1" : "aspect-[4/3]"}`}>
-                  <Image src={asset(t.anh)} alt="" fill quality={60} sizes={tc ? (lon ? "(min-width: 1024px) 48vw, 92vw" : "(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw") : "(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"} className="object-cover" style={{ objectPosition: t.pos ?? "50% 50%" }} />
+                <span
+                  data-anh
+                  className={`relative block overflow-hidden rounded-[12px] bg-than-chi/10 [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] transition-transform duration-300 ease-out ${lon ? "aspect-[16/9] lg:aspect-auto lg:min-h-[240px] lg:flex-1" : "aspect-[4/3]"}`}
+                >
+                  <Image
+                    src={asset(t.anh)}
+                    alt=""
+                    fill
+                    quality={60}
+                    sizes={tc ? (lon ? "(min-width: 1024px) 48vw, 92vw" : "(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw") : "(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"}
+                    className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    style={{ objectPosition: t.pos ?? "50% 50%" }}
+                  />
+                  {t.href && (
+                    <>
+                      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" aria-hidden="true" />
+                      <span className="pointer-events-none absolute bottom-4 left-4 translate-y-2 text-[13px] font-medium text-white opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none" aria-hidden="true">
+                        {L("Xem giải pháp", "View solution")} →
+                      </span>
+                    </>
+                  )}
                 </span>
                 <span className={`mt-3 block font-semibold leading-snug transition-colors group-hover:text-accent ${i === 0 && tc ? "text-[15.5px] lg:text-[1.3rem]" : "text-[15.5px]"}`}>{t.ten}</span>
                 <span className="mt-1 line-clamp-2 block text-[13px] leading-relaxed text-than-chi/75">{t.mota}</span>
@@ -81,18 +142,26 @@ export function LuoiLoc({ tieuDe, tabs, the, ghiChu, tatCa = L("Tất cả", "Al
             );
             const lopThe = `group ${tc ? "flex h-full flex-col" : "block"}`;
             return (
-              <li key={t.id} className={lopLi}>
+              <Hien key={t.id} as="li" tre={(i % 4) * 70} className={lopLi}>
                 {t.href ? (
-                  <Link href={t.href} className={lopThe}>
+                  <Link href={t.href} data-xem className={lopThe}>
                     {noiDung}
                   </Link>
                 ) : (
                   <div className={lopThe}>{noiDung}</div>
                 )}
-              </li>
+              </Hien>
             );
           })}
         </ul>
+        {/* Vòng tròn "Xem" đi theo con trỏ (chỉ máy tính, tắt khi giảm chuyển động) */}
+        <div
+          ref={conTro}
+          aria-hidden="true"
+          className="pointer-events-none fixed left-0 top-0 z-50 hidden h-[72px] w-[72px] items-center justify-center rounded-full bg-white/95 text-[13px] font-medium text-than-chi opacity-0 shadow-[0_8px_24px_rgba(15,17,21,0.18)] transition-opacity duration-200 [@media(hover:hover)_and_(pointer:fine)]:flex"
+        >
+          {L("Xem", "View")}
+        </div>
         {ds.length === 0 && <p className="mt-10 text-center text-than-chi/70">{L("Chưa có nội dung trong mục này.", "Nothing in this section yet.")}</p>}
       </div>
     </section>
