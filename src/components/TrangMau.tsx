@@ -140,7 +140,7 @@ export function LuoiLoc({ tieuDe, tabs, the, ghiChu, tatCa = L("Tất cả", "Al
               <>
                 <span
                   data-anh
-                  className={`relative block overflow-hidden rounded-[12px] bg-than-chi/10 [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] transition-transform duration-300 ease-out ${lon ? "aspect-[16/9] lg:aspect-auto lg:min-h-[240px] lg:flex-1" : "aspect-[4/3]"}`}
+                  className={`relative block overflow-hidden rounded-[12px] bg-than-chi/10 [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] transition-transform duration-300 ease-out ${lon ? (i === 0 ? "aspect-[16/9] lg:aspect-auto lg:min-h-[240px] lg:flex-1" : "aspect-[16/9] lg:aspect-[2.78/1]") : "aspect-[4/3]"}`}
                 >
                   <Image
                     src={asset(t.anh)}

@@ -48,7 +48,6 @@ export default function GiaiPhap() {
         anh={BIET_THU.anh2 ?? BIET_THU.anh}
         pos={BIET_THU.pos}
         nutChinh={{ href: "/danh-cho-kts#tu-van", nhan: L("Gửi bản vẽ để tư vấn", "Send drawings for advice") }}
-        nutPhu={{ href: "/lien-he", nhan: L("Liên hệ tư vấn", "Request a consultation") }}
       />
       <LuoiLoc
         tieuDe={L("Loại công trình", "Project types")}
